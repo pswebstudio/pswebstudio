@@ -17392,7 +17392,7 @@ gap: 15px;
 
 .psws-brand-hero {
     position: relative;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(15, 23, 42, 0.95) 100%), url(../img/banner/portfolio-banner.png) center / cover no-repeat;
+    background:url(../img/banner/footer-card.jpg) center / cover no-repeat;
     padding: 20px;
     text-align: center;
     color: #ffffff;
@@ -17400,17 +17400,6 @@ gap: 15px;
     aspect-ratio: 16/9;
     align-content: end;
 }
-
-
-
-.psws-brand-tagline {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.9);
-    margin: 0;
-    line-height: 1.45;
-    font-weight: 500;
-}
-
 .psws-brand-body {
     padding: 24px 20px;
     background: #ffffff;
@@ -17810,3 +17799,476 @@ background: var(--theme);
 
 /* Floating back-to-top removed */
 .back-to-top, #back-top { display: none !important; pointer-events: none !important; opacity: 0 !important; visibility: hidden !important; }
+
+/* ==========================================================================
+   MOBILE APP UI EXPERIENCE (<= 991px & <= 767px)
+   Native mobile app look & feel across every page in mobile view
+   ========================================================================== */
+
+@media (max-width: 991px) {
+    html,
+    body {
+        overflow-x: clip;
+        max-width: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    a, button, input, select, textarea, summary {
+        touch-action: manipulation;
+    }
+
+    /* Hide custom desktop cursor on mobile/touch */
+    .mouseCursor {
+        display: none !important;
+    }
+
+    /* Hide desktop top announcement bar on mobile for clean app header */
+    .header-top-section {
+        display: none !important;
+    }
+
+    /* Native App Top Bar */
+    #header-sticky.header-1,
+    header.header-1 {
+        position: sticky !important;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9990;
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+        box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-1 .container-fluid {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .header-1 .header-main {
+        min-height: 58px;
+        padding: 5px 0 !important;
+    }
+
+    .header-logo img,
+    .header-1 .header-left .logo img {
+        height: 38px !important;
+        max-height: 38px !important;
+        width: auto;
+    }
+
+    .header-1 .header-main .header-right {
+        gap: 8px !important;
+    }
+
+    .header-1 .header-main .header-right .header-button {
+        display: block !important;
+    }
+
+    .header-1 .header-main .header-right .header-button .theme-btn {
+        padding: 7px 14px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        border-radius: 50px !important;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        box-shadow: 0 2px 10px rgba(13, 156, 224, 0.22);
+    }
+
+    .header-1 .header-main .sidebar__toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: #f1f5f9;
+        color: #0f172a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .header-1 .header-main .sidebar__toggle:active {
+        transform: scale(0.9);
+        background: #e2e8f0;
+    }
+
+    /* Native App Offcanvas Drawer */
+    .offcanvas__info {
+        width: min(86vw, 340px) !important;
+        border-radius: 24px 0 0 24px;
+        box-shadow: -10px 0 40px rgba(15, 23, 42, 0.18);
+    }
+
+    .offcanvas__logo img {
+        height: 42px !important;
+    }
+
+    .mean-container .mean-nav ul li a {
+        padding: 10px 0px;
+        font-size: 14px
+    }
+
+    /* Native App Frosted Glass Bottom Tab Bar */
+    .home-bottom-nav {
+        height: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 4px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: blur(22px) saturate(190%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+        border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+        border-radius: 22px 22px 0 0 !important;
+        box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.09) !important;
+    }
+
+    .bottom-nav-item {
+        position: relative;
+        gap: 3px !important;
+        padding: 6px 2px 4px !important;
+        border-radius: 14px;
+        color: #64748b !important;
+        transition: color 0.18s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    .bottom-nav-item:active {
+        transform: scale(0.88);
+    }
+
+    .bottom-nav-item i {
+        font-size: 16.5px !important;
+        width: 38px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+    }
+
+    .bottom-nav-item span {
+        font-size: 10.5px !important;
+        font-weight: 600;
+        letter-spacing: -0.1px;
+    }
+
+    .bottom-nav-item.active {
+        color: var(--theme-2, #163e8e) !important;
+    }
+
+    .bottom-nav-item.active::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 22px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--theme, #0d9ce0);
+    }
+
+    .bottom-nav-item.active i {
+        background: rgba(13, 156, 224, 0.14);
+        color: var(--theme-2, #163e8e) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    /* Compact WhatsApp FAB clear of bottom tab bar */
+    .psws-whatsapp-launcher {
+        width: 48px !important;
+        height: 48px !important;
+        right: 14px !important;
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+        font-size: 24px !important;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38) !important;
+    }
+
+    .psws-whatsapp-popup {
+        right: 12px !important;
+        left: 12px !important;
+        width: auto !important;
+        max-width: 360px;
+        margin-left: auto;
+        bottom: calc(138px + env(safe-area-inset-bottom, 0px)) !important;
+        border-radius: 20px !important;
+    }
+
+    /* Footer clearance for bottom tab bar */
+    footer.footer-section,
+    footer.psws-pro-footer {
+        padding-top: 38px !important;
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .psws-exact-footer-bottom {
+        padding: 16px 0 !important;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Prevent iOS Safari zoom on form focus */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* Consistent mobile app gutter */
+    .container,
+    .container-fluid {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .section-padding {
+        padding: 42px 0 !important;
+    }
+
+    /* App-like touch buttons */
+    .theme-btn,
+    .pr-btn,
+    .pd-btn,
+    .ab-btn,
+    .pj-btn,
+    .sv-btn {
+        min-height: 44px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    /* Homepage App Hero & Feature Cards */
+    .ott-hero-section {
+        min-height: 440px !important;
+        height: clamp(440px, 68svh, 540px) !important;
+        border-radius: 0 0 24px 24px;
+        overflow: hidden;
+    }
+
+    .ott-hero-title-display {
+        font-size: clamp(26px, 7.2vw, 36px) !important;
+        line-height: 1.1 !important;
+    }
+
+    .feature-memories-section {
+        margin: 10px 12px 16px !important;
+        border-radius: 22px !important;
+        padding: 20px 14px !important;
+    }
+
+    .selected-work-card {
+        border-radius: 18px !important;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .counter-main-box,
+    .adventure-box-2 {
+        border-radius: 18px !important;
+        padding: 20px 16px !important;
+    }
+
+    /* Inner Page App Banners */
+    .pj-banner,
+    .ab-banner,
+    .bl-banner,
+    .pr-banner,
+    .sv-banner {
+        padding: 28px 0 24px !important;
+        border-radius: 0 0 22px 22px;
+    }
+
+    .pj-banner h1,
+    .ab-banner h1,
+    .bl-banner h1,
+    .pr-banner h1,
+    .sv-banner h1 {
+        font-size: 25px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Compact 2-column stat cards on mobile where applicable */
+    .ab-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .ab-stat {
+        padding: 14px !important;
+        border-radius: 16px !important;
+    }
+
+    /* App Card Polish across all inner pages */
+    .pj-item,
+    .bl-card,
+    .gl-card,
+    .ab-card,
+    .pr-card,
+    .sv-card,
+    .ct-section,
+    .pd-card {
+        border-radius: 18px !important;
+    }
+
+    .pj-card,
+    .pr-card,
+    .ab-card,
+    .ct-section {
+        padding: 18px 16px !important;
+    }
+
+    /* Showcase & Gallery filter pills: horizontal swipe strip */
+    .pj-pills,
+    .gl-pills,
+    .bl-pills,
+    .faq-pills {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        gap: 8px !important;
+    }
+
+    .pj-pills::-webkit-scrollbar,
+    .gl-pills::-webkit-scrollbar,
+    .bl-pills::-webkit-scrollbar,
+    .faq-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .pj-pills > *,
+    .gl-pills > *,
+    .bl-pills > *,
+    .faq-pills > * {
+        flex-shrink: 0;
+    }
+
+    /* Showcase & Project Detail mobile polish */
+    .pj-foot {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+    }
+
+    .pj-foot .pj-btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 13px !important;
+        padding: 10px 8px !important;
+    }
+
+    .pd-top {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .pd-top-actions {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+    }
+
+    .pd-top-actions .pd-btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 13px !important;
+    }
+
+    /* Pricing comparison tables */
+    .pr-box {
+        padding: 6px 14px !important;
+        border-radius: 16px !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Native Mobile Bottom-Sheet Modal with drag handle */
+    .psm-overlay {
+        padding: 0 !important;
+        align-items: flex-end !important;
+    }
+
+    .psm-box {
+        position: relative;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 92dvh !important;
+        border-radius: 24px 24px 0 0 !important;
+        grid-template-columns: 1fr !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 !important;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    .psm-box::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.35);
+        z-index: 5;
+    }
+
+    .psm-side {
+        padding: 26px 20px 18px !important;
+    }
+
+    .psm-perks {
+        display: none !important;
+    }
+
+    .psm-main {
+        padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .psm-close {
+        top: 14px !important;
+        right: 14px !important;
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    /* Footer mobile refinement */
+    .psws-brand-card {
+        border-radius: 18px !important;
+    }
+
+    .psws-footer-mid-row {
+        padding: 18px 16px !important;
+        border-radius: 18px !important;
+        margin-bottom: 24px !important;
+    }
+
+    .psws-image-sub-wrap {
+        flex-wrap: nowrap;
+    }
+
+    .psws-image-sub-btn {
+        padding: 9px 14px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+
+    .psws-bottom-social-bar {
+        justify-content: center !important;
+        margin-top: 8px;
+    }
+
+    .psws-copyright-text {
+        font-size: 12px !important;
+        line-height: 1.5;
+    }
+}

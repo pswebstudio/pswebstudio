@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="author" content="PS Web Studio">
     <meta name="description" content="Web development and frontend UI design services by PS Web Studio. Custom responsive websites, travel and booking portals, admin CRM dashboards, speed optimization and technical SEO.">
     <meta name="keywords" content="web development services, frontend developer Mumbai, custom website design, travel portal development, CRM dashboard development, SEO optimization, responsive web design">
@@ -348,6 +352,7 @@
 }
 
 </style>
+    <link rel="stylesheet" href="assets/css/shared-banner.css">
 </head>
 <body>
 
@@ -459,37 +464,23 @@
             <main class="sv-wrap">
 
                 <!-- Banner -->
-                <section class="sv-banner">
+                <section class="pj-banner fix" aria-labelledby="service-heading">
+                    <img class="pj-banner-img" src="assets/img/banner/pswebstudio-1.jpg" alt="" width="1600" height="520" fetchpriority="high" decoding="async">
                     <div class="container">
-                        <div class="row align-items-center g-5">
-                            <div class="col-lg-7">
-                                <ul class="sv-crumbs">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li class="cur" aria-current="page">Services</li>
-                                </ul>
-                                <span class="sv-eyebrow"><i class="fa-solid fa-layer-group"></i> Web development &amp; UI design</span>
-                                <h1>Websites built to load fast and bring in enquiries</h1>
-                                <p class="lead">Landing pages, travel and booking portals, and admin dashboards, coded by hand and tested on phones first. You work directly with the developer who builds the site.</p>
-                                <div class="sv-banner-cta">
-                                    <a href="javascript:void(0);" onclick="openQuoteModal()" class="sv-btn green"><i class="fa-regular fa-paper-plane"></i> Request a proposal</a>
-                                    <a href="showcase/" class="sv-btn ghost">See our work <i class="fa-solid fa-arrow-right"></i></a>
-                                </div>
+                        <div class="pj-banner-main">
+                            <div class="pj-banner-copy">
+                                <span class="pj-banner-lead">Web development &amp; UI design</span>
+                                <h1 id="service-heading">Websites built to load fast and bring in enquiries.</h1>
+                                <p class="my-4">Landing pages, travel and booking portals, and admin dashboards, coded by hand and tested on phones first. You work directly with the developer who builds the site.</p>
+                                <a href="#contactModal" onclick="openQuoteModal();return false;" class="pj-btn green">Request a proposal</a>
                             </div>
-                            <div class="col-lg-5">
-                                <div class="sv-glass">
-                                    <div class="sv-glass-row">
-                                        <span class="sv-glass-ico"><i class="fa-solid fa-briefcase"></i></span>
-                                        <div><b>15+</b><span>Client projects delivered</span></div>
-                                    </div>
-                                    <div class="sv-glass-row">
-                                        <span class="sv-glass-ico"><i class="fa-solid fa-calendar-check"></i></span>
-                                        <div><b>3+ years</b><span>Building travel, healthcare and service sites</span></div>
-                                    </div>
-                                    <div class="sv-glass-row">
-                                        <span class="sv-glass-ico"><i class="fa-regular fa-clock"></i></span>
-                                        <div><b>1 business day</b><span>To receive scope and price</span></div>
-                                    </div>
-                                </div>
+                        </div>
+                        <div class="pj-banner-footer">
+                            <p class="pj-banner-trust">Based in Mumbai, working remotely worldwide<br><strong>Clear scope. Direct support.</strong></p>
+                            <div class="pj-banner-social">
+                                <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">WhatsApp <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <span aria-hidden="true">/</span>
+                                <a href="mailto:pswebstudio.dev@gmail.com">Email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -761,10 +752,7 @@
             <div class="col-xl-3 col-lg-4 col-md-12">
                 <div class="psws-brand-card">
                     <div class="psws-brand-hero">
-                        <div class="psws-brand-hero-content">
 
-                            <p class="psws-brand-tagline">Tailor-Made Business Solutions | Digital Presence &amp; More</p>
-                        </div>
                     </div>
                     <div class="psws-brand-body">
                         <h4 class="psws-brand-company-name">PSWeb Studio Private Limited</h4>
@@ -1098,5 +1086,7 @@
         });
     })();
     </script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
+<script src="assets/js/ua-icons.js" defer></script>
 </body>
 </html>

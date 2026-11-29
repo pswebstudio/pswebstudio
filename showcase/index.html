@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="author" content="PS Web Studio">
     <meta name="description" content="PS Web Studio - Custom web development portfolio showcasing travel, tourism, and hospitality projects.">
     <title>PS Web Studio · Portfolio</title>
@@ -37,55 +41,85 @@
 
 /* Main Banner */
 .pj-banner {
-    position: relative;
-    padding: 60px 0 50px;
-    background-size: cover;
-    background-position: center;
+  position: relative;
+  width: calc(100% - 40px);
+  height: min(520px, calc(100svh - 40px));
+  min-height: 480px;
+  margin: 20px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #06121c;
+  margin-top: 150px;
 }
-
+.pj-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .pj-banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.58);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(6,18,28,.94) 0%, rgba(6,18,28,.76) 38%, rgba(6,18,28,.18) 72%, transparent 100%),
+    linear-gradient(0deg, rgba(6,18,28,.68) 0%, transparent 38%);
 }
-
-.pj-banner .container {
-    position: relative;
-    z-index: 1;
-}
-
+.pj-banner .container { position: relative; z-index: 2; height: 100%; }
 .pj-banner h1 {
-    margin: 0;
-    color: var(--white);
-    font-size: 42px;
-    font-weight: 800;
-    line-height: 1.15;
+  margin: 0;
+  color: #fff;
+  max-width: 650px;
+  font-size: clamp(36px, 5vw, 50px);
+  font-weight: 600;
+  line-height: 1.05;
 }
-
 .pj-banner p {
-    margin: 14px 0 16px;
-    max-width: 600px;
-    color: rgba(255,255,255,.82);
-    font-size: 18px;
+  /* margin: 18px 0 28px;
+  max-width: 560px; */
+  color: rgba(255,255,255,.85);
+  font-size: 16px;
+  line-height: 1.55;
 }
-
-.pj-crumbs {
-    display: flex;
-    gap: 10px;
-    margin: 0 0 22px;
-    padding: 0;
-    list-style: none;
-    color: rgba(255,255,255,.7);
-    font-size: 14px;
+.pj-banner-main { height: 100%; display: flex; align-items: center; padding: 60px 0px}
+.pj-banner-copy { width: min(620px, 52%); }
+.pj-banner-lead {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,.8);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
+.pj-banner-footer {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 20px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pj-banner-trust { margin: 0; color: rgba(255,255,255,.8); font-size: 12.5px; line-height: 1.45; }
+.pj-banner-trust strong { color: #fff; }
+.pj-banner-social { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.8); font-size: 12.5px; }
+.pj-banner-social a { color: rgba(255,255,255,.8); }
+.pj-banner-social a:hover { color: #fff; }
 
-.pj-crumbs a { color: rgba(255,255,255,.7); }
-.pj-crumbs a:hover { color: var(--white); }
-.pj-crumbs li + li::before { content: "/"; margin-right: 10px; }
-.pj-crumbs .cur { color: var(--white); }
-
-.pj-banner .pj-btn.green { padding: 11px 20px; }
+.pj-banner .pj-btn.green {
+  min-width: 176px;
+  padding: 14px 22px;
+  background: #fff;
+  border-color: #fff;
+  color: #151515;
+}
+.pj-banner .pj-btn.green:hover { background: #f0f0f0; color: #151515; }
 
 .pj-bstats {
     display: flex;
@@ -489,8 +523,15 @@ border-color: #0e4121;
 }
 
 @media (max-width: 700px) {
-    .pj-banner h1 { font-size: 28px; }
-    .pj-banner p { font-size: 15px; }
+  .pj-banner { width: calc(100% - 24px); margin: 70px 15px 0px 15px; min-height: auto;}
+  .pj-banner-img { object-position: 62% center; }
+  .pj-banner-main { align-items: flex-end; padding: 28px 0 118px; }
+  .pj-banner-copy { width: 100%; }
+  .pj-banner p { font-size: 15px; }
+  .pj-banner-trust{
+    margin: 0 15px;
+  }
+  .pj-banner-footer { left: 0; right: 0; bottom: 20px; }
     .pj-bstats { gap: 20px; flex-wrap: wrap; }
     .pj-bstats h2 { font-size: 24px; }
     .pj-top { flex-wrap: wrap; }
@@ -503,6 +544,7 @@ border-color: #0e4121;
 }
 
     </style>
+    <!-- <link rel="stylesheet" href="../assets/css/shared-banner.css"> -->
 </head>
 <body>
 
@@ -657,31 +699,30 @@ border-color: #0e4121;
         <div id="smooth-content">
 
             <!-- Main banner -->
-            <div class="pj-banner fix bg-cover" style="background-image: url(../assets/img/banner/portfolio-banner.png);">
+            <section class="pj-banner fix" aria-labelledby="projects-heading">
+                <img class="pj-banner-img" src="../assets/img/banner/pswebstudio-1.jpg" alt="" width="1600" height="520" fetchpriority="high" decoding="async">
                 <div class="container">
-                    <div class="row align-items-end g-4">
-                        <div class="col-md-7">
-                            <h1>Our Projects</h1>
-                            <p>Explore our portfolio of custom web development projects for travel, tourism, hospitality, and service brands.</p>
-                            <ul class="pj-crumbs">
-                                <li><a href="../index.html">Home</a></li>
-                                <li class="cur" aria-current="page">Portfolio</li>
-                            </ul>
-                            <a href="javascript:void(0);" onclick="openQuoteModal()" class="pj-btn green"><i class="fa-regular fa-paper-plane"></i> Start a project</a>
+                    <div class="pj-banner-main">
+                        <div class="pj-banner-copy">
+                            <span class="pj-banner-lead">Selected work &amp; case studies</span>
+                            <h1 id="projects-heading">Custom websites designed to work harder.</h1>
+                            <p class="my-4">Explore our portfolio of web development projects for travel, tourism, hospitality, and service brands.</p>
+                            <a href="#projectsGrid" class="pj-btn green">Explore projects</a>
                         </div>
-                        <div class="col-md-5">
-                            <div class="pj-bstats">
-                                <div><h2 id="projectCount">0</h2><span>Projects Delivered</span></div>
-                                <div><h2>3+</h2><span>Years Experience</span></div>
-                                <div><h2>100%</h2><span>Client Satisfaction</span></div>
-                            </div>
+                    </div>
+                    <div class="pj-banner-footer">
+                        <p class="pj-banner-trust">Based in Mumbai, working remotely worldwide<br><strong>Clear scope. Direct support.</strong></p>
+                        <div class="pj-banner-social">
+                            <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">WhatsApp <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <span aria-hidden="true">/</span>
+                            <a href="mailto:pswebstudio.dev@gmail.com">Email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- Projects dashboard -->
-            <main class="pj-page">
+            <main class="pj-page" id="projectsGrid">
                 <div class="container">
 
                     <section class="pj-card pj-list" aria-label="Projects">
@@ -1256,5 +1297,7 @@ border-color: #0e4121;
     </button>
 
     <script src="../assets/js/form-handler.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
+<script src="../assets/js/ua-icons.js" defer></script>
 </body>
 </html>

@@ -1,1217 +1,963 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-    <!--<< Header Area >>-->
-    <head>
-      <!-- ========== Meta Tags ========== -->
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="author" content="PS Web Studio">
-        <meta name="description" content="Contact PS Web Studio for freelance web development, SEO, and website maintenance services.">
-        <!-- ======== Page title ============ -->
-        <title>Contact Us - PS Web Studio | Freelance Web Development</title>
-        <link rel="icon" type="image/x-icon" href="assets/img/favico/favicon.ico">
-        <link rel="shortcut icon" href="assets/img/favico/favicon.ico">
-        <!--<< Bootstrap min.css >>-->
-        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-        <!--<< All Min Css >>-->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
-        <!--<< Animate.css >>-->
-        <link rel="stylesheet" href="assets/css/animate.css">
-        <!--<< Magnific Popup.css >>-->
-        <link rel="stylesheet" href="assets/css/magnific-popup.css">
-        <!--<< MeanMenu.css >>-->
-        <link rel="stylesheet" href="assets/css/meanmenu.css">
-        <!--<< Swiper Bundle.css >>-->
-        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-        <!--<< Nice Select.css >>-->
-        <link rel="stylesheet" href="assets/css/nice-select.css">
-        <!--<< Flacticon.css >>-->
-        <link rel="stylesheet" href="assets/css/flacticon.css">
-        <!--<< Main.css >>-->
-        <link rel="stylesheet" href="assets/css/main.css">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="author" content="PS Web Studio">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <title>Contact PS Web Studio | Freelance Web Developer in Mumbai</title>
+    <meta name="description" content="Contact PS Web Studio for website development, redesigns, SEO and maintenance. Call, WhatsApp or send a message and get a clear proposal within one business day.">
+    <link rel="canonical" href="https://pswebstudio.netlify.app/contact.html">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PS Web Studio">
+    <meta property="og:title" content="Contact PS Web Studio | Freelance Web Developer in Mumbai">
+    <meta property="og:description" content="Website development, redesigns, SEO and maintenance. Get a clear proposal within one business day.">
+    <meta property="og:url" content="https://pswebstudio.netlify.app/contact.html">
+    <meta property="og:image" content="https://pswebstudio.netlify.app/assets/img/banner/pswebstudio-1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="assets/img/favico/favicon.ico">
+
+    <!-- Connection hints + LCP image -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="image" href="assets/img/banner/pswebstudio-1.jpg" fetchpriority="high">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/meanmenu.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/nice-select.css">
+    <link rel="stylesheet" href="assets/css/flacticon.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact PS Web Studio",
+      "url": "https://pswebstudio.netlify.app/contact.html",
+      "mainEntity": {
+        "@type": "ProfessionalService",
+        "name": "PS Web Studio",
+        "url": "https://pswebstudio.netlify.app/",
+        "telephone": "+918793400545",
+        "email": "pswebstudio.dev@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      }
+    }
+    </script>
     <style>
-        :root {
-            --pj-green: #12a05c;
-            --pj-green-dark: #0c8449;
-            --pj-green-soft: #e6f5ec;
-            --pj-text: #1b1b1b;
-            --pj-muted: #6e6e6e;
-            --pj-line: #e7e7e7;
-            --pj-page: #f4f4f4;
-            --pj-panel: #f5f5f5;
-        }
+      /* contact.css - page-specific styles for contact.html (moved out of inline <style>) */
+:root {
+  --pj-green: #12a05c;
+  --pj-green-dark: #0c8449;
+  --pj-green-soft: #e6f5ec;
+  --pj-text: #1b1b1b;
+  --pj-muted: #6e6e6e;
+  --pj-line: #e7e7e7;
+  --pj-page: #f4f4f4;
+  --pj-panel: #f5f5f5;
+}
 
-        .pj-page {
-            background: var(--pj-page);
-            padding: 32px 0 70px;
-            color: var(--pj-text);
-        }
+.pj-page { background: var(--pj-page); padding: 32px 0 70px; color: var(--pj-text); }
+.pj-page a { text-decoration: none; }
 
-        .pj-page a { text-decoration: none; }
+.pj-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--pj-line);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .02);
+}
 
-        .pj-card {
-            background: #fff;
-            border-radius: 16px;
-            border: 1px solid var(--pj-line);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        }
+.visually-hidden-field { position: absolute; left: -9999px; }
 
-        /* Banner */
-        .pj-banner {
-            position: relative;
-            padding: 60px 0 50px;
-            background-size: cover;
-            background-position: center;
-        }
+/* Banner */
+.pj-banner {
+  position: relative;
+  width: calc(100% - 40px);
+  height: min(520px, calc(100svh - 40px));
+  min-height: 480px;
+  margin: 20px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #06121c;
+  margin-top: 150px;
+}
+.pj-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.pj-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(6,18,28,.94) 0%, rgba(6,18,28,.76) 38%, rgba(6,18,28,.18) 72%, transparent 100%),
+    linear-gradient(0deg, rgba(6,18,28,.68) 0%, transparent 38%);
+}
+.pj-banner .container { position: relative; z-index: 2; height: 100%; }
+.pj-banner h1 {
+  margin: 0;
+  color: #fff;
+  max-width: 650px;
+  font-size: clamp(36px, 5vw, 50px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.pj-banner p {
+  /* margin: 18px 0 28px;
+  max-width: 560px; */
+  color: rgba(255,255,255,.85);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.pj-banner-main { height: 100%; display: flex; align-items: center; padding: 60px 0px}
+.pj-banner-copy { width: min(520px, 52%); }
+.pj-banner-lead {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,.8);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.pj-banner-footer {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 20px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pj-banner-trust { margin: 0; color: rgba(255,255,255,.8); font-size: 12.5px; line-height: 1.45; }
+.pj-banner-trust strong { color: #fff; }
+.pj-banner-social { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.8); font-size: 12.5px; }
+.pj-banner-social a { color: rgba(255,255,255,.8); }
+.pj-banner-social a:hover { color: #fff; }
 
-        .pj-banner::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,.58);
-        }
+.pj-banner .pj-btn.green {
+  min-width: 176px;
+  padding: 14px 22px;
+  background: #fff;
+  border-color: #fff;
+  color: #151515;
+}
+.pj-banner .pj-btn.green:hover { background: #f0f0f0; color: #151515; }
 
-        .pj-banner .container {
-            position: relative;
-            z-index: 1;
-        }
+/* Buttons */
+.pj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--pj-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pj-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.pj-btn:hover { border-color: #bdbdbd; color: var(--pj-text); }
+.pj-btn.green { background: var(--pj-green); border-color: var(--pj-green); color: #fff; }
+.pj-btn.green:hover { background: var(--pj-green-dark); border-color: var(--pj-green-dark); color: #fff; }
+.pj-btn:focus-visible,
+.pj-field:focus-visible,
+.pj-page a:focus-visible { outline: 2px solid var(--pj-green); outline-offset: 2px; }
+.pj-btn[disabled] { opacity: .65; cursor: not-allowed; }
 
-        .pj-banner h1 {
-            margin: 0;
-            color: #fff;
-            font-size: 42px;
-            font-weight: 800;
-            line-height: 1.15;
-        }
+/* Stat cards */
+.pj-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pj-stat { padding: 20px 22px; transition: transform .2s ease, box-shadow .2s ease; }
+.pj-stat:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+.pj-stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pj-stat-label { font-size: 14px; font-weight: 500; color: var(--pj-muted); }
+.pj-ico,
+.ct-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 1px solid var(--pj-line);
+  border-radius: 10px;
+  background: var(--pj-green-soft);
+  color: var(--pj-green-dark);
+  font-size: 16px;
+}
+.pj-stat-num { margin: 10px 0 0; font-size: 20px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.pj-stat-num a { color: var(--pj-text); transition: color .2s ease; }
+.pj-stat-num a:hover { color: var(--pj-green-dark); }
+.pj-stat-desc { margin: 6px 0 0; font-size: 13px; color: var(--pj-muted); }
 
-        .pj-banner p {
-            margin: 14px 0 16px;
-            max-width: 620px;
-            color: rgba(255,255,255,.85);
-            font-size: 18px;
-        }
+/* Contact sections */
+.ct-section { padding: 26px; }
+.ct-card-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; color: var(--pj-text); }
+.ct-card-subtitle { font-size: 14px; color: var(--pj-muted); margin-bottom: 24px; line-height: 1.6; }
 
-        .pj-crumbs {
-            display: flex;
-            gap: 10px;
-            margin: 0 0 22px;
-            padding: 0;
-            list-style: none;
-            color: rgba(255,255,255,.7);
-            font-size: 14px;
-        }
+.ct-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.ct-info-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--pj-panel);
+  border: 1px solid var(--pj-line);
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.ct-info-tile:hover { border-color: #bdbdbd; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.04); }
+.ct-tile-text h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--pj-text); }
+.ct-tile-text p,
+.ct-tile-text a { margin: 0; font-size: 13.5px; color: var(--pj-muted); line-height: 1.45; overflow-wrap: anywhere; }
+.ct-tile-text a:hover { color: var(--pj-green-dark); }
 
-        .pj-crumbs a { color: rgba(255,255,255,.7); }
-        .pj-crumbs a:hover { color: #fff; }
+.ct-direct-card {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--pj-green-soft);
+  border: 1px solid rgba(18,160,92,.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ct-direct-left h3 { margin: 0 0 2px; font-size: 14px; font-weight: 700; color: var(--pj-green-dark); }
+.ct-direct-left p { margin: 0; font-size: 12.5px; color: #2e6648; }
 
-        .pj-crumbs li + li::before {
-            content: "/";
-            margin-right: 10px;
-        }
+/* Form */
+.pj-form-group { margin-bottom: 16px; }
+.pj-form-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--pj-text); }
+.pj-form-label span { color: #c62828; }
+.pj-input-wrap { position: relative; }
+.pj-input-wrap i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--pj-muted);
+  pointer-events: none;
+}
+.pj-field {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border: 1px solid var(--pj-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pj-text);
+  font-size: 14px;
+  transition: border-color .2s;
+}
+.pj-field:focus { border-color: var(--pj-green); }
+.pj-field:user-invalid { border-color: #c62828; }
+textarea.pj-field { height: 110px; padding: 12px 14px 12px 40px; resize: vertical; }
+.pj-input-wrap.textarea i { top: 18px; transform: none; }
 
-        .pj-crumbs .cur { color: #fff; }
+.pj-form-status { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+.pj-form-status.ok { background: var(--pj-green-soft); color: #165c3a; }
+.pj-form-status.err { background: #fdecea; color: #8a1c14; }
 
-        .pj-banner .pj-btn.green { padding: 11px 22px; }
+/* Map */
+.ct-map-card { margin-top: 24px; padding: 14px; overflow: hidden; }
+.ct-map-card iframe { width: 100%; height: 320px; border: 0; border-radius: 10px; display: block; }
 
-        .pj-bstats {
-            display: flex;
-            gap: 40px;
-        }
+@media (max-width: 991px) {
+  .pj-stats,
+  .ct-info-grid { grid-template-columns: 1fr; }
+}
 
-        .pj-bstats h2 {
-            margin: 0;
-            color: #fff;
-            font-size: 32px;
-            font-weight: 700;
-        }
+@media (max-width: 767px) {
+  .pj-banner { width: calc(100% - 24px); margin: 70px 15px 0px 15px; min-height: auto;}
+  .pj-banner-img { object-position: 62% center; }
+  .pj-banner-main { align-items: flex-end; padding: 28px 0 118px; }
+  .pj-banner-copy { width: 100%; }
+  .pj-banner p { font-size: 15px; }
+  .pj-banner-trust{
+    margin: 0 15px;
+  }
+  .pj-banner-footer { left: 0; right: 0; bottom: 20px; }
+  .pj-banner-social { display: none; }
+  .ct-section { padding: 18px; }
+}
 
-        .pj-bstats span {
-            color: rgba(255,255,255,.7);
-            font-size: 14px;
-        }
-
-        .pj-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 18px;
-            border: 1px solid var(--pj-line);
-            border-radius: 10px;
-            background: #fff;
-            color: var(--pj-text);
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.2;
-            cursor: pointer;
-            transition: all .2s ease;
-        }
-
-        .pj-btn:hover {
-            border-color: #bdbdbd;
-            color: var(--pj-text);
-        }
-
-        .pj-btn.green {
-            background: var(--pj-green);
-            border-color: var(--pj-green);
-            color: #fff;
-        }
-
-        .pj-btn.green:hover {
-            background: var(--pj-green-dark);
-            border-color: var(--pj-green-dark);
-            color: #fff;
-        }
-
-        .pj-btn:focus-visible,
-        .pj-field:focus-visible {
-            outline: 2px solid var(--pj-green);
-            outline-offset: 2px;
-        }
-
-        /* Stat Cards (Project Pattern) */
-        .pj-stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .pj-stat {
-            padding: 20px 22px;
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-
-        .pj-stat:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
-        }
-
-        .pj-stat-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .pj-stat-label {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--pj-muted);
-        }
-
-        .pj-ico {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border: 1px solid var(--pj-line);
-            border-radius: 10px;
-            background: var(--pj-green-soft);
-            color: var(--pj-green-dark);
-            font-size: 16px;
-        }
-
-        .pj-stat-num {
-            margin: 10px 0 0;
-            font-size: 20px;
-            font-weight: 700;
-            line-height: 1.2;
-            color: var(--pj-text);
-        }
-
-        .pj-stat-num a {
-            color: var(--pj-text);
-            transition: color .2s ease;
-        }
-
-        .pj-stat-num a:hover {
-            color: var(--pj-green-dark);
-        }
-
-        .pj-stat-desc {
-            margin: 6px 0 0;
-            font-size: 13px;
-            color: var(--pj-muted);
-        }
-
-        /* Contact Dashboard Layout */
-        .ct-section { padding: 26px; }
-
-        .ct-card-title {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--pj-text);
-        }
-
-        .ct-card-subtitle {
-            font-size: 14px;
-            color: var(--pj-muted);
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-
-        /* Contact Info Tiles */
-        .ct-info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-        }
-
-        .ct-info-tile {
-            display: flex;
-            gap: 14px;
-            padding: 16px;
-            border-radius: 12px;
-            background: var(--pj-panel);
-            border: 1px solid var(--pj-line);
-            flex-direction: column;
-            transition: all .2s ease;
-        }
-
-        .ct-info-tile:hover {
-            border-color: #bdbdbd;
-            background: #fff;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-        }
-
-        .ct-tile-text h5 {
-            margin: 0 0 4px;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--pj-text);
-        }
-
-        .ct-tile-text p,
-        .ct-tile-text a {
-            margin: 0;
-            font-size: 13.5px;
-            color: var(--pj-muted);
-            line-height: 1.45;
-        }
-
-        .ct-tile-text a:hover { color: var(--pj-green-dark); }
-
-        /* Quick Direct Contact Bar */
-        .ct-direct-card {
-            margin-top: 18px;
-            padding: 18px 20px;
-            border-radius: 12px;
-            background: var(--pj-green-soft);
-            border: 1px solid rgba(18, 160, 92, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .ct-direct-left h6 {
-            margin: 0 0 2px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--pj-green-dark);
-        }
-
-        .ct-direct-left p {
-            margin: 0;
-            font-size: 12.5px;
-            color: #2e6648;
-        }
-
-        /* Form Elements */
-        .pj-form-group { margin-bottom: 16px; }
-
-        .pj-form-label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--pj-text);
-        }
-
-        .pj-form-label span { color: #dc3545; }
-
-        .pj-input-wrap { position: relative; }
-
-        .pj-input-wrap i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 14px;
-            color: var(--pj-muted);
-        }
-
-        .pj-field {
-            width: 100%;
-            height: 44px;
-            padding: 0 14px 0 40px;
-            border: 1px solid var(--pj-line);
-            border-radius: 10px;
-            background: #fff;
-            color: var(--pj-text);
-            font-size: 14px;
-            transition: border-color .2s;
-        }
-
-        .pj-field:focus {
-            border-color: var(--pj-green);
-        }
-
-        textarea.pj-field {
-            height: 110px;
-            padding: 12px 14px 12px 40px;
-            resize: vertical;
-        }
-
-        .pj-input-wrap.textarea i {
-            top: 18px;
-            transform: none;
-        }
-
-        /* Map Frame */
-        .ct-map-card {
-            margin-top: 24px;
-            padding: 14px;
-            overflow: hidden;
-            border-radius: 16px;
-        }
-
-        .ct-map-card iframe {
-            width: 100%;
-            height: 320px;
-            border: 0;
-            border-radius: 10px;
-            display: block;
-        }
-
-        /* Responsive */
-        @media (max-width: 991px) {
-            .pj-stats { grid-template-columns: 1fr; }
-            .ct-info-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 767px) {
-            .pj-banner h1 { font-size: 28px; }
-            .pj-banner p { font-size: 15px; }
-            .pj-bstats { gap: 20px; flex-wrap: wrap; }
-            .pj-bstats h2 { font-size: 24px; }
-            .ct-section { padding: 18px; }
-        }
+@media (prefers-reduced-motion: reduce) {
+  .pj-stat, .ct-info-tile, .pj-btn { transition: none; }
+  .pj-stat:hover { transform: none; }
+}
     </style>
-    </head>
-    <body>
+</head>
+<body>
 
-        <!-- Mobile Bottom Navigation -->
-        <nav class="home-bottom-nav" aria-label="Mobile navigation">
-            <a href="index.html" class="bottom-nav-item">
-                <i class="fa-solid fa-house"></i>
-                <span>Home</span>
-            </a>
-            <a href="service.html" class="bottom-nav-item">
-                <i class="fa-solid fa-layer-group"></i>
-                <span>Services</span>
-            </a>
-            <a href="showcase/" class="bottom-nav-item">
-                <i class="fa-solid fa-laptop-code"></i>
-                <span>Projects</span>
-            </a>
-            <a href="blog.html" class="bottom-nav-item">
-                <i class="fa-solid fa-newspaper"></i>
-                <span>Blog</span>
-            </a>
-            <a href="about.html" class="bottom-nav-item">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>About</span>
-            </a>
-            <a href="contact.html" class="bottom-nav-item active">
-                <i class="fa-solid fa-envelope"></i>
-                <span>Contact</span>
-            </a>
-        </nav>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="home-bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="bottom-nav-item"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="service.html" class="bottom-nav-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Services</span></a>
+        <a href="showcase/" class="bottom-nav-item"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span>Projects</span></a>
+        <a href="blog.html" class="bottom-nav-item"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>Blog</span></a>
+        <a href="about.html" class="bottom-nav-item"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>About</span></a>
+        <a href="contact.html" class="bottom-nav-item active" aria-current="page"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
+    </nav>
 
-        <!-- Preloader Start -->
-        <div id="preloader" class="preloader">
-            <div class="spinner"></div>
+    <div id="preloader" class="preloader"><div class="spinner"></div></div>
+
+    <div class="mouseCursor cursor-outer"></div>
+    <div class="mouseCursor cursor-inner"></div>
+
+    <!-- Offcanvas Mobile Menu -->
+    <div class="fix-area">
+        <div class="offcanvas__info">
+            <div class="offcanvas__wrapper">
+                <div class="offcanvas__content">
+                    <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                        <div class="offcanvas__logo">
+                            <a href="index.html"><img src="assets/img/logo/psweb-logo.png" alt="PS Web Studio logo" width="160" height="48"></a>
+                        </div>
+                        <div class="offcanvas__close">
+                            <button type="button" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <p class="text d-none d-xl-block">
+                        PS Web Studio builds fast, responsive, SEO-friendly websites for businesses across travel, healthcare and services, from frontend development to full site delivery.
+                    </p>
+                    <div class="mobile-menu fix mb-3"></div>
+                    <div class="offcanvas__contact">
+                        <h3>Let's Build Something Great</h3>
+                        <div class="contact-info mt-3 mb-4">
+                            <p class="text text-md"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i><a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></p>
+                            <p class="text text-md mt-2"><i class="fa-solid fa-phone me-2" aria-hidden="true"></i><a href="tel:+918793400545">+91 87934 00545</a></p>
+                            <p class="text text-md mt-2"><i class="fa-solid fa-globe me-2" aria-hidden="true"></i><a href="https://pswebstudio.netlify.app/" target="_blank" rel="noopener noreferrer">pswebstudio.netlify.app</a></p>
+                        </div>
+                        <a href="#contactModal" onclick="openQuoteModal();return false;" class="theme-btn theme-btn-sm gap-2 log-bt">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Start a Project
+                        </a>
+
+                        <h3 class="mb-0 mt-4">Connect</h3>
+                        <div class="social-icon d-flex align-items-center">
+                            <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                            <!-- TODO: add real Instagram / LinkedIn / Facebook URLs. Placeholder links were removed. -->
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </div>
+    <div class="offcanvas__overlay"></div>
 
-        <!-- MouseCursor Start -->
-        <div class="mouseCursor cursor-outer"></div>
-        <div class="mouseCursor cursor-inner"></div>
+    <!-- Header Top -->
+    <div class="header-top-section">
+        <div class="container-fluid">
+            <div class="header-top-wrapper">
+                <p>
+                    <span>PS Web Studio</span> - need a fast, modern website for your business?
+                    <a href="#contactModal" onclick="openQuoteModal();return false;" class="topbar-lets-talk"><b>Let's Talk</b> <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                </p>
+                <div class="header-right">
+                    <ul class="header-list">
+                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+918793400545">+91 87934 00545</a></li>
+                        <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                 <!-- Offcanvas Mobile Menu Start -->
-        <div class="fix-area">
-            <div class="offcanvas__info">
-                <div class="offcanvas__wrapper">
-                    <div class="offcanvas__content">
-                        <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
-                            <div class="offcanvas__logo">
-                                <a href="index.html">
-                                    <img src="assets/img/logo/psweb-logo.png" alt="PS Web Studio logo">
-                                </a>
+    <!-- Header Main -->
+    <header id="header-sticky" class="header-1">
+        <div class="container-fluid">
+            <div class="mega-menu-wrapper">
+                <div class="header-main">
+                    <div class="header-left">
+                        <div class="logo">
+                            <a href="index.html" class="header-logo"><img src="assets/img/logo/psweb-logo.png" alt="PS Web Studio logo" width="160" height="48"></a>
+                        </div>
+                    </div>
+                    <div class="header-right d-flex justify-content-end align-items-center">
+                        <div class="mean__menu-wrapper">
+                            <div class="main-menu">
+                                <nav id="mobile-menu" aria-label="Main navigation">
+                                    <ul>
+                                        <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+                                        <li><a href="service.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Services</a></li>
+                                        <li><a href="showcase/"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Projects</a></li>
+                                        <li><a href="pricing.html"><i class="fa-solid fa-tags" aria-hidden="true"></i> Pricing</a></li>
+                                        <li><a href="blog.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+                                        <li><a href="about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> About</a></li>
+                                        <li class="active"><a href="contact.html" aria-current="page"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</a></li>
+                                    </ul>
+                                </nav>
                             </div>
-                            <div class="offcanvas__close">
-                                <button aria-label="Close menu">
-                                    <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <div class="header-button">
+                            <a href="#contactModal" onclick="openQuoteModal();return false;" class="theme-btn">Get a Quote</a>
+                        </div>
+                        <div class="header__hamburger my-auto">
+                            <div class="sidebar__toggle"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Banner -->
+            <section class="pj-banner fix" aria-labelledby="contact-heading">
+                <img class="pj-banner-img" src="assets/img/banner/pswebstudio-1.jpg" alt="" width="1600" height="520" fetchpriority="high" decoding="async">
+                <div class="container">
+                    <div class="pj-banner-main">
+                        <div class="pj-banner-copy">
+                            <span class="pj-banner-lead">Let's work together</span>
+                            <h1 id="contact-heading">Start a conversation. Build something great.</h1>
+                            <p class="my-4">Have a project in mind, need a redesign, or want reliable website maintenance? Share the details and get a clear, fixed proposal.</p>
+                            <a href="#contactModal" onclick="openQuoteModal();return false;" class="pj-btn green">Start a project</a>
+                        </div>
+                    </div>
+
+                    <div class="pj-banner-footer">
+                        <p class="pj-banner-trust">Based in Mumbai, working remotely worldwide<br><strong>Clear scope. Direct support.</strong></p>
+                        <div class="pj-banner-social">
+                            <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">WhatsApp <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <span aria-hidden="true">/</span>
+                            <a href="mailto:pswebstudio.dev@gmail.com">Email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main class="pj-page" id="main">
+                <div class="container">
+
+                    <!-- Quick contact cards -->
+                    <div class="pj-stats mb-4">
+                        <div class="pj-card pj-stat">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Phone</span>
+                                <span class="pj-ico"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                            </div>
+                            <div class="pj-stat-num"><a href="tel:+918793400545">+91 87934 00545</a></div>
+                            <p class="pj-stat-desc">Mon - Sat, 9 AM to 7 PM IST</p>
+                        </div>
+                        <div class="pj-card pj-stat">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Email</span>
+                                <span class="pj-ico"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                            </div>
+                            <div class="pj-stat-num"><a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></div>
+                            <p class="pj-stat-desc">Reply within one business day</p>
+                        </div>
+                        <div class="pj-card pj-stat">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">WhatsApp</span>
+                                <span class="pj-ico"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                            </div>
+                            <div class="pj-stat-num"><a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+                            <p class="pj-stat-desc">Quick scope questions and consultation</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Left: info -->
+                        <div class="col-lg-5">
+                            <div class="pj-card ct-section h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <h2 class="ct-card-title">Let's Discuss Your Project</h2>
+                                    <p class="ct-card-subtitle">Full website build, UI revamp or an urgent fix: reach out directly. I reply with clear pricing and turnaround.</p>
+
+                                    <div class="ct-info-grid">
+                                        <div class="ct-info-tile">
+                                            <div class="ct-ico"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+                                            <div class="ct-tile-text">
+                                                <h3>Email</h3>
+                                                <p><a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></p>
+                                                <p><a href="https://pswebstudio.netlify.app" target="_blank" rel="noopener noreferrer">pswebstudio.netlify.app</a></p>
+                                            </div>
+                                        </div>
+                                        <div class="ct-info-tile">
+                                            <div class="ct-ico"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+                                            <div class="ct-tile-text">
+                                                <h3>Call</h3>
+                                                <p><a href="tel:+918793400545">+91 87934 00545</a></p>
+                                                <p>Available Mon - Sat</p>
+                                            </div>
+                                        </div>
+                                        <div class="ct-info-tile">
+                                            <div class="ct-ico"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+                                            <div class="ct-tile-text">
+                                                <h3>Working hours</h3>
+                                                <p>Mon - Sat: 9 AM - 7 PM IST</p>
+                                                <p>Sunday: on request</p>
+                                            </div>
+                                        </div>
+                                        <div class="ct-info-tile">
+                                            <div class="ct-ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+                                            <div class="ct-tile-text">
+                                                <h3>Location</h3>
+                                                <p>Mumbai, Maharashtra</p>
+                                                <p>Remote worldwide, on-site by arrangement</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ct-direct-card">
+                                    <div class="ct-direct-left">
+                                        <h3><i class="fa-brands fa-whatsapp me-1" aria-hidden="true"></i> Prefer a quick chat?</h3>
+                                        <p>Message on WhatsApp for short questions.</p>
+                                    </div>
+                                    <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" class="pj-btn green">
+                                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: form -->
+                        <div class="col-lg-7">
+                            <div class="pj-card ct-section">
+                                <h2 class="ct-card-title">Send a Message</h2>
+                                <p class="ct-card-subtitle">Fill out the form and I'll reply within one business day.</p>
+
+                                <form id="contact-form1" name="contact-page" method="POST" action="/contact.html?sent=1" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+                                    <input type="hidden" name="form-name" value="contact-page">
+                                    <p class="visually-hidden-field" aria-hidden="true">
+                                        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                                    </p>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6 pj-form-group">
+                                            <label class="pj-form-label" for="name331">Full name <span aria-hidden="true">*</span></label>
+                                            <div class="pj-input-wrap">
+                                                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                                                <input type="text" name="name" id="name331" class="pj-field" placeholder="John Doe" autocomplete="name" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 pj-form-group">
+                                            <label class="pj-form-label" for="phone22">Phone number <span aria-hidden="true">*</span></label>
+                                            <div class="pj-input-wrap">
+                                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                                <input type="tel" name="phone" id="phone22" class="pj-field" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-()]{7,20}" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 pj-form-group">
+                                            <label class="pj-form-label" for="email11">Email address <span aria-hidden="true">*</span></label>
+                                            <div class="pj-input-wrap">
+                                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                                <input type="email" name="email" id="email11" class="pj-field" placeholder="you@company.com" autocomplete="email" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 pj-form-group">
+                                            <label class="pj-form-label" for="subject24">Service needed</label>
+                                            <div class="pj-input-wrap">
+                                                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                                                <input type="text" name="subject" id="subject24" class="pj-field" placeholder="e.g. Website redesign" maxlength="120">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 pj-form-group">
+                                            <label class="pj-form-label" for="message1">Project details <span aria-hidden="true">*</span></label>
+                                            <div class="pj-input-wrap textarea">
+                                                <i class="fa-regular fa-message" aria-hidden="true"></i>
+                                                <textarea name="message" id="message1" class="pj-field" placeholder="Goals, reference sites, timeline..." minlength="10" required></textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                                            <button type="submit" class="pj-btn green" id="pageFormBtn" style="padding:12px 28px;font-size:15px;">
+                                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message
+                                            </button>
+                                            <span class="text-muted small"><i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Your details stay private</span>
+                                        </div>
+                                    </div>
+                                    <p id="pageFormStatus" class="pj-form-status d-none" role="status" aria-live="polite"></p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="pj-card ct-map-card">
+                        <iframe title="Map showing Mumbai, Maharashtra"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241316.6813344294!2d72.71633396835938!3d19.0821978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1641984054261!5m2!1sen!2sin"
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="psws-pro-footer header-bg fix">
+                <div class="container">
+                    <div class="row g-4 align-items-start">
+
+                        <div class="col-xl-3 col-lg-4 col-md-12">
+                            <div class="psws-brand-card">
+                                <div class="psws-brand-hero"></div>
+                                <div class="psws-brand-body">
+                                    <!-- If PS Web Studio is a registered Pvt Ltd, restore "Private Limited" here. -->
+                                    <h4 class="psws-brand-company-name">PS Web Studio</h4>
+                                    <ul class="psws-brand-info-list">
+                                        <li>
+                                            <div class="psws-info-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+                                            <div class="psws-info-text"><strong>Location:</strong><span>Mumbai, Maharashtra, India. Serving clients worldwide.</span></div>
+                                        </li>
+                                        <li>
+                                            <div class="psws-info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+                                            <div class="psws-info-text"><strong>Call:</strong><a href="tel:+918793400545">+91 87934 00545</a></div>
+                                        </li>
+                                        <li>
+                                            <div class="psws-info-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+                                            <div class="psws-info-text"><strong>Email:</strong><a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-9 col-lg-8 col-md-12">
+                            <div class="row g-4">
+                                <div class="col-lg-3 col-md-6 col-6">
+                                    <div class="psws-nav-col">
+                                        <h4 class="psws-nav-heading">Web Development</h4>
+                                        <ul class="psws-nav-list">
+                                            <li><a href="service.html">Custom Websites</a></li>
+                                            <li><a href="service.html">Corporate Portals</a></li>
+                                            <li><a href="service.html">Responsive UI Design</a></li>
+                                            <li><a href="service.html">Landing Pages</a></li>
+                                            <li><a href="service.html">Frontend Engineering</a></li>
+                                            <li><a href="pricing.html">Development Plans</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-6">
+                                    <div class="psws-nav-col">
+                                        <h4 class="psws-nav-heading">Web Platforms</h4>
+                                        <ul class="psws-nav-list">
+                                            <li><a href="service.html">Dynamic Web Apps</a></li>
+                                            <li><a href="service.html">Dashboards</a></li>
+                                            <li><a href="service.html">Admin Panels</a></li>
+                                            <li><a href="service.html">MySQL-Backed Sites</a></li>
+                                            <li><a href="service.html">API Integrations</a></li>
+                                            <li><a href="showcase/">Live Systems</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-6">
+                                    <div class="psws-nav-col">
+                                        <h4 class="psws-nav-heading">Explore &amp; Plan</h4>
+                                        <ul class="psws-nav-list">
+                                            <li><a href="#contactModal" onclick="openQuoteModal();return false;">Plan My Website</a></li>
+                                            <li><a href="showcase/">Client Showcase</a></li>
+                                            <li><a href="pricing.html">Pricing Packages</a></li>
+                                            <li><a href="plans.html">Monthly Maintenance</a></li>
+                                            <li><a href="blog.html">Tech Insights &amp; Guides</a></li>
+                                            <li><a href="faq.html">FAQ</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-6">
+                                    <div class="psws-nav-col">
+                                        <h4 class="psws-nav-heading">Company &amp; Policies</h4>
+                                        <ul class="psws-nav-list">
+                                            <li><a href="about.html">About Us</a></li>
+                                            <li><a href="contact.html">Contact Us</a></li>
+                                            <li><a href="gallery.html">Gallery</a></li>
+                                            <li><a href="privacy.html">Privacy Policy</a></li>
+                                            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="psws-footer-mid-row mt-4">
+                                <div class="row g-4 align-items-center">
+                                    <div class="col-lg-7 col-md-12">
+                                        <div class="psws-mid-subscribe">
+                                            <h4 class="psws-sub-title"><span>Subscribe for Tech &amp; Web Updates</span></h4>
+                                            <p class="psws-sub-lead">Website trends, optimization tips and practical notes, sent to your inbox.</p>
+                                            <form name="newsletter" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="psws-image-sub-form">
+                                                <input type="hidden" name="form-name" value="newsletter">
+                                                <p class="visually-hidden-field" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                                                <div class="psws-image-sub-wrap">
+                                                    <span class="psws-mail-ico"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                                                    <label for="newsletter-email" class="visually-hidden-field">Email address</label>
+                                                    <input type="email" name="email" id="newsletter-email" placeholder="Enter your email address" required autocomplete="email">
+                                                    <button type="submit" class="psws-image-sub-btn"><span>Subscribe</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                                                </div>
+                                            </form>
+                                            <div class="psws-sub-privacy">
+                                                <i class="fa-solid fa-circle-check text-success" aria-hidden="true"></i>
+                                                <span>No spam. Unsubscribe any time.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-5 col-md-12">
+                                        <div class="psws-mid-wa-card">
+                                            <h4 class="psws-mid-wa-heading">Direct Consultation</h4>
+                                            <div class="psws-wa-badge-box">
+                                                <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" class="psws-wa-hero-link" title="Chat on WhatsApp">
+                                                    <div class="psws-wa-icon-large"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+                                                    <div class="psws-wa-hero-info">
+                                                        <span class="psws-wa-status-text">Discuss your project</span>
+                                                        <span class="psws-wa-number-bold">+91 87934 00545</span>
+                                                        <span class="psws-wa-sub-note">Mon - Sat, 9 AM to 7 PM IST</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="psws-exact-footer-bottom">
+                    <div class="container">
+                        <div class="row align-items-center justify-content-between g-2">
+                            <div class="col-md-7 col-12 text-center text-md-start">
+                                <p class="psws-copyright-text">&copy; <span id="year">2026</span> <strong class="text-primary-light">PS Web Studio</strong>. All rights reserved.</p>
+                            </div>
+                            <div class="col-md-5 col-12">
+                                <div class="psws-bottom-social-bar d-flex align-items-center justify-content-center justify-content-md-end gap-2">
+                                    <!-- TODO: add real social profile URLs, then re-add the icons. Generic facebook.com / instagram.com links were removed. -->
+                                    <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="psws-round-social"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                                    <div class="psws-bottom-divider"></div>
+                                    <a href="#main" class="psws-exact-back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Quote Modal -->
+    <div class="psm-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="psm-box">
+            <button type="button" class="psm-close" id="closeModal" aria-label="Close modal"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+
+            <aside class="psm-side">
+                <div class="psm-side-top">
+                    <span class="psm-badge"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
+                    <h2 class="psm-title" id="modalTitle">Request a Project Proposal</h2>
+                    <p class="psm-lead">Confirm your project details and share your contact information. You'll get a tailored proposal.</p>
+                </div>
+
+                <div class="psm-summary" id="projectSummary">
+                    <p class="psm-summary-title"><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Project Overview</p>
+                    <div class="psm-row"><span class="psm-row-label">Service</span><span class="psm-row-value" id="summaryService">Custom Web Development</span></div>
+                    <div class="psm-row"><span class="psm-row-label">Estimated Budget</span><span class="psm-row-value" id="summaryBudget">Flexible</span></div>
+                    <div class="psm-row"><span class="psm-row-label">Category</span><span class="psm-row-value" id="summaryType">Commercial Website</span></div>
+                </div>
+
+                <ul class="psm-perks">
+                    <li><span class="psm-perk-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span> Response within one business day</li>
+                    <li><span class="psm-perk-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span> Scope, timeline and cost breakdown</li>
+                    <li><span class="psm-perk-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span> Your details stay confidential</li>
+                </ul>
+            </aside>
+
+            <div class="psm-main">
+                <h3 class="psm-main-title">Contact Details</h3>
+                <p class="psm-main-sub">Fields marked <span class="psm-req">*</span> are required.</p>
+
+                <form id="contactForm" class="modal-form psm-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contact">
+                    <input type="hidden" name="service" id="modalService">
+                    <input type="hidden" name="budget" id="modalBudget">
+                    <input type="hidden" name="project-type" id="modalProjectType">
+                    <p class="visually-hidden-field" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+                    <div class="psm-fields">
+                        <div class="psm-grid">
+                            <div class="psm-field psm-full form-group">
+                                <label for="modalName">Full Name <span class="psm-req">*</span></label>
+                                <div class="psm-input"><i class="fa-regular fa-user" aria-hidden="true"></i>
+                                    <input type="text" id="modalName" name="name" placeholder="John Smith" autocomplete="name" required></div>
+                            </div>
+
+                            <div class="psm-field form-group">
+                                <label for="modalEmail">Email <span class="psm-req">*</span></label>
+                                <div class="psm-input"><i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                    <input type="email" id="modalEmail" name="email" placeholder="name@company.com" autocomplete="email" required></div>
+                            </div>
+
+                            <div class="psm-field form-group">
+                                <label for="modalPhone">Contact Number <span class="psm-req">*</span></label>
+                                <div class="psm-input"><i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                    <input type="tel" id="modalPhone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required></div>
+                            </div>
+
+                            <div class="psm-field form-group">
+                                <label for="modalCompany">Company</label>
+                                <div class="psm-input"><i class="fa-regular fa-building" aria-hidden="true"></i>
+                                    <input type="text" id="modalCompany" name="company" placeholder="Company name" autocomplete="organization"></div>
+                            </div>
+
+                            <div class="psm-field form-group">
+                                <label for="modalTimeline">Preferred Timeline</label>
+                                <div class="psm-input psm-select"><i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                    <select id="modalTimeline" name="timeline">
+                                        <option value="">Select timeline</option>
+                                        <option>Within 2 weeks</option>
+                                        <option>1 month</option>
+                                        <option>2-3 months</option>
+                                        <option>Flexible</option>
+                                    </select></div>
+                            </div>
+
+                            <div class="psm-field psm-full form-group">
+                                <label for="modalMessage">Project Requirements</label>
+                                <div class="psm-input psm-textarea">
+                                    <textarea id="modalMessage" name="message" rows="4" placeholder="Objectives, key features, reference websites, or anything else I should know."></textarea></div>
+                            </div>
+
+                            <div class="psm-full form-group checkbox-group">
+                                <label class="psm-check" for="modalAgree">
+                                    <input type="checkbox" id="modalAgree" name="agree" required>
+                                    <span>I agree to be contacted about my inquiry.</span>
+                                </label>
+                            </div>
+
+                            <div class="psm-full">
+                                <button type="submit" class="theme-btn submit-btn psm-submit" id="submitBtn">
+                                    <span class="btn-text"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Submit Project Inquiry</span>
+                                    <span class="btn-spinner d-none"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Processing...</span>
                                 </button>
                             </div>
                         </div>
-                        <p class="text d-none d-xl-block">
-                            PS Web Studio builds fast, responsive, SEO-friendly websites for businesses across travel, healthcare, and services - from frontend development to full site delivery.
-                        </p>
-                        <div class="mobile-menu fix mb-3"></div>
-                        <div class="offcanvas__contact">
-                            <h3>Let's Build Something Great</h3>
-
-                            <div class="contact-info mt-3 mb-4">
-                                <p class="text text-md">
-                                    <i class="fa-solid fa-envelope me-2"></i>
-                                    <a href="mailto:pswebstudio.dev@gmail.com">
-                                        pswebstudio.dev@gmail.com
-                                    </a>
-                                </p>
-
-                                <p class="text text-md mt-2">
-                                    <i class="fa-solid fa-phone me-2"></i>
-                                    <a href="tel:+918793400545">
-                                        +91 87934 00545
-                                    </a>
-                                </p>
-
-                                <p class="text text-md mt-2">
-                                    <i class="fa-solid fa-globe me-2"></i>
-                                    <a href="https://pswebstudio.netlify.app/" target="_blank" rel="noopener noreferrer">
-                                        pswebstudio.netlify.app
-                                    </a>
-                                </p>
-                            </div>
-
-                            <a href="javascript:void(0);" onclick="openQuoteModal()"
-                            class="theme-btn theme-btn-sm gap-2 log-bt">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                Start a Project
-                            </a>
-
-                            <h3 class="mb-0 mt-4">Connect With Us</h3>
-
-                            <div class="social-icon d-flex align-items-center">
-                                <a href="https://www.instagram.com/your-instagram/"
-                                target="_blank" rel="nofollow noopener noreferrer"
-                                aria-label="Instagram">
-                                    <i class="fa-brands fa-instagram"></i>
-                                </a>
-
-                                <a href="https://www.linkedin.com/company/your-company/"
-                                target="_blank" rel="nofollow noopener noreferrer"
-                                aria-label="LinkedIn">
-                                    <i class="fa-brands fa-linkedin-in"></i>
-                                </a>
-
-                                <a href="https://www.facebook.com/your-page/"
-                                target="_blank" rel="nofollow noopener noreferrer"
-                                aria-label="Facebook">
-                                    <i class="fa-brands fa-facebook"></i>
-                                </a>
-
-                                <a href="https://wa.me/918793400545"
-                                target="_blank" rel="nofollow noopener noreferrer"
-                                aria-label="WhatsApp">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="offcanvas__overlay"></div>
-
-                 <!-- Header Top Section Start -->
-        <div class="header-top-section">
-            <div class="container-fluid">
-                <div class="header-top-wrapper">
-                    <p>
-                        <span>PSWeb Studio</span> - need a fast, modern website for your business? <a href="javascript:void(0);" onclick="openQuoteModal()" class="topbar-lets-talk"><b>Let's Talk</b> <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </p>
-                    <div class="header-right">
-                        <ul class="header-list">
-                            <li>
-                                <i class="fa-solid fa-envelope"></i>
-                                <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-phone"></i>
-                                <a href="tel:+918793400545">+91 87934 00545</a>
-                            </li>
-                            <li>
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Header Main Section Start -->
-        <header id="header-sticky" class="header-1">
-            <div class="container-fluid">
-                <div class="mega-menu-wrapper">
-                    <div class="header-main">
-                        <div class="header-left">
-                            <div class="logo">
-                                <a href="index.html" class="header-logo">
-                                    <img src="assets/img/logo/psweb-logo.png" alt="PS Web Studio logo">
-                                </a>
-                            </div>
-                        </div>
-                        <div class="header-right d-flex justify-content-end align-items-center">
-                             <div class="mean__menu-wrapper">
-                                <div class="main-menu">
-                                    <nav id="mobile-menu">
-                                        <ul>
-                                            <li class=""><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-                                            <li class=""><a href="service.html"><i class="fa-solid fa-layer-group"></i> Services</a></li>
-                                            <li class=""><a href="showcase/"><i class="fa-solid fa-laptop-code"></i> Projects</a></li>
-                                            <li class=""><a href="pricing.html"><i class="fa-solid fa-tags"></i> Pricing</a></li>
-                                            <li class=""><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
-                                            <li class=""><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
-                                            <li class="active"><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-                                        </ul>
-                                    </nav>
-                                </div>
-                            </div>
-                            <div class="header-button">
-                                <a href="javascript:void(0);" onclick="openQuoteModal()" class="theme-btn">Get a Quote</a>
-                            </div>
-                            <div class="header__hamburger my-auto">
-                                <div class="sidebar__toggle">
-                                    <i class="fa-solid fa-bars-staggered"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div id="smooth-wrapper">
-             <div id="smooth-content">
-                <!-- Main Banner (Project Pattern) -->
-                <div class="pj-banner fix bg-cover" style="background-image: url(assets/img/banner/portfolio-banner.png);">
-                    <div class="container">
-                        <div class="row align-items-end g-4">
-                            <div class="col-md-7">
-                                <h1>Get In Touch</h1>
-                                <p>Have a project in mind, need a redesign, or want reliable website maintenance? Let's talk and build something great.</p>
-                                <ul class="pj-crumbs">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li class="cur" aria-current="page">Contact</li>
-                                </ul>
-                                <a href="javascript:void(0);" onclick="openQuoteModal()" class="pj-btn green">
-                                    <i class="fa-regular fa-paper-plane"></i> Request a Proposal
-                                </a>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="pj-bstats">
-                                    <div><h2>&lt; 24h</h2><span>Fast Response</span></div>
-                                    <div><h2>100%</h2><span>Dedicated Support</span></div>
-                                    <div><h2>3+</h2><span>Years Experience</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Dashboard Section (Project Pattern) -->
-                <main class="pj-page">
-                    <div class="container">
-                        <!-- Top Stat Cards (Project Pattern) -->
-                        <div class="pj-stats mb-4">
-                            <div class="pj-card pj-stat">
-                                <div class="pj-stat-head">
-                                    <span class="pj-stat-label">Direct Phone</span>
-                                    <span class="pj-ico"><i class="fa-solid fa-phone"></i></span>
-                                </div>
-                                <div class="pj-stat-num">
-                                    <a href="tel:+918793400545">+91 87934 00545</a>
-                                </div>
-                                <p class="pj-stat-desc">Mon - Sat · 9 AM to 7 PM IST</p>
-                            </div>
-                            <div class="pj-card pj-stat">
-                                <div class="pj-stat-head">
-                                    <span class="pj-stat-label">Email Inquiries</span>
-                                    <span class="pj-ico"><i class="fa-solid fa-envelope"></i></span>
-                                </div>
-                                <div class="pj-stat-num">
-                                    <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
-                                </div>
-                                <p class="pj-stat-desc">Reply guaranteed within 24 hours</p>
-                            </div>
-                            <div class="pj-card pj-stat">
-                                <div class="pj-stat-head">
-                                    <span class="pj-stat-label">Instant WhatsApp</span>
-                                    <span class="pj-ico"><i class="fa-brands fa-whatsapp"></i></span>
-                                </div>
-                                <div class="pj-stat-num">
-                                    <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-                                </div>
-                                <p class="pj-stat-desc">Quick scope, questions &amp; consultation</p>
-                            </div>
-                        </div>
-
-                        <div class="row g-4">
-                            <!-- Left: Contact Information Cards -->
-                            <div class="col-lg-5">
-                                <div class="pj-card ct-section h-100 d-flex flex-column justify-content-between">
-                                    <div>
-                                        <h2 class="ct-card-title">Let's Discuss Your Project</h2>
-                                        <p class="ct-card-subtitle">
-                                            Whether you need a full website build, UI revamp, or emergency fix, reach out directly. I respond quickly with clear pricing and turnaround.
-                                        </p>
-
-                                        <div class="ct-info-grid">
-                                            <div class="ct-info-tile">
-                                                <div class="ct-ico"><i class="fa-solid fa-envelope"></i></div>
-                                                <div class="ct-tile-text">
-                                                    <h5>Email Us</h5>
-                                                    <p><a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></p>
-                                                    <p><a href="https://pswebstudio.netlify.app" target="_blank" rel="noopener">pswebstudio.netlify.app</a></p>
-                                                </div>
-                                            </div>
-
-                                            <div class="ct-info-tile">
-                                                <div class="ct-ico"><i class="fa-solid fa-phone"></i></div>
-                                                <div class="ct-tile-text">
-                                                    <h5>Call Direct</h5>
-                                                    <p><a href="tel:+918793400545">+91 87934 00545</a></p>
-                                                    <p><small class="text-success fw-bold">● Available Mon-Sat</small></p>
-                                                </div>
-                                            </div>
-
-                                            <div class="ct-info-tile">
-                                                <div class="ct-ico"><i class="fa-solid fa-clock"></i></div>
-                                                <div class="ct-tile-text">
-                                                    <h5>Office Hours</h5>
-                                                    <p>Mon - Sat: 9 AM - 7 PM</p>
-                                                    <p>Sunday: On Request</p>
-                                                </div>
-                                            </div>
-
-                                            <div class="ct-info-tile">
-                                                <div class="ct-ico"><i class="fa-solid fa-location-dot"></i></div>
-                                                <div class="ct-tile-text">
-                                                    <h5>Location</h5>
-                                                    <p>Mumbai, Maharashtra</p>
-                                                    <p>Remote Worldwide &amp; On-Site</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Quick WhatsApp action card -->
-                                    <div class="ct-direct-card">
-                                        <div class="ct-direct-left">
-                                            <h6><i class="fa-brands fa-whatsapp text-success me-1"></i> Prefer instant chat?</h6>
-                                            <p>Message directly on WhatsApp for quick inquiries.</p>
-                                        </div>
-                                        <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" class="pj-btn green">
-                                            <i class="fa-brands fa-whatsapp"></i> Chat Now
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Right: Contact Form Card -->
-                            <div class="col-lg-7">
-                                <div class="pj-card ct-section">
-                                    <h2 class="ct-card-title">Send a Message</h2>
-                                    <p class="ct-card-subtitle">Fill out the form below and you'll receive a reply within 24 hours.</p>
-
-                                    <form action="#" id="contact-form1" method="POST">
-                                        <div class="row g-3">
-                                            <div class="col-md-6 pj-form-group">
-                                                <label class="pj-form-label" for="name331">Full Name <span>*</span></label>
-                                                <div class="pj-input-wrap">
-                                                    <i class="fa-regular fa-user"></i>
-                                                    <input type="text" name="name" id="name331" class="pj-field" placeholder="John Doe" required>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-6 pj-form-group">
-                                                <label class="pj-form-label" for="phone22">Phone Number <span>*</span></label>
-                                                <div class="pj-input-wrap">
-                                                    <i class="fa-solid fa-phone"></i>
-                                                    <input type="tel" name="phone" id="phone22" class="pj-field" placeholder="+91 98765 43210" required>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-6 pj-form-group">
-                                                <label class="pj-form-label" for="email11">Email Address <span>*</span></label>
-                                                <div class="pj-input-wrap">
-                                                    <i class="fa-regular fa-envelope"></i>
-                                                    <input type="email" name="email" id="email11" class="pj-field" placeholder="you@company.com" required>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-6 pj-form-group">
-                                                <label class="pj-form-label" for="subject24">Subject / Service Needed</label>
-                                                <div class="pj-input-wrap">
-                                                    <i class="fa-solid fa-layer-group"></i>
-                                                    <input type="text" name="subject" id="subject24" class="pj-field" placeholder="e.g. Website Redesign / Full Build">
-                                                </div>
-                                            </div>
-
-                                            <div class="col-12 pj-form-group">
-                                                <label class="pj-form-label" for="message1">Project Details &amp; Requirements <span>*</span></label>
-                                                <div class="pj-input-wrap textarea">
-                                                    <i class="fa-regular fa-message"></i>
-                                                    <textarea name="message" id="message1" class="pj-field" placeholder="Tell us about your project, goals, reference sites, or timeline..." required></textarea>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
-                                                <button type="submit" class="pj-btn green" style="padding: 12px 28px; font-size: 15px;">
-                                                    <i class="fa-solid fa-paper-plane"></i> Send Message
-                                                </button>
-                                                <span class="text-muted small"><i class="fa-solid fa-lock me-1"></i> Your details are kept completely private</span>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Embedded Location Map Card -->
-                        <div class="pj-card ct-map-card">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241316.6813344294!2d72.71633396835938!3d19.0821978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1641984054261!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                </main>
-
-
-
-
-                <footer class="psws-pro-footer header-bg fix">
-    <div class="container">
-        <!-- Top Section: Brand Card + 4 Columns -->
-        <div class="row g-4 align-items-start">
-
-            <!-- Left: Profile / Contact Card -->
-            <div class="col-xl-3 col-lg-4 col-md-12">
-                <div class="psws-brand-card">
-                    <div class="psws-brand-hero">
-                        <div class="psws-brand-hero-content">
-
-                            <p class="psws-brand-tagline">Tailor-Made Business Solutions | Digital Presence &amp; More</p>
-                        </div>
-                    </div>
-                    <div class="psws-brand-body">
-                        <h4 class="psws-brand-company-name">PSWeb Studio Private Limited</h4>
-                        <ul class="psws-brand-info-list">
-                            <li>
-                                <div class="psws-info-icon"><i class="fa-solid fa-location-dot"></i></div>
-                                <div class="psws-info-text">
-                                    <strong>Address:</strong>
-                                    <span>Mumbai, Maharashtra, India · Serving Global Clients</span>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="psws-info-icon"><i class="fa-solid fa-phone"></i></div>
-                                <div class="psws-info-text">
-                                    <strong>Call us:</strong>
-                                    <a href="tel:+918793400545">+91 87934 00545</a>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="psws-info-icon"><i class="fa-solid fa-envelope"></i></div>
-                                <div class="psws-info-text">
-                                    <strong>Email us:</strong>
-                                    <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="psws-info-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
-                                <div class="psws-info-text">
-                                    <strong>Support &amp; Inquiries:</strong>
-                                    <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right 4 Columns: Actual Website Navigation -->
-            <div class="col-xl-9 col-lg-8 col-md-12">
-                <div class="row g-4">
-
-                    <!-- Col 1: Web Development -->
-                    <div class="col-lg-3 col-md-6 col-6">
-                        <div class="psws-nav-col">
-                            <h4 class="psws-nav-heading">Web Development</h4>
-                            <ul class="psws-nav-list">
-                                <li><a href="service.html">Custom Websites</a></li>
-                                <li><a href="service.html">Corporate Portals</a></li>
-                                <li><a href="service.html">Responsive UI Design</a></li>
-                                <li><a href="service.html">Landing Pages</a></li>
-                                <li><a href="service.html">Frontend Engineering</a></li>
-                                <li><a href="pricing.html">Development Plans</a></li>
-                            </ul>
-                        </div>
                     </div>
 
-                    <!-- Col 2: Web Platforms -->
-                    <div class="col-lg-3 col-md-6 col-6">
-                        <div class="psws-nav-col">
-                            <h4 class="psws-nav-heading">Web Platforms</h4>
-                            <ul class="psws-nav-list">
-                                <li><a href="service.html">Dynamic Web Apps</a></li>
-                                <li><a href="service.html">CRM &amp; Dashboards</a></li>
-                                <li><a href="service.html">Admin Panels</a></li>
-                                <li><a href="service.html">PHP &amp; Laravel Systems</a></li>
-                                <li><a href="service.html">API Integrations</a></li>
-                                <li><a href="showcase/">Live Systems</a></li>
-                            </ul>
-                        </div>
+                    <div class="form-success psm-success d-none" role="status">
+                        <span class="psm-success-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                        <h3>Inquiry Submitted</h3>
+                        <p>I'll review your requirements and reply within one business day.</p>
                     </div>
-
-                    <!-- Col 3: Explore & Plan -->
-                    <div class="col-lg-3 col-md-6 col-6">
-                        <div class="psws-nav-col">
-                            <h4 class="psws-nav-heading">Explore &amp; Plan</h4>
-                            <ul class="psws-nav-list">
-                                <li><a href="javascript:void(0);" onclick="openQuoteModal()">Plan My Website</a></li>
-                                <li><a href="showcase/">Client Showcase</a></li>
-                                <li><a href="pricing.html">Pricing Packages</a></li>
-                                <li><a href="plans.html">Monthly Maintenance</a></li>
-                                <li><a href="blog.html">Tech Insights &amp; Guides</a></li>
-                                <li><a href="faq.html">FAQ</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Col 4: Company & Policies -->
-                    <div class="col-lg-3 col-md-6 col-6">
-                        <div class="psws-nav-col">
-                            <h4 class="psws-nav-heading">Company &amp; Policies</h4>
-                            <ul class="psws-nav-list">
-                                <li><a href="about.html">About Us</a></li>
-<li><a href="contact.html">Contact Us</a></li>
-<li><a href="gallery.html">Gallery</a></li>
-                                <li><a href="privacy.html">Privacy Policy</a></li>
-                                <li><a href="terms.html">Terms &amp; Conditions</a></li>
-
-                            </ul>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Middle Strip: Subscribe For Updates + Direct WhatsApp Consultation -->
-                <div class="psws-footer-mid-row mt-4">
-                    <div class="row g-4 align-items-center">
-
-                        <!-- Left: Subscribe for Tech & Web Updates -->
-                        <div class="col-lg-7 col-md-12">
-                            <div class="psws-mid-subscribe">
-                                <h4 class="psws-sub-title">
-                                    <span class="psws-sub-icon">✉</span>
-                                    <span>Subscribe for Tech &amp; Web Updates</span>
-                                </h4>
-                                <p class="psws-sub-lead">Get latest website trends, optimization tips, and digital presence insights delivered to your inbox.</p>
-                                <form action="#" class="psws-image-sub-form">
-                                    <div class="psws-image-sub-wrap">
-                                        <span class="psws-mail-ico"><i class="fa-regular fa-envelope"></i></span>
-                                        <input type="email" name="email" id="newsletter-email" placeholder="Enter your email address..." required autocomplete="email">
-                                        <button type="submit" class="psws-image-sub-btn">
-                                            <span>Subscribe</span> <i class="fa-solid fa-arrow-right"></i>
-                                        </button>
-                                    </div>
-                                </form>
-                                <div class="psws-sub-privacy">
-                                    <i class="fa-solid fa-circle-check text-success"></i>
-                                    <span>We respect your privacy. No spam, just great digital updates.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: WhatsApp Direct Connect & Consultation (Replaces Payment Security) -->
-                        <div class="col-lg-5 col-md-12">
-                            <div class="psws-mid-wa-card">
-                                <h4 class="psws-mid-wa-heading">Direct Consultation &amp; Support</h4>
-                                <div class="psws-wa-badge-box">
-                                    <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" class="psws-wa-hero-link" title="Chat on WhatsApp">
-                                        <div class="psws-wa-icon-large">
-                                            <i class="fa-brands fa-whatsapp"></i>
-                                        </div>
-                                        <div class="psws-wa-hero-info">
-                                            <span class="psws-wa-status-text">Instant Project Discussion</span>
-                                            <span class="psws-wa-number-bold">+91 87934 00545</span>
-                                            <span class="psws-wa-sub-note">Available Mon - Sat · 9 AM to 7 PM IST</span>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="psws-wa-perks-row">
-                                    <span><i class="fa-solid fa-shield-halved text-success"></i> Verified Studio</span>
-                                    <span><i class="fa-solid fa-bolt text-warning"></i> Fast Reply (&lt; 15 mins)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Copyright & Social Network Strip -->
-    <div class="psws-exact-footer-bottom">
-        <div class="container">
-            <div class="row align-items-center justify-content-between g-2">
-                <div class="col-md-7 col-12 text-center text-md-start">
-                    <p class="psws-copyright-text">
-                        © 2026 <strong class="text-primary-light">PSWeb Studio</strong> Private Limited. All rights reserved. · <a href="admin/" class="text-white" style="text-decoration:none;font-size:12px;" title="Admin Portal"><i class="fa-solid fa-lock" style="font-size:10px;"></i> Admin</a>
-                    </p>
-                </div>
-                <div class="col-md-5 col-12">
-                    <div class="psws-bottom-social-bar d-flex align-items-center justify-content-center justify-content-md-end gap-2">
-                        <span class="psws-social-label">Connect with our Social Network:</span>
-                        <a href="https://www.facebook.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Facebook" class="psws-round-social"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Instagram" class="psws-round-social"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.linkedin.com/company/" target="_blank" rel="nofollow noopener noreferrer" aria-label="LinkedIn" class="psws-round-social"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <div class="psws-bottom-divider"></div>
-                        <a href="#" class="psws-exact-back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
-                    </div>
-                </div>
+    <!-- WhatsApp floating chat -->
+    <div class="psws-whatsapp-popup" id="pswsWhatsappPopup">
+        <div class="psws-whatsapp-header">
+            <div class="psws-whatsapp-header-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+            <div class="psws-whatsapp-header-info">
+                <div class="psws-whatsapp-title">PS Web Studio</div>
+                <div class="psws-whatsapp-status">Replies during working hours</div>
             </div>
+            <button type="button" class="psws-whatsapp-close" id="pswsWhatsappClose" aria-label="Close WhatsApp"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        </div>
+        <div class="psws-whatsapp-body">
+            <div class="psws-whatsapp-message">
+                <p>How can I help you?</p>
+                <div class="psws-whatsapp-time" id="pswsWhatsappTime">Now</div>
+            </div>
+        </div>
+        <div class="psws-whatsapp-footer">
+            <form class="psws-whatsapp-form" id="pswsWhatsappForm">
+                <div class="psws-whatsapp-input-wrapper">
+                    <input type="text" id="pswsWhatsappInput" class="psws-whatsapp-input" placeholder="Write your message..." autocomplete="off" aria-label="WhatsApp message">
+                    <button type="submit" class="psws-whatsapp-send" aria-label="Send WhatsApp message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                </div>
+            </form>
         </div>
     </div>
-</footer>
-            </div>
-        </div>
+    <button type="button" class="psws-whatsapp-launcher" id="pswsWhatsappLauncher" aria-label="Open WhatsApp chat"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
 
-        <!-- Contact / Quote Modal (Same as Home Page) -->
-        <div class="psm-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="psm-box">
-                <button type="button" class="psm-close" id="closeModal" aria-label="Close modal">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- Scripts: deferred, order preserved. Nothing inline depends on jQuery. -->
+    <script src="assets/js/jquery-3.7.1.min.js" defer></script>
+    <script src="assets/js/viewport.jquery.js" defer></script>
+    <script src="assets/js/bootstrap.bundle.min.js" defer></script>
+    <script src="assets/js/gsap.min.js" defer></script>
+    <script src="assets/js/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/ScrollSmoother.min.js" defer></script>
+    <script src="assets/js/split-type.min.js" defer></script>
+    <script src="assets/js/SplitText.min.js" defer></script>
+    <script src="assets/js/jquery.nice-select.min.js" defer></script>
+    <script src="assets/js/jquery.waypoints.js" defer></script>
+    <script src="assets/js/jquery.counterup.min.js" defer></script>
+    <script src="assets/js/swiper-bundle.min.js" defer></script>
+    <script src="assets/js/jquery.meanmenu.min.js" defer></script>
+    <script src="assets/js/jquery.magnific-popup.min.js" defer></script>
+    <script src="assets/js/wow.min.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/form-handler.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
+    <script src="assets/js/ua-icons.js" defer></script>
 
-                <!-- LEFT PANEL -->
-                <aside class="psm-side">
-                    <div class="psm-side-top">
-                        <span class="psm-badge"><i class="fa-regular fa-file-lines"></i></span>
-                        <h2 class="psm-title" id="modalTitle">Request a Project Proposal</h2>
-                        <p class="psm-lead">
-                            Confirm your project details and share your contact information.
-                            We will send a tailored proposal.
-                        </p>
-                    </div>
+    <!-- Contact page form: posts to Netlify Forms and shows a status message -->
+    <script>
+    (function () {
+        var form = document.getElementById('contact-form1');
+        if (!form) return;
+        var btn = document.getElementById('pageFormBtn');
+        var status = document.getElementById('pageFormStatus');
+        var year = document.getElementById('year');
+        if (year) year.textContent = new Date().getFullYear();
 
-                    <div class="psm-summary" id="projectSummary">
-                        <p class="psm-summary-title"><i class="fa-regular fa-clipboard"></i> Project Overview</p>
-                        <div class="psm-row">
-                            <span class="psm-row-label">Service</span>
-                            <span class="psm-row-value" id="summaryService">Custom Web Development</span>
-                        </div>
-                        <div class="psm-row">
-                            <span class="psm-row-label">Estimated Budget</span>
-                            <span class="psm-row-value" id="summaryBudget">Flexible</span>
-                        </div>
-                        <div class="psm-row">
-                            <span class="psm-row-label">Category</span>
-                            <span class="psm-row-value" id="summaryType">Commercial Website</span>
-                        </div>
-                    </div>
+        function show(msg, ok) {
+            status.textContent = msg;
+            status.className = 'pj-form-status ' + (ok ? 'ok' : 'err');
+        }
 
-                    <ul class="psm-perks">
-                        <li><span class="psm-perk-icon"><i class="fa-regular fa-clock"></i></span> Response within one business day</li>
-                        <li><span class="psm-perk-icon"><i class="fa-solid fa-list-check"></i></span> Scope, timeline and cost breakdown</li>
-                        <li><span class="psm-perk-icon"><i class="fa-solid fa-lock"></i></span> Your details stay confidential</li>
-                    </ul>
-                </aside>
-
-                <!-- RIGHT PANEL -->
-                <div class="psm-main">
-                    <h3 class="psm-main-title">Contact Details</h3>
-                    <p class="psm-main-sub">Fields marked <span class="psm-req">*</span> are required.</p>
-
-                    <form id="contactForm" class="modal-form psm-form" name="contact"
-                          method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
-
-                        <input type="hidden" name="form-name" value="contact">
-                        <input type="hidden" name="service" id="modalService">
-                        <input type="hidden" name="budget" id="modalBudget">
-                        <input type="hidden" name="project-type" id="modalProjectType">
-
-                        <div class="psm-fields">
-                            <div class="psm-grid">
-
-                                <div class="psm-field psm-full form-group">
-                                    <label for="modalName">Full Name <span class="psm-req">*</span></label>
-                                    <div class="psm-input">
-                                        <i class="fa-regular fa-user"></i>
-                                        <input type="text" id="modalName" name="name" placeholder="John Smith" autocomplete="name" required>
-                                    </div>
-                                </div>
-
-                                <div class="psm-field form-group">
-                                    <label for="modalEmail">Email <span class="psm-req">*</span></label>
-                                    <div class="psm-input">
-                                        <i class="fa-regular fa-envelope"></i>
-                                        <input type="email" id="modalEmail" name="email" placeholder="name@company.com" autocomplete="email" required>
-                                    </div>
-                                </div>
-
-                                <div class="psm-field form-group">
-                                    <label for="modalPhone">Contact Number <span class="psm-req">*</span></label>
-                                    <div class="psm-input">
-                                        <i class="fa-solid fa-phone"></i>
-                                        <input type="tel" id="modalPhone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required>
-                                    </div>
-                                </div>
-
-                                <div class="psm-field form-group">
-                                    <label for="modalCompany">Company</label>
-                                    <div class="psm-input">
-                                        <i class="fa-regular fa-building"></i>
-                                        <input type="text" id="modalCompany" name="company" placeholder="Company name" autocomplete="organization">
-                                    </div>
-                                </div>
-
-                                <div class="psm-field form-group">
-                                    <label for="modalTimeline">Preferred Timeline</label>
-                                    <div class="psm-input psm-select">
-                                        <i class="fa-regular fa-calendar"></i>
-                                        <select id="modalTimeline" name="timeline">
-                                            <option value="">Select timeline</option>
-                                            <option>Within 2 weeks</option>
-                                            <option>1 month</option>
-                                            <option>2-3 months</option>
-                                            <option>Flexible</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="psm-field psm-full form-group">
-                                    <label for="modalMessage">Project Requirements</label>
-                                    <div class="psm-input psm-textarea">
-                                        <textarea id="modalMessage" name="message" rows="4"
-                                            placeholder="Objectives, key features, reference websites, or anything else we should know."></textarea>
-                                    </div>
-                                </div>
-
-                                <div class="psm-full form-group checkbox-group">
-                                    <label class="psm-check" for="modalAgree">
-                                        <input type="checkbox" id="modalAgree" name="agree" required checked>
-                                        <span>
-                                            I agree to receive project communication regarding my inquiry.
-                                        </span>
-                                    </label>
-                                </div>
-
-                                <div class="psm-full">
-                                    <button type="submit" class="theme-btn submit-btn psm-submit" id="submitBtn">
-                                        <span class="btn-text">
-                                            <i class="fa-regular fa-paper-plane"></i> Submit Project Inquiry
-                                        </span>
-                                        <span class="btn-spinner d-none">
-                                            <i class="fa-solid fa-spinner fa-spin"></i> Processing Request...
-                                        </span>
-                                    </button>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- Success Message -->
-                        <div class="form-success psm-success d-none">
-                            <span class="psm-success-icon"><i class="fa-solid fa-circle-check"></i></span>
-                            <h3>Inquiry Submitted Successfully</h3>
-                            <p>Our team will review your requirements and contact you within one business day.</p>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!--<< All JS Plugins >>-->
-        <script src="assets/js/jquery-3.7.1.min.js"></script>
-        <!--<< Viewport Js >>-->
-        <script src="assets/js/viewport.jquery.js"></script>
-        <!--<< Bootstrap Js >>-->
-        <script src="assets/js/bootstrap.bundle.min.js"></script>
-        <!--<< Gsap Min Js >>-->
-        <script src="assets/js/gsap.min.js"></script>
-        <!--<< ScrollTrigger Min Js >>-->
-        <script src="assets/js/ScrollTrigger.min.js"></script>
-        <!--<< ScrollSmoother Min Js >>-->
-        <script src="assets/js/ScrollSmoother.min.js"></script>
-        <!--<< ScrollToPlugin Min Js >>-->
-        <script src="assets/js/split-type.min.js"></script>
-        <!--<< SplitText Min Js >>-->
-        <script src="assets/js/SplitText.min.js"></script>
-        <!--<< nice-selec Js >>-->
-        <script src="assets/js/jquery.nice-select.min.js"></script>
-        <!--<< Waypoints Js >>-->
-        <script src="assets/js/jquery.waypoints.js"></script>
-        <!--<< Counterup Js >>-->
-        <script src="assets/js/jquery.counterup.min.js"></script>
-        <!--<< Swiper Slider Js >>-->
-        <script src="assets/js/swiper-bundle.min.js"></script>
-        <!--<< MeanMenu Js >>-->
-        <script src="assets/js/jquery.meanmenu.min.js"></script>
-        <!--<< Magnific Popup Js >>-->
-        <script src="assets/js/jquery.magnific-popup.min.js"></script>
-        <!--<< Wow Animation Js >>-->
-        <script src="assets/js/wow.min.js"></script>
-        <!--<< Main.js >>-->
-        <script src="assets/js/main.js"></script>
-        <script src="assets/js/form-handler.js"></script>
-
-        <!-- WhatsApp Floating Chat & Popup -->
-        <!-- WhatsApp Popup -->
-                                    <div class="psws-whatsapp-popup" id="pswsWhatsappPopup">
-                                        <div class="psws-whatsapp-header">
-                                            <div class="psws-whatsapp-header-icon">
-                                                <i class="fa-brands fa-whatsapp"></i>
-                                            </div>
-                                            <div class="psws-whatsapp-header-info">
-                                                <div class="psws-whatsapp-title">PSWeb Studio</div>
-                                                <div class="psws-whatsapp-status">● Typically replies instantly</div>
-                                            </div>
-                                            <button type="button" class="psws-whatsapp-close" id="pswsWhatsappClose" aria-label="Close WhatsApp">
-                                                <i class="fa-solid fa-chevron-down"></i>
-                                            </button>
-                                        </div>
-                                        <div class="psws-whatsapp-body">
-                                            <div class="psws-whatsapp-message">
-                                                <p>How can I help you? :)</p>
-                                                <div class="psws-whatsapp-time" id="pswsWhatsappTime">Now</div>
-                                            </div>
-                                        </div>
-                                        <div class="psws-whatsapp-footer">
-                                            <form class="psws-whatsapp-form" id="pswsWhatsappForm">
-                                                <div class="psws-whatsapp-input-wrapper">
-                                                    <input type="text" id="pswsWhatsappInput" class="psws-whatsapp-input" placeholder="Write your message..." autocomplete="off" aria-label="WhatsApp Message">
-                                                    <button type="submit" class="psws-whatsapp-send" aria-label="Send WhatsApp message">
-                                                        <i class="fa-solid fa-paper-plane"></i>
-                                                    </button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-
-                                    <!-- Floating WhatsApp Button -->
-                                    <button type="button" class="psws-whatsapp-launcher" id="pswsWhatsappLauncher" aria-label="Open WhatsApp Chat">
-                                        <i class="fa-brands fa-whatsapp"></i>
-                                    </button>
-    </body>
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            btn.disabled = true;
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(form)).toString()
+            }).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                form.reset();
+                show('Message sent. I will reply within one business day.', true);
+            }).catch(function () {
+                show('Could not send the message. Please email or WhatsApp instead.', false);
+            }).then(function () { btn.disabled = false; });
+        });
+    })();
+    </script>
+</body>
 </html>

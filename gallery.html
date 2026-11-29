@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="author" content="PS Web Studio">
     <meta name="description" content="Screenshots from PS Web Studio client websites across travel, healthcare and service businesses. Filter by industry and open any project.">
     <meta property="og:type" content="website">
@@ -118,6 +122,34 @@
 </style>
 </head>
 <body>
+<!-- Universal Mobile App Bottom Navigation -->
+<nav class="home-bottom-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="bottom-nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+    <a href="service.html" class="bottom-nav-item">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Services</span>
+    </a>
+    <a href="showcase/" class="bottom-nav-item active">
+        <i class="fa-solid fa-laptop-code"></i>
+        <span>Projects</span>
+    </a>
+    <a href="blog.html" class="bottom-nav-item">
+        <i class="fa-solid fa-newspaper"></i>
+        <span>Blog</span>
+    </a>
+    <a href="about.html" class="bottom-nav-item">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>About</span>
+    </a>
+    <a href="contact.html" class="bottom-nav-item">
+        <i class="fa-solid fa-envelope"></i>
+        <span>Contact</span>
+    </a>
+</nav>
+
 
     <div id="preloader" class="preloader"><div class="spinner"></div></div>
 
@@ -348,10 +380,7 @@
             <div class="col-xl-3 col-lg-4 col-md-12">
                 <div class="psws-brand-card">
                     <div class="psws-brand-hero">
-                        <div class="psws-brand-hero-content">
 
-                            <p class="psws-brand-tagline">Tailor-Made Business Solutions | Digital Presence &amp; More</p>
-                        </div>
                     </div>
                     <div class="psws-brand-body">
                         <h4 class="psws-brand-company-name">PSWeb Studio Private Limited</h4>
@@ -737,5 +766,7 @@
         </div>
     </div>
     <button type="button" class="psws-whatsapp-launcher" id="pswsWhatsappLauncher" aria-label="Open WhatsApp Chat"><i class="fa-brands fa-whatsapp"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
+<script src="assets/js/ua-icons.js" defer></script>
 </body>
 </html>
