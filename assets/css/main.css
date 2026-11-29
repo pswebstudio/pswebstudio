@@ -17854,8 +17854,8 @@ background: var(--theme);
 
     .header-logo img,
     .header-1 .header-left .logo img {
-        height: 38px !important;
-        max-height: 38px !important;
+        height: 60px !important ;
+        max-height: 60px !important;
         width: auto;
     }
 
