@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="index, follow">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="author" content="PS Web Studio">
+    <meta name="description" id="page-desc" content="Discover UPRISE, a personal growth platform to manage habits, routines, goals, tasks, investments and daily cash flow.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" id="og-title" content="UPRISE · A Personal Growth Platform">
+    <meta property="og:description" id="og-desc" content="">
+    <meta property="og:image" id="og-image" content="">
+    <title>UPRISE · Your Money. Your Progress. Your Uprise.</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favico/favicon.ico">
+    <link rel="shortcut icon" href="assets/img/favico/favicon.ico">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/meanmenu.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/nice-select.css">
+    <link rel="stylesheet" href="assets/css/flacticon.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+
+:root {
+    --body: #fff;
+    --black: #000;
+    --white: #fff;
+    --theme: #0d9ce0;
+    --theme-2: #163e8e;
+    --header: #151515;
+    --text: #696969;
+    --border: #C9C9C9;
+    --bg: #F7F7F7;
+    --bg-2: #EDF2DE;
+    --box-shadow: 0px 1px 14px 0px rgba(0, 0, 0, 0.13);
+
+    --pd-green: #12a05c;
+    --pd-green-dark: #0c8449;
+    --pd-green-soft: #e6f5ec;
+    --pd-text: #1b1b1b;
+    --pd-muted: #6e6e6e;
+    --pd-line: #e7e7e7;
+    --pd-page: #f4f4f4;
+    --pd-card: #fff;
+    --pd-panel: #f5f5f5;
+}
+
+/* ===== Project detail: dashboard style (green, soft cards) ===== */
+.pd-page { background: var(--pd-page); padding: 28px 0 72px; color: var(--pd-text); }
+.pd-page img { max-width: 100%; }
+.pd-page a { text-decoration: none; }
+
+/* Top bar */
+.pd-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; margin-top: 130px; }
+.pd-top-title { flex: 1; min-width: 0; }
+.pd-top-title h1 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--pd-text); }
+.pd-top-title p { margin: 2px 0 0; font-size: 13.5px; color: var(--pd-muted); }
+.pd-top-actions { display: flex; gap: 10px; }
+
+.pd-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border: 1px solid var(--pd-line); border-radius: 10px;
+    background: #fff; color: var(--pd-text); font-size: 14px; font-weight: 500;
+    cursor: pointer; line-height: 1.2;
+}
+.pd-btn:hover { border-color: #bdbdbd; }
+.pd-btn.green { background: var(--pd-green); border-color: var(--pd-green); color: #fff; }
+.pd-btn.green:hover { background: var(--pd-green-dark); border-color: var(--pd-green-dark); }
+.pd-btn:focus-visible, .pd-shot:focus-visible, .pd-nav:focus-visible { outline: 2px solid var(--pd-green); outline-offset: 2px; }
+
+/* Cards */
+.pd-card { background: var(--pd-card); border-radius: 16px; }
+
+/* Hero row */
+.pd-hero { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.pd-left { display: grid; gap: 12px; min-width: 0; }
+
+.pd-gallery { position: relative; padding: 0; overflow: hidden; }
+.pd-shot { all: unset; display: block; width: 100%; aspect-ratio: 16 / 9; cursor: zoom-in; background: #e9e9e9; }
+.pd-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.pd-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; border: 0; border-radius: 50%;
+    background: #fff; color: var(--pd-text); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15); font-size: 13px;
+}
+.pd-nav.prev { left: 14px; }
+.pd-nav.next { right: 14px; }
+.pd-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; }
+.pd-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .6); cursor: pointer; }
+.pd-dots button[aria-current="true"] { background: var(--pd-green); }
+
+/* Accordions */
+.pd-acc { padding: 0; }
+.pd-acc summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; font-size: 14px; font-weight: 500; cursor: pointer; list-style: none;
+}
+.pd-acc summary::-webkit-details-marker { display: none; }
+.pd-acc summary i { font-size: 12px; color: var(--pd-muted); transition: transform .2s; }
+.pd-acc[open] summary i { transform: rotate(180deg); }
+.pd-acc-body { padding: 0 18px 18px; font-size: 15px; line-height: 1.7; color: #3d3d3d; }
+.pd-acc-body p { margin: 0; text-align: justify; }
+.pd-acc-body ul { margin: 0; padding-left: 18px; }
+.pd-acc-body li { margin-bottom: 6px; }
+.pd-acc-body .who { margin-top: 10px; font-size: 13.5px; color: var(--pd-muted); }
+
+/* Summary card */
+.pd-summary { padding: 20px; }
+.pd-summary h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.pd-loc { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 13.5px; color: var(--pd-muted); }
+.pd-facts { margin: 0; padding: 6px 16px; border-radius: 12px; background: var(--pd-panel); }
+.pd-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; font-size: 13px; }
+.pd-facts dt { margin: 0; font-weight: 400; color: #4a4a4a; }
+.pd-facts dd { margin: 0; text-align: right; font-weight: 600; color: var(--pd-text); }
+
+.pd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.pd-chip {
+    display: inline-block; padding: 3px 10px; border: 1px solid #222; border-radius: 999px;
+    font-size: 12px; font-weight: 500; line-height: 1.5; background: #fff; color: #222;
+}
+.pd-chip.ok { border-color: var(--pd-green); color: var(--pd-green-dark); background: var(--pd-green-soft); }
+
+/* Stat cards */
+.pd-stats {
+  display: grid;
+  /* grid-template-columns: 1fr 1fr 1fr; */
+  gap: 16px;
+  margin-top: 16px;
+}
+.pd-stat { padding: 18px 20px; }
+.pd-stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pd-stat-label { font-size: 14px; color: #555; }
+.pd-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border: 1px solid var(--pd-line); border-radius: 9px;
+    color: var(--pd-green); font-size: 14px;
+}
+.pd-stat-num { margin: 10px 0 12px; font-size: 32px; font-weight: 400; line-height: 1; }
+.pd-stat-foot { display: flex; flex-wrap: wrap; gap: 6px; }
+.pd-tag { padding: 3px 8px; border-radius: 6px; background: var(--pd-green-soft); color: var(--pd-green-dark); font-size: 12px; }
+
+/* Table */
+.pd-table-card { margin-top: 16px; padding: 18px 16px 8px; }
+.pd-table-card h3 { margin: 0 0 14px 6px; font-size: 16px; font-weight: 600; }
+.pd-scroll { overflow-x: auto; }
+.pd-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; }
+.pd-table th {
+    padding: 11px 12px; background: var(--pd-panel); text-align: left;
+    font-size: 13px; font-weight: 500; color: #555; border-top: 1px solid var(--pd-line); border-bottom: 1px solid var(--pd-line);
+}
+.pd-table td { padding: 14px 12px; border-bottom: 1px solid var(--pd-line); vertical-align: top; line-height: 1.55; }
+.pd-table tr:last-child td { border-bottom: 0; }
+.pd-table td:first-child { width: 150px; font-weight: 600; }
+
+/* Bottom CTA */
+.pd-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 22px 24px; }
+.pd-cta h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.pd-cta p { margin: 0; color: var(--pd-muted); font-size: 14.5px; }
+
+/* Lightbox */
+.pd-lightbox { width: 100%; max-width: min(1200px, 94vw); padding: 0; overflow: visible; border: 0; background: transparent; }
+.pd-lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+.pd-lightbox img { display: block; width: 100%; max-height: 86vh; object-fit: contain; }
+.pd-lightbox button { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; color: #111; cursor: pointer; }
+
+/* Loading / empty */
+.pd-skel { min-height: 70vh; background: var(--pd-page); }
+.pd-skel i { display: block; height: 18px; margin-bottom: 18px; border-radius: 4px; background: #e2e2e2; }
+.pd-empty { padding: 100px 20px; text-align: center; }
+.pd-empty h2 { color: #1a1a1a; font-weight: 600; }
+.pd-empty p { color: var(--pd-muted); }
+
+/* Responsive */
+@media (max-width: 991px) {
+    .pd-hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+    .pd-top { flex-wrap: wrap; }
+    .pd-top-actions { width: 100%; }
+    .pd-top-actions .pd-btn.green { flex: 1; justify-content: center; }
+    .pd-stats { grid-template-columns: minmax(0, 1fr); }
+    .pd-cta .pd-btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pd-acc summary i { transition: none; }
+}
+
+
+/* ===== UPRISE product showcase ===== */
+.uprise-page { background:#f4f7f5; color:#17231d; padding:34px 0 76px; }
+.uprise-wrap { max-width:1240px; margin:0 auto; padding:0 18px; }
+.uprise-hero { display:grid; grid-template-columns:1.02fr .98fr; gap:34px; align-items:center; padding:48px 0 42px; }
+.uprise-eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border:1px solid #d9e8df; border-radius:99px; background:#fff; color:#16834d; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.uprise-hero h1 { margin:18px 0 16px; max-width:650px; font-size:clamp(38px,5vw,64px); line-height:1.04; letter-spacing:-.045em; font-weight:700; color:#14231a; }
+.uprise-hero h1 span { color:#15945a; }
+.uprise-lead { max-width:590px; color:#647168; font-size:17px; line-height:1.75; }
+.uprise-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+.uprise-btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:0 20px; border-radius:10px; background:#15945a; color:#fff!important; font-size:14px; font-weight:600; text-decoration:none!important; transition:.2s ease; }
+.uprise-btn:hover { background:#0e7546; transform:translateY(-2px); }
+.uprise-btn.secondary { background:#fff; border:1px solid #dce6df; color:#24352a!important; }
+.uprise-hero-visual { position:relative; min-width:0; }
+.uprise-hero-visual img { display:block; width:100%; aspect-ratio:1.12/1; object-fit:cover; border-radius:22px; box-shadow:0 22px 60px rgba(20,55,35,.13); }
+.uprise-section-head {margin-bottom: 15px; }
+.uprise-section-head span { color:#15945a; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.uprise-section-head h2 { margin:9px 0 10px; color:#17251c; font-size:clamp(27px,3.5vw,38px); font-weight:700; letter-spacing:-.03em; }
+.uprise-section-head p { margin:0; color:#6b776f; line-height:1.7; }
+.uprise-features { padding:45px 0 52px; }
+.uprise-feature-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.uprise-feature { min-height:174px; padding:22px; border:1px solid #e5ece7; border-radius:15px; background:#fff; }
+.uprise-feature-icon { display:grid; place-items:center; width:42px; height:42px; margin-bottom:18px; border-radius:12px; background:#e8f6ee; color:#15945a; font-size:17px; }
+.uprise-feature h3 { margin:0 0 7px; font-size:16px; font-weight:700; color:#1b2b21; }
+.uprise-feature p { margin:0; color:#748078; font-size:13px; line-height:1.6; }
+.uprise-showcase { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:12px 0 55px; }
+.uprise-showcase-card { overflow:hidden; border-radius:18px; background:#fff; border:1px solid #e5ece7; }
+.uprise-showcase-card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+.uprise-showcase-copy { padding:20px 22px 23px; }
+.uprise-showcase-copy h3 { margin:0 0 7px; font-size:19px; font-weight:700; }
+.uprise-showcase-copy p { margin:0; color:#6d7971; font-size:14px; line-height:1.65; }
+.uprise-bottom-cta { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:30px; border-radius:18px; background:#14251b; color:#fff; }
+.uprise-bottom-cta h2 { margin:0 0 7px; color:#fff; font-size:25px; font-weight:700; }
+.uprise-bottom-cta p { margin:0; color:#c4d2c8; font-size:14px; }
+.uprise-bottom-cta .uprise-btn { flex-shrink:0; background:#27a968; }
+.uprise-credit { margin-top:18px; text-align:center; color:#8a968e; font-size:12px; }
+@media(max-width:991px) {
+ .uprise-hero { grid-template-columns:1fr; gap:25px; padding-top:25px; }
+ .uprise-hero-visual { max-width:760px; }
+ .uprise-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+ .uprise-page { padding-top:18px; }
+ .uprise-hero { padding:22px 0 28px; }
+ .uprise-lead { font-size:15px; }
+ .uprise-feature-grid,.uprise-showcase { grid-template-columns:1fr; }
+ .uprise-feature { min-height:0; }
+ .uprise-bottom-cta { align-items:flex-start; flex-direction:column; padding:24px; }
+ .uprise-bottom-cta .uprise-btn { width:100%; }
+}
+
+</style>
+</head>
+<body>
+<!-- Universal Mobile App Bottom Navigation -->
+<nav class="home-bottom-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="bottom-nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+    <a href="service.html" class="bottom-nav-item">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Services</span>
+    </a>
+    <a href="showcase/" class="bottom-nav-item active">
+        <i class="fa-solid fa-laptop-code"></i>
+        <span>UPRISE</span>
+    </a>
+    <a href="blog.html" class="bottom-nav-item">
+        <i class="fa-solid fa-newspaper"></i>
+        <span>Blog</span>
+    </a>
+    <a href="about.html" class="bottom-nav-item">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>About</span>
+    </a>
+    <a href="contact.html" class="bottom-nav-item">
+        <i class="fa-solid fa-envelope"></i>
+        <span>Contact</span>
+    </a>
+</nav>
+
+
+    <!-- Preloader Start -->
+    <div id="preloader" class="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- MouseCursor Start -->
+    <div class="mouseCursor cursor-outer"></div>
+    <div class="mouseCursor cursor-inner"></div>
+
+        <!-- Offcanvas Mobile Menu Start -->
+        <div class="fix-area">
+            <div class="offcanvas__info">
+                <div class="offcanvas__wrapper">
+                    <div class="offcanvas__content">
+                        <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                            <div class="offcanvas__logo">
+                                <a href="index.html">
+                                    <img src="assets/img/logo/psweb-logo.png" alt="PS Web Studio logo">
+                                </a>
+                            </div>
+                            <div class="offcanvas__close">
+                                <button aria-label="Close menu">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text d-none d-xl-block">
+                            PS Web Studio builds fast, responsive, SEO-friendly websites for businesses across travel, healthcare, and services - from frontend development to full site delivery.
+                        </p>
+                        <div class="mobile-menu fix mb-3"></div>
+                        <div class="offcanvas__contact">
+                            <h3>Let's Build Something Great</h3>
+
+                            <div class="contact-info mt-3 mb-4">
+                                <p class="text text-md">
+                                    <i class="fa-solid fa-envelope me-2"></i>
+                                    <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
+                                </p>
+                                <p class="text text-md mt-2">
+                                    <i class="fa-solid fa-phone me-2"></i>
+                                    <a href="tel:+918793400545">+91 87934 00545</a>
+                                </p>
+                                <p class="text text-md mt-2">
+                                    <i class="fa-solid fa-globe me-2"></i>
+                                    <a href="https://pswebstudio.netlify.app/" target="_blank" rel="noopener noreferrer">pswebstudio.netlify.app</a>
+                                </p>
+                            </div>
+
+                            <a href="javascript:void(0);" onclick="openQuoteModal()" class="theme-btn theme-btn-sm gap-2 log-bt">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Start a Project
+                            </a>
+
+                            <h3 class="mb-0 mt-4">Connect With Us</h3>
+
+                            <div class="social-icon d-flex align-items-center">
+                                <a href="https://www.instagram.com/your-instagram/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="https://www.linkedin.com/company/your-company/" target="_blank" rel="nofollow noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="https://www.facebook.com/your-page/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="https://wa.me/918793400545" target="_blank" rel="nofollow noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="offcanvas__overlay"></div>
+
+        <!-- Header Top Section Start -->
+        <div class="header-top-section">
+            <div class="container-fluid">
+                <div class="header-top-wrapper">
+                    <p>
+                        <span>PSWeb Studio</span> - need a fast, modern website for your business? <a href="javascript:void(0);" onclick="openQuoteModal()" class="topbar-lets-talk"><b>Let's Talk</b> <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </p>
+                    <div class="header-right">
+                        <ul class="header-list">
+                            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a></li>
+                            <li><i class="fa-solid fa-phone"></i> <a href="tel:+918793400545">+91 87934 00545</a></li>
+                            <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Main Section Start -->
+        <header id="header-sticky" class="header-1">
+            <div class="container-fluid">
+                <div class="mega-menu-wrapper">
+                    <div class="header-main">
+                        <div class="header-left">
+                            <div class="logo">
+                                <a href="index.html" class="header-logo">
+                                    <img src="assets/img/logo/psweb-logo.png" alt="PS Web Studio logo">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="header-right d-flex justify-content-end align-items-center">
+                            <div class="mean__menu-wrapper">
+                                <div class="main-menu">
+                                    <nav id="mobile-menu">
+                                        <ul>
+                                            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                                            <li><a href="service.html"><i class="fa-solid fa-layer-group"></i> Services</a></li>
+                                            <li class="active"><a href="showcase/"><i class="fa-solid fa-laptop-code"></i> Projects</a></li>
+                                            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+                                            <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                                            <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="header-button">
+                                <a href="javascript:void(0);" onclick="openQuoteModal()" class="theme-btn">Get a Quote</a>
+                            </div>
+                            <div class="header__hamburger my-auto">
+                                <div class="sidebar__toggle">
+                                    <i class="fa-solid fa-bars-staggered"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- UPRISE Product Showcase -->
+            <main id="projectContent" class="uprise-page">
+                <div class="uprise-wrap">
+                    <section class="uprise-hero" aria-labelledby="uprise-title">
+                        <div>
+                            <span class="uprise-eyebrow"><i class="fa-solid fa-arrow-trend-up"></i> A personal growth platform</span>
+                            <h1 id="uprise-title">Your money. Your progress. <span>Your Uprise.</span></h1>
+                            <p class="uprise-lead">
+                                UPRISE brings your daily routines, habits, goals, tasks, journal,
+                                investments and cash flow into one place, helping you stay aware
+                                of your choices and make steady progress.
+                            </p>
+                            <div class="uprise-actions">
+                                <a class="uprise-btn" href="https://uprise-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+                                    Open UPRISE <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a class="uprise-btn secondary" href="https://www.instagram.com/get.upriseapp/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-instagram"></i> Follow on Instagram
+                                </a>
+                            </div>
+                        </div>
+                        <div class="uprise-hero-visual">
+                            <img src="assets/img/uprise-ban.jpg" alt="UPRISE personal growth and productivity app preview" loading="eager">
+                        </div>
+                    </section>
+
+                    <section class="uprise-features" aria-labelledby="uprise-features-title">
+                        <div class="uprise-section-head">
+                            <span>One platform, many parts of life</span>
+                            <h2 id="uprise-features-title">Bring your progress together</h2>
+                            <p>Tools to help you organise your day, build consistency and understand your financial activity.</p>
+                        </div>
+
+                        <div class="uprise-feature-grid">
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                                <h3>Daily Routine</h3>
+                                <p>Structure your day and keep important routines visible.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-repeat"></i></div>
+                                <h3>Habit Tracking</h3>
+                                <p>Build positive habits and monitor your consistency.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-bullseye"></i></div>
+                                <h3>Goals &amp; Vision</h3>
+                                <p>Define what matters and keep your future plans in view.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-list-check"></i></div>
+                                <h3>Tasks &amp; Focus</h3>
+                                <p>Organise priorities and give your attention to the next task.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-wallet"></i></div>
+                                <h3>Daily Cash Flow</h3>
+                                <p>Record income and expenses to understand your money movement.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                                <h3>Investments</h3>
+                                <p>Keep your investment holdings and portfolio information organised.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-book-open"></i></div>
+                                <h3>Journal</h3>
+                                <p>Capture thoughts, reflections and ideas in one personal space.</p>
+                            </article>
+                            <article class="uprise-feature">
+                                <div class="uprise-feature-icon"><i class="fa-solid fa-brain"></i></div>
+                                <h3>AI Coach</h3>
+                                <p>Use guided assistance to reflect, plan and stay focused.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="uprise-showcase" aria-label="UPRISE product highlights">
+                        <article class="uprise-showcase-card">
+                            <img src="assets/img/uprise-ban-2.jpg" alt="UPRISE app experience preview" loading="lazy">
+                            <div class="uprise-showcase-copy">
+                                <h3>Make everyday actions count</h3>
+                                <p>Bring routines, habits and tasks into a clearer daily workflow, so you can focus on consistent action rather than scattered lists.</p>
+                            </div>
+                        </article>
+                        <article class="uprise-showcase-card">
+                            <img src="assets/img/uprise-ban.jpg" alt="UPRISE dashboard and personal finance tools" loading="lazy">
+                            <div class="uprise-showcase-copy">
+                                <h3>See more of your progress</h3>
+                                <p>Keep personal goals and financial activity in the same workspace, with tools designed to help you review where you are.</p>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section class="uprise-bottom-cta" aria-label="Try UPRISE">
+                        <div>
+                            <h2>Start building your next chapter.</h2>
+                            <p>Explore UPRISE and bring your daily progress into one place.</p>
+                        </div>
+                        <a class="uprise-btn" href="https://uprise-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+                            Get started <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </section>
+                    <p class="uprise-credit">Designed and developed by PSWeb Studio.</p>
+                </div>
+            </main>
+
+            <!-- Footer Section Start -->
+            <footer class="psws-pro-footer header-bg fix">
+    <div class="container">
+        <!-- Top Section: Brand Card + 4 Columns -->
+        <div class="row g-4 align-items-start">
+
+            <!-- Left: Profile / Contact Card -->
+            <div class="col-xl-3 col-lg-4 col-md-12">
+                <div class="psws-brand-card">
+                    <div class="psws-brand-hero">
+
+                    </div>
+                    <div class="psws-brand-body">
+                        <h4 class="psws-brand-company-name">PSWeb Studio Private Limited</h4>
+                        <ul class="psws-brand-info-list">
+                            <li>
+                                <div class="psws-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="psws-info-text">
+                                    <strong>Address:</strong>
+                                    <span>Mumbai, Maharashtra, India · Serving Global Clients</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="psws-info-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="psws-info-text">
+                                    <strong>Call us:</strong>
+                                    <a href="tel:+918793400545">+91 87934 00545</a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="psws-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="psws-info-text">
+                                    <strong>Email us:</strong>
+                                    <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="psws-info-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                <div class="psws-info-text">
+                                    <strong>Support &amp; Inquiries:</strong>
+                                    <a href="mailto:pswebstudio.dev@gmail.com">pswebstudio.dev@gmail.com</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: Actual Website Navigation -->
+            <div class="col-xl-9 col-lg-8 col-md-12">
+                <div class="row g-4">
+
+                    <!-- Col 1: Web Development -->
+                    <div class="col-lg-3 col-md-6 col-6">
+                        <div class="psws-nav-col">
+                            <h4 class="psws-nav-heading">Web Development</h4>
+                            <ul class="psws-nav-list">
+                                <li><a href="service.html">Custom Websites</a></li>
+                                <li><a href="service.html">Corporate Portals</a></li>
+                                <li><a href="service.html">Responsive UI Design</a></li>
+                                <li><a href="service.html">Landing Pages</a></li>
+                                <li><a href="service.html">Frontend Engineering</a></li>
+                                <li><a href="pricing.html">Development Plans</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Col 2: Web Platforms -->
+                    <div class="col-lg-3 col-md-6 col-6">
+                        <div class="psws-nav-col">
+                            <h4 class="psws-nav-heading">Web Platforms</h4>
+                            <ul class="psws-nav-list">
+                                <li><a href="service.html">Dynamic Web Apps</a></li>
+                                <li><a href="service.html">CRM &amp; Dashboards</a></li>
+                                <li><a href="service.html">Admin Panels</a></li>
+                                <li><a href="service.html">PHP &amp; Laravel Systems</a></li>
+                                <li><a href="service.html">API Integrations</a></li>
+                                <li><a href="showcase/">Live Systems</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Col 3: Explore & Plan -->
+                    <div class="col-lg-3 col-md-6 col-6">
+                        <div class="psws-nav-col">
+                            <h4 class="psws-nav-heading">Explore &amp; Plan</h4>
+                            <ul class="psws-nav-list">
+                                <li><a href="javascript:void(0);" onclick="openQuoteModal()">Plan My Website</a></li>
+                                <li><a href="showcase/">Client Showcase</a></li>
+                                <li><a href="pricing.html">Pricing Packages</a></li>
+                                <li><a href="plans.html">Monthly Maintenance</a></li>
+                                <li><a href="blog.html">Tech Insights &amp; Guides</a></li>
+                                <li><a href="faq.html">FAQ</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Col 4: Company & Policies -->
+                    <div class="col-lg-3 col-md-6 col-6">
+                        <div class="psws-nav-col">
+                            <h4 class="psws-nav-heading">Company &amp; Policies</h4>
+                            <ul class="psws-nav-list">
+                                <li><a href="about.html">About Us</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+                                <li><a href="privacy.html">Privacy Policy</a></li>
+                                <li><a href="terms.html">Terms &amp; Conditions</a></li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Middle Strip: Subscribe For Updates + Direct WhatsApp Consultation -->
+                <div class="psws-footer-mid-row mt-4">
+                    <div class="row g-4 align-items-center">
+
+                        <!-- Left: Subscribe for Tech & Web Updates -->
+                        <div class="col-lg-7 col-md-12">
+                            <div class="psws-mid-subscribe">
+                                <h4 class="psws-sub-title">
+                                    <span class="psws-sub-icon">✉</span>
+                                    <span>Subscribe for Tech &amp; Web Updates</span>
+                                </h4>
+                                <p class="psws-sub-lead">Get latest website trends, optimization tips, and digital presence insights delivered to your inbox.</p>
+                                <form action="#" class="psws-image-sub-form">
+                                    <div class="psws-image-sub-wrap">
+                                        <span class="psws-mail-ico"><i class="fa-regular fa-envelope"></i></span>
+                                        <input type="email" name="email" id="newsletter-email" placeholder="Enter your email address..." required autocomplete="email">
+                                        <button type="submit" class="psws-image-sub-btn">
+                                            <span>Subscribe</span> <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                                <div class="psws-sub-privacy">
+                                    <i class="fa-solid fa-circle-check text-success"></i>
+                                    <span>We respect your privacy. No spam, just great digital updates.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: WhatsApp Direct Connect & Consultation (Replaces Payment Security) -->
+                        <div class="col-lg-5 col-md-12">
+                            <div class="psws-mid-wa-card">
+                                <h4 class="psws-mid-wa-heading">Direct Consultation &amp; Support</h4>
+                                <div class="psws-wa-badge-box">
+                                    <a href="https://wa.me/918793400545" target="_blank" rel="noopener noreferrer" class="psws-wa-hero-link" title="Chat on WhatsApp">
+                                        <div class="psws-wa-icon-large">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                        </div>
+                                        <div class="psws-wa-hero-info">
+                                            <span class="psws-wa-status-text">Instant Project Discussion</span>
+                                            <span class="psws-wa-number-bold">+91 87934 00545</span>
+                                            <span class="psws-wa-sub-note">Available Mon - Sat · 9 AM to 7 PM IST</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="psws-wa-perks-row">
+                                    <span><i class="fa-solid fa-shield-halved text-success"></i> Verified Studio</span>
+                                    <span><i class="fa-solid fa-bolt text-warning"></i> Fast Reply (&lt; 15 mins)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Copyright & Social Network Strip -->
+    <div class="psws-exact-footer-bottom">
+        <div class="container">
+            <div class="row align-items-center justify-content-between g-2">
+                <div class="col-md-7 col-12 text-center text-md-start">
+                    <p class="psws-copyright-text">
+                        © 2026 <strong class="text-primary-light">PSWeb Studio</strong> Private Limited. All rights reserved. · <a href="admin/" class="text-white" style="text-decoration:none;font-size:12px;" title="Admin Portal"><i class="fa-solid fa-lock" style="font-size:10px;"></i> Admin</a>
+                    </p>
+                </div>
+                <div class="col-md-5 col-12">
+                    <div class="psws-bottom-social-bar d-flex align-items-center justify-content-center justify-content-md-end gap-2">
+                        <span class="psws-social-label">Connect with our Social Network:</span>
+                        <a href="https://www.facebook.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Facebook" class="psws-round-social"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="nofollow noopener noreferrer" aria-label="Instagram" class="psws-round-social"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/" target="_blank" rel="nofollow noopener noreferrer" aria-label="LinkedIn" class="psws-round-social"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <div class="psws-bottom-divider"></div>
+                        <a href="#" class="psws-exact-back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+        </div>
+    </div>
+
+    <!-- Contact / Quote Modal (Same as Home Page) -->
+            <div class="psm-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <div class="psm-box">
+                    <button type="button" class="psm-close" id="closeModal" aria-label="Close modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <!-- LEFT PANEL -->
+                    <aside class="psm-side">
+                        <div class="psm-side-top">
+                            <span class="psm-badge"><i class="fa-regular fa-file-lines"></i></span>
+                            <h2 class="psm-title" id="modalTitle">Request a Project Proposal</h2>
+                            <p class="psm-lead">
+                                Confirm your project details and share your contact information.
+                                We will send a tailored proposal.
+                            </p>
+                        </div>
+
+                        <div class="psm-summary" id="projectSummary">
+                            <p class="psm-summary-title"><i class="fa-regular fa-clipboard"></i> Project Overview</p>
+                            <div class="psm-row">
+                                <span class="psm-row-label">Service</span>
+                                <span class="psm-row-value" id="summaryService">Custom Web Development</span>
+                            </div>
+                            <div class="psm-row">
+                                <span class="psm-row-label">Estimated Budget</span>
+                                <span class="psm-row-value" id="summaryBudget">Flexible</span>
+                            </div>
+                            <div class="psm-row">
+                                <span class="psm-row-label">Category</span>
+                                <span class="psm-row-value" id="summaryType">Commercial Website</span>
+                            </div>
+                        </div>
+
+                        <ul class="psm-perks">
+                            <li><span class="psm-perk-icon"><i class="fa-regular fa-clock"></i></span> Response within one business day</li>
+                            <li><span class="psm-perk-icon"><i class="fa-solid fa-list-check"></i></span> Scope, timeline and cost breakdown</li>
+                            <li><span class="psm-perk-icon"><i class="fa-solid fa-lock"></i></span> Your details stay confidential</li>
+                        </ul>
+                    </aside>
+
+                    <!-- RIGHT PANEL -->
+                    <div class="psm-main">
+                        <h3 class="psm-main-title">Contact Details</h3>
+                        <p class="psm-main-sub">Fields marked <span class="psm-req">*</span> are required.</p>
+
+                        <form id="contactForm" class="modal-form psm-form" name="contact"
+                              method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+
+                            <input type="hidden" name="form-name" value="contact">
+                            <input type="hidden" name="service" id="modalService">
+                            <input type="hidden" name="budget" id="modalBudget">
+                            <input type="hidden" name="project-type" id="modalProjectType">
+
+                            <div class="psm-fields">
+                                <div class="psm-grid">
+
+                                    <div class="psm-field psm-full form-group">
+                                        <label for="modalName">Full Name <span class="psm-req">*</span></label>
+                                        <div class="psm-input">
+                                            <i class="fa-regular fa-user"></i>
+                                            <input type="text" id="modalName" name="name" placeholder="John Smith" autocomplete="name" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="psm-field form-group">
+                                        <label for="modalEmail">Email <span class="psm-req">*</span></label>
+                                        <div class="psm-input">
+                                            <i class="fa-regular fa-envelope"></i>
+                                            <input type="email" id="modalEmail" name="email" placeholder="name@company.com" autocomplete="email" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="psm-field form-group">
+                                        <label for="modalPhone">Contact Number <span class="psm-req">*</span></label>
+                                        <div class="psm-input">
+                                            <i class="fa-solid fa-phone"></i>
+                                            <input type="tel" id="modalPhone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="psm-field form-group">
+                                        <label for="modalCompany">Company</label>
+                                        <div class="psm-input">
+                                            <i class="fa-regular fa-building"></i>
+                                            <input type="text" id="modalCompany" name="company" placeholder="Company name" autocomplete="organization">
+                                        </div>
+                                    </div>
+
+                                    <div class="psm-field form-group">
+                                        <label for="modalTimeline">Preferred Timeline</label>
+                                        <div class="psm-input psm-select">
+                                            <i class="fa-regular fa-calendar"></i>
+                                            <select id="modalTimeline" name="timeline">
+                                                <option value="">Select timeline</option>
+                                                <option>Within 2 weeks</option>
+                                                <option>1 month</option>
+                                                <option>2-3 months</option>
+                                                <option>Flexible</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="psm-field psm-full form-group">
+                                        <label for="modalMessage">Project Requirements</label>
+                                        <div class="psm-input psm-textarea">
+                                            <textarea id="modalMessage" name="message" rows="4"
+                                                placeholder="Objectives, key features, reference websites, or anything else we should know."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="psm-full form-group checkbox-group">
+                                        <label class="psm-check" for="modalAgree">
+                                            <input type="checkbox" id="modalAgree" name="agree" required checked>
+                                            <span>
+                                                I agree to receive project communication regarding my inquiry.
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="psm-full">
+                                        <button type="submit" class="theme-btn submit-btn psm-submit" id="submitBtn">
+                                            <span class="btn-text">
+                                                <i class="fa-regular fa-paper-plane"></i> Submit Project Inquiry
+                                            </span>
+                                            <span class="btn-spinner d-none">
+                                                <i class="fa-solid fa-spinner fa-spin"></i> Processing Request...
+                                            </span>
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Success Message -->
+                            <div class="form-success psm-success d-none">
+                                <span class="psm-success-icon"><i class="fa-solid fa-circle-check"></i></span>
+                                <h3>Inquiry Submitted Successfully</h3>
+                                <p>Our team will review your requirements and contact you within one business day.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/viewport.jquery.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+    <script src="assets/js/split-type.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/jquery.waypoints.js"></script>
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/form-handler.js"></script>
+
+    <!-- Preloader Hide Fix -->
+    <script>
+    (function() {
+        function hidePreloader() {
+            var preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.classList.add('hide');
+                setTimeout(function() { preloader.style.display = 'none'; }, 500);
+            }
+        }
+        hidePreloader();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hidePreloader);
+        }
+        setTimeout(hidePreloader, 2000);
+    })();
+    </script>
+
+    <!-- WhatsApp Floating Chat & Popup -->
+    <div class="psws-whatsapp-popup" id="pswsWhatsappPopup">
+        <div class="psws-whatsapp-header">
+            <div class="psws-whatsapp-header-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="psws-whatsapp-header-info">
+                <div class="psws-whatsapp-title">PSWeb Studio</div>
+                <div class="psws-whatsapp-status">● Typically replies instantly</div>
+            </div>
+            <button type="button" class="psws-whatsapp-close" id="pswsWhatsappClose" aria-label="Close WhatsApp">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="psws-whatsapp-body">
+            <div class="psws-whatsapp-message">
+                <p>How can I help you? :)</p>
+                <div class="psws-whatsapp-time" id="pswsWhatsappTime">23:03</div>
+            </div>
+        </div>
+        <div class="psws-whatsapp-footer">
+            <form class="psws-whatsapp-form" id="pswsWhatsappForm">
+                <div class="psws-whatsapp-input-wrapper">
+                    <input type="text" id="pswsWhatsappInput" class="psws-whatsapp-input" placeholder="Write your message..." autocomplete="off" aria-label="WhatsApp Message">
+                    <button type="submit" class="psws-whatsapp-send" aria-label="Send WhatsApp message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <button type="button" class="psws-whatsapp-launcher" id="pswsWhatsappLauncher" aria-label="Open WhatsApp Chat">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
+<script src="assets/js/ua-icons.js" defer></script>
+</body>
+</html>
