@@ -53,6 +53,7 @@
    ========================================================================== */
 .ott-hero-section {
   position: relative;
+  padding-top: 250px;
   width: 100%;
   min-height: 560px;
   height: clamp(520px, 72vh, 700px);
@@ -1563,4 +1564,29 @@
 
   .ott-hero-slide.is-active .ott-hero-slide-bg { transform: none; }
   .ott-hero-dot.is-active::after { animation: none; }
+}
+
+@media (max-width: 991px) and (max-height: 500px) {
+  .ott-hero-section {
+    height: 100vh !important;
+    height: 100svh !important;
+    min-height: 0 !important;
+    padding-bottom: 0;
+  }
+
+  .ott-hero-details {
+    padding: 0 0 calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .ott-hero-brand-header { margin-bottom: 6px; }
+  .ott-hero-tagline-lead { margin-bottom: 4px; font-size: 10px; }
+  .ott-hero-title-display { font-size: clamp(26px, 4vw, 36px) !important; line-height: 1.05 !important; }
+  .ott-hero-badge-row { margin: 4px 0; font-size: 12px; }
+
+  .ott-hero-meta-row,
+  .ott-hero-synopsis,
+  .ott-hero-genres { display: none; }
+
+  .ott-hero-actions { margin-top: 0; }
+  .ott-btn-watch { min-height: 44px; padding: 10px 24px; }
 }
