@@ -2536,7 +2536,7 @@
   .ott-btn-plus { width: 46px; height: 46px; font-size: 16px; }
   .ott-hero-dots { margin-top: 20px; }
 
-  .ott-tray-section { padding-bottom: 28px; }
+  .ott-tray-section { padding-bottom: 28px; display:none}
   .ott-tray-header { margin-bottom: 12px; }
   .ott-tray-heading { font-size: 18px; }
   .ott-tray-nav-arrows { display: none; } /* swipe on mobile */
@@ -2554,6 +2554,10 @@
   .ott-svc-tray-header { padding-bottom: 18px; gap: 6px 12px; }
   .ott-svc-arrow { width: 36px; height: 36px; font-size: 13px; }
   .ott-svc-card { flex-basis: clamp(220px, 68vw, 260px); }
+  .psws-choose-grid{
+    background: none;
+    padding: 0;
+  }
 }
 
 /* ==========================================================================
@@ -2607,4 +2611,17 @@
 
   .ott-hero-actions { margin-top: 0; }
   .ott-btn-watch { min-height: 44px; padding: 10px 24px; }
+}
+
+@media (max-width: 767px) {
+  .news-card-items .news-image img{
+    aspect-ratio: 16/9;
+  }
+  .news-blog-carousel.swiper .swiper-slide {
+    height: auto;
+  }
+
+  .news-blog-carousel.swiper .news-card-items {
+    height: 100%;
+  }
 }

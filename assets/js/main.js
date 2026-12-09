@@ -96,24 +96,26 @@
         });
 
         //>> Video Popup Start <<//
-        $(".img-popup").magnificPopup({
-            type: "image",
-            gallery: {
-                enabled: true,
-            },
-        });
+        if (typeof $.fn.magnificPopup === "function") {
+            $(".img-popup").magnificPopup({
+                type: "image",
+                gallery: {
+                    enabled: true,
+                },
+            });
 
-        $(".img-popup2").magnificPopup({
-            type: "image",
-            gallery: {
-                enabled: true,
-            },
-        });
+            $(".img-popup2").magnificPopup({
+                type: "image",
+                gallery: {
+                    enabled: true,
+                },
+            });
 
-        $(".video-popup").magnificPopup({
-            type: "iframe",
-            callbacks: {},
-        });
+            $(".video-popup").magnificPopup({
+                type: "iframe",
+                callbacks: {},
+            });
+        }
 
         //>> Counterup Start <<//
         $(".count").counterUp({
@@ -588,7 +590,8 @@
                 " - $ " + $(".price-slider-range").slider("values", 1));
         }
 
-        if ($(".text-anim").length) {
+        if ($(".text-anim").length && typeof SplitText !== "undefined" &&
+            typeof ScrollTrigger !== "undefined" && typeof gsap !== "undefined") {
             let staggerAmount = 0.03,
                 translateXValue = 20,
                 delayValue = 0.1,
@@ -618,8 +621,10 @@
         /* ================================
            Smooth Scroller And Title Animation Js Start
         ================================ */
-        if ($('#smooth-wrapper').length && $('#smooth-content').length) {
-            gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+        if ($('#smooth-wrapper').length && $('#smooth-content').length &&
+            typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined" &&
+            typeof ScrollSmoother !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
             gsap.config({
                 nullTargetWarn: false,

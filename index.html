@@ -1225,7 +1225,8 @@
             Practical guides for businesses planning, rebuilding, or improving their websites.
         </p>
 
-        <div class="row">
+        <div class="news-blog-carousel" id="homeBlogCarousel" aria-label="Latest blog articles">
+          <div class="row news-blog-carousel-track">
 
             <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".1s">
                 <article class="content-card news-card-items related">
@@ -1327,6 +1328,7 @@
                 </article>
             </div>
 
+          </div>
         </div>
     </div>
 </section>
@@ -2108,11 +2110,10 @@
         <script defer src="assets/js/jquery-3.7.1.min.js"></script>
         <script defer src="assets/js/viewport.jquery.js"></script>
         <script defer src="assets/js/bootstrap.bundle.min.js"></script>
-        <script defer src="assets/js/jquery.magnific-popup.min.js"></script>
         <script defer src="assets/js/gsap.min.js"></script>
         <script defer src="assets/js/ScrollTrigger.min.js"></script>
         <script defer src="assets/js/ScrollSmoother.min.js"></script>
-        <script defer src="assets/js/split-type.min.js"></script>
+
         <script defer src="assets/js/SplitText.min.js"></script>
         <script defer src="assets/js/jquery.nice-select.min.js"></script>
         <script defer src="assets/js/jquery.waypoints.js"></script>
@@ -2122,6 +2123,58 @@
         <script defer src="assets/js/wow.min.js"></script>
         <script defer src="assets/js/main.js"></script>
         <script defer src="assets/js/form-handler.js"></script>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const carousel = document.getElementById('homeBlogCarousel');
+            if (!carousel || typeof Swiper === 'undefined') return;
+
+            const wrapper = carousel.querySelector('.news-blog-carousel-track');
+            if (!wrapper) return;
+
+            const mobileQuery = window.matchMedia('(max-width: 767px)');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let blogSwiper = null;
+
+            function syncBlogCarousel() {
+                if (mobileQuery.matches && !blogSwiper) {
+                    carousel.classList.add('swiper');
+                    wrapper.classList.remove('row');
+                    wrapper.classList.add('swiper-wrapper');
+                    Array.from(wrapper.children).forEach((slide) => {
+                        slide.classList.add('swiper-slide');
+                    });
+
+                    blogSwiper = new Swiper(carousel, {
+                        slidesPerView: 1.15,
+                        spaceBetween: 12,
+                        speed: 600,
+                        loop: true,
+                        autoplay: reducedMotionQuery.matches
+                            ? false
+                            : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }
+                    });
+                } else if (!mobileQuery.matches && blogSwiper) {
+                    blogSwiper.destroy(true, true);
+                    blogSwiper = null;
+                    carousel.classList.remove('swiper');
+                    carousel.classList.remove('swiper-backface-hidden');
+                    wrapper.classList.remove('swiper-wrapper');
+                    wrapper.classList.add('row');
+                    Array.from(wrapper.children).forEach((slide) => {
+                        slide.classList.remove('swiper-slide');
+                    });
+                }
+            }
+
+            syncBlogCarousel();
+            if (typeof mobileQuery.addEventListener === 'function') {
+                mobileQuery.addEventListener('change', syncBlogCarousel);
+            } else {
+                mobileQuery.addListener(syncBlogCarousel);
+            }
+        });
+        </script>
 
         <!-- Supabase: loads projects for the Selected Projects slider.
              The anon key is public by design. Row Level Security MUST be enabled on the
@@ -2590,7 +2643,7 @@
             });
         });
         </script>
-    <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
-<script src="assets/js/ua-icons.js" defer></script>
+
+
 </body>
 </html>
