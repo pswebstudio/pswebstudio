@@ -4612,8 +4612,8 @@ gap: 15px;
   overflow: hidden;
   white-space: nowrap;
   display: flex;
-  gap: 45px;
-  padding: 30px 0;
+  gap: 50px;
+  padding: 20px 0;
   border-top: 1px solid rgba(20, 24, 22, 0.1);
 }
 .scrolling-wrap .comm {
@@ -4677,7 +4677,6 @@ gap: 15px;
   }
 }
 .scrolling-wrap.style-2 {
-  border-top: none;
   border-bottom: 1px solid rgba(20, 24, 22, 0.1);
 }
 .scrolling-wrap.style-2 .comm {
@@ -9457,9 +9456,6 @@ gap: 15px;
   margin-bottom: 20px;
 }
 
-.news-card-items {
-  margin-top: 30px;
-}
 .news-card-items .news-image {
   position: relative;
   border-radius: 10px;

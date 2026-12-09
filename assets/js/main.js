@@ -160,6 +160,10 @@
                     delay: 2000,
                     disableOnInteraction: false,
                 },
+                navigation: {
+                    nextEl: ".psws-review-next",
+                    prevEl: ".psws-review-prev",
+                },
                 pagination: {
                     el: ".dot2",
                     clickable: true,
