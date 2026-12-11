@@ -191,6 +191,7 @@
         <a class="ad-link active" data-section="dashboard" href="#"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
         <a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a>
         <a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs</a>
+        <a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox</a>
         <a class="ad-link" data-section="services" href="#"><i class="fa-solid fa-gears"></i> Services</a>
         <a class="ad-link" data-section="testimonials" href="#"><i class="fa-regular fa-comment"></i> Testimonials</a>
     </nav>
@@ -201,6 +202,7 @@
                 <li><a class="ad-link active" data-section="dashboard" href="#"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a></li>
                 <li><a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a></li>
                 <li><a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs</a></li>
+                <li><a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox</a></li>
                 <li><a class="ad-link" data-section="services" href="#"><i class="fa-solid fa-gears"></i> Services</a></li>
                 <li><a class="ad-link" data-section="testimonials" href="#"><i class="fa-regular fa-comment"></i> Testimonials</a></li>
                 <li class="ad-nav-sep" aria-hidden="true"></li>
@@ -337,6 +339,7 @@
                     case 'dashboard': area.innerHTML = await getDashboardHTML(); break;
                     case 'projects': area.innerHTML = await getProjectsHTML(); bindProjectSearch(); break;
                     case 'blogs': area.innerHTML = await getBlogsHTML(); break;
+                    case 'inbox': area.innerHTML = await getChatInboxHTML(); break;
                     case 'services': area.innerHTML = comingSoon('Services'); break;
                     case 'testimonials': area.innerHTML = comingSoon('Testimonials'); break;
                     default: area.innerHTML = `<div class="ad-empty">Select a section from the sidebar.</div>`;
@@ -358,7 +361,27 @@
             if (action === 'new-blog') openBlogForm();
             if (action === 'edit-blog') openBlogForm(id);
             if (action === 'delete-blog') deleteBlog(id);
+            if (action === 'open-chat') showChatConversation(id);
         });
+
+        async function getChatInboxHTML() {
+            const { data, error } = await supabase.from('chatbot_sessions').select('id,page_url,created_at,updated_at').order('updated_at', { ascending: false }).limit(100);
+            if (error) throw error;
+            const sessions = data || [];
+            if (!sessions.length) return `<div class="ad-head"><div><h1>Chat inbox</h1><p>Website conversations captured by PS Buddy.</p></div></div><div class="ad-card ad-empty">No conversations yet.</div>`;
+            const ids = sessions.map(s => s.id);
+            const { data: msgs, error: msgError } = await supabase.from('chatbot_messages').select('session_id,content,role,created_at').in('session_id', ids).order('created_at', { ascending: false });
+            if (msgError) throw msgError;
+            const latest = new Map(); (msgs || []).forEach(m => { if (!latest.has(m.session_id)) latest.set(m.session_id, m); });
+            return `<div class="ad-head"><div><h1>Chat inbox</h1><p>${sessions.length} recent visitor conversations. Open a row to read the full transcript.</p></div></div><div class="ad-card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Last message</th><th>Page</th><th>Updated</th><th></th></tr></thead><tbody>${sessions.map(s => { const m = latest.get(s.id); return `<tr><td><strong>${escapeHtml(m?.role === 'user' ? 'Visitor' : 'PS Buddy')}</strong><br>${escapeHtml((m?.content || 'Conversation started').slice(0, 120))}</td><td>${escapeHtml(new URL(s.page_url || location.origin).pathname)}</td><td>${escapeHtml(new Date(s.updated_at || s.created_at).toLocaleString())}</td><td><button class="ad-btn sm" data-action="open-chat" data-id="${escapeHtml(s.id)}">Read chat</button></td></tr>`; }).join('')}</tbody></table></div></div>`;
+        }
+        async function showChatConversation(id) {
+            const area = document.getElementById('content-area');
+            area.innerHTML = `<div class="loading-spinner"><div class="spinner-border text-primary" role="status"></div></div>`;
+            const { data, error } = await supabase.from('chatbot_messages').select('role,content,created_at').eq('session_id', id).order('created_at', { ascending: true });
+            if (error) { showToast('Could not load conversation: ' + error.message, 'error'); area.innerHTML = await getChatInboxHTML(); return; }
+            area.innerHTML = `<div class="ad-head"><div><h1>Chat transcript</h1><p>Conversation ${escapeHtml(id)}</p></div><button class="ad-btn" data-action="goto" data-section="inbox">Back to inbox</button></div><div class="ad-card ad-card-pad">${(data || []).map(m => `<div style="padding:12px 0;border-bottom:1px solid var(--pd-line)"><strong>${m.role === 'user' ? 'Visitor' : 'PS Buddy'}</strong><small style="margin-left:10px;color:var(--pd-muted)">${escapeHtml(new Date(m.created_at).toLocaleString())}</small><p style="margin:6px 0 0;white-space:pre-wrap">${escapeHtml(m.content)}</p></div>`).join('') || '<p>No messages recorded.</p>'}</div>`;
+        }
         document.getElementById('content-area').addEventListener('change', async (e) => {
             const sw = e.target.closest('[data-toggle-project]');
             if (!sw) return;

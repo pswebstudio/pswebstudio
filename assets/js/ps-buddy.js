@@ -65,7 +65,7 @@
                 <input id="ps-buddy-input" name="message" type="text" maxlength="500" placeholder="Ask me anything..." autocomplete="off" required>
                 <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4l2 7 9 1-9 1-2 7Z" fill="currentColor"/></svg></button>
             </form>
-            <footer class="ps-buddy-footer">Answers are instant and handled in your browser. <a href="${whatsappUrl}?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">Chat with our team</a></footer>
+            <footer class="ps-buddy-footer">Chats may be stored so our team can follow up. <a href="${whatsappUrl}?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">Chat with our team</a></footer>
         </section>
         <button type="button" class="ps-buddy-launcher" id="ps-buddy-launcher" aria-label="Open chat with PS Buddy" aria-expanded="false" aria-controls="ps-buddy-panel">
             ${mascot}<span class="ps-buddy-launcher-label">Chat with PS Buddy</span>
@@ -82,6 +82,44 @@
     let projectBrief = null;
     let hasWelcomed = false;
     let mascotStateTimeout = 0;
+    const conversationId = window.crypto?.randomUUID?.() || ("psb-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    const transcript = [];
+    let pending = false;
+    const supabaseUrl = "https://jerlrkqevhevulupcowu.supabase.co";
+    const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Implcmxya3FldmhldnVsdXBjb3d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxODgyODksImV4cCI6MjEwMTc2NDI4OX0.VBKZPlgv9LiSJttmP0pI4Q-3eRPqDKnU9fyp-SvRLg";
+
+    function recordMessage(role, content) {
+        transcript.push({ role, content: String(content).slice(0, 1200), created_at: new Date().toISOString() });
+        try {
+            const history = JSON.parse(localStorage.getItem("psBuddyHistory") || "[]");
+            history.push({ role, content: String(content).slice(0, 1200), at: Date.now() });
+            localStorage.setItem("psBuddyHistory", JSON.stringify(history.slice(-40)));
+        } catch (_) { /* Private browsing may disable local storage. */ }
+        if (window.crypto?.randomUUID) {
+            const createdAt = new Date().toISOString();
+            fetch(`${supabaseUrl}/rest/v1/chatbot_sessions`, {
+                method: "POST", headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+                body: JSON.stringify({ id: conversationId, page_url: location.href, updated_at: createdAt })
+            }).then(() => fetch(`${supabaseUrl}/rest/v1/chatbot_messages`, {
+                method: "POST", headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+                body: JSON.stringify({ session_id: conversationId, role, content: String(content).slice(0, 1200), created_at: createdAt })
+            })).catch(() => {});
+        }
+    }
+
+    async function askAssistant(question) {
+        try {
+            const response = await fetch("/.netlify/functions/chat-assistant", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, sessionId: conversationId })
+            });
+            if (response.ok) {
+                const data = await response.json();
+                if (data.answer) return { text: data.answer };
+            }
+        } catch (_) { /* Keep the site assistant useful when the AI endpoint is not configured. */ }
+        return answerIntent(question);
+    }
 
     function setMascotState(state, duration) {
         if (!mascotStates.has(state)) {
@@ -135,8 +173,9 @@
         messages.scrollTop = messages.scrollHeight;
     }
 
-    function addMessage(text, sender, actions, choices, animateMascot) {
+    function addMessage(text, sender, actions, choices, animateMascot, persist) {
         if (sender === "bot" && animateMascot !== false) setMascotState("talking", 900);
+        if (persist !== false && (sender === "bot" || sender === "user")) recordMessage(sender, text);
 
         const row = document.createElement("div");
         row.className = "ps-buddy-message ps-buddy-message-" + sender;
@@ -285,7 +324,7 @@
 
     function submitMessage(rawText) {
         const text = rawText.trim();
-        if (!text) return;
+        if (!text || pending) return;
         addMessage(text, "user");
 
         if (projectBrief) {
@@ -310,9 +349,18 @@
             return;
         }
 
-        const result = answerIntent(text);
-        setMascotState("thinking", 220);
-        window.setTimeout(() => addMessage(result.text, "bot", result.actions), 220);
+        pending = true;
+        input.disabled = true;
+        setMascotState("listening");
+        askAssistant(text).then((result) => {
+            setMascotState("thinking", 220);
+            window.setTimeout(() => addMessage(result.text, "bot", result.actions), 220);
+        }).catch(() => {
+            addMessage("I couldn't retrieve that answer just now. Please try again, or contact our team and we'll get back to you.", "bot", [
+                { label: "Chat with the team", href: whatsappUrl + "?text=" + encodeURIComponent(text), primary: true, external: true },
+                { label: "Contact page", href: pageUrl("contact.html") }
+            ]);
+        }).finally(() => { pending = false; input.disabled = false; input.focus(); });
     }
 
     function openChat() {
@@ -322,7 +370,11 @@
         invite.hidden = true;
         if (!hasWelcomed) {
             hasWelcomed = true;
-            addMessage("Hi there! I'm PS Buddy, your PS Web Studio assistant. Ask about services, pricing or projects, or get help planning your next project.", "bot", null, [
+            const saved = (() => { try { return JSON.parse(localStorage.getItem("psBuddyHistory") || "[]"); } catch (_) { return []; } })();
+            if (saved.length) {
+                saved.slice(-20).forEach((item) => addMessage(item.content, item.role === "user" ? "user" : "bot", null, null, false, false));
+                transcript.push(...saved.slice(-20).map((item) => ({ role: item.role, content: item.content })));
+            } else addMessage("Hi there! I'm PS Buddy, your PS Web Studio assistant. I can answer questions about our services, pricing, projects and more. What would you like to know?", "bot", null, [
                 "Our services", "Pricing", "Portfolio", "Start a project"
             ], false);
         }
@@ -359,6 +411,8 @@
     widget.querySelector(".ps-buddy-reset").addEventListener("click", () => {
         projectBrief = null;
         messages.replaceChildren();
+        transcript.length = 0;
+        try { localStorage.removeItem("psBuddyHistory"); } catch (_) { /* Ignore unavailable storage. */ }
         hasWelcomed = false;
         openChat();
     });
