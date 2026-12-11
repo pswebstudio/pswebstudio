@@ -82,9 +82,21 @@
     let projectBrief = null;
     let hasWelcomed = false;
     let mascotStateTimeout = 0;
-    const conversationId = window.crypto?.randomUUID?.() || ("psb-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    const createSessionId = () => window.crypto?.randomUUID?.() || ("psb-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    let conversationId = (() => {
+        try {
+            const existing = localStorage.getItem("psBuddySessionId");
+            if (existing) return existing;
+            const fresh = createSessionId();
+            localStorage.setItem("psBuddySessionId", fresh);
+            return fresh;
+        } catch (_) {
+            return createSessionId();
+        }
+    })();
     const transcript = [];
     let pending = false;
+    let quoteIdempotencyKey = null;
 
     function recordMessage(role, content) {
         transcript.push({ role, content: String(content).slice(0, 1200), created_at: new Date().toISOString() });
@@ -99,15 +111,18 @@
         }).catch(() => {});
     }
 
-    async function askAssistant(question) {
+    async function askAssistant(question, idempotencyKey) {
         try {
             const response = await fetch("/.netlify/functions/psbuddy-chat", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, pageUrl: location.href, sessionId: conversationId })
+                body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, pageUrl: location.href, sessionId: conversationId, idempotencyKey })
             });
             if (response.ok) {
                 const data = await response.json();
-                if (data.leadSaved) setMascotState("success", 3000);
+                if (data.leadSaved) {
+                    setMascotState("success", 3000);
+                    quoteIdempotencyKey = null;
+                }
                 if (data.answer) return { text: data.answer };
             }
         } catch (_) { /* Keep the site assistant useful when the AI endpoint is not configured. */ }
@@ -218,8 +233,92 @@
 
     function startProjectBrief() {
         projectBrief = {};
-        addMessage("Absolutely! I'll help you put together a short project brief. Nothing is sent anywhere unless you choose to open WhatsApp at the end.", "bot");
+        addMessage("Absolutely! I'll help you put together a short project brief. At the end, you can submit it directly to our CRM or review it in WhatsApp.", "bot");
         answerQuestion(0);
+    }
+
+    function renderPendingLeadForm(brief, restoredPayload) {
+        const formWrap = document.createElement("form");
+        formWrap.className = "ps-buddy-brief-form";
+        formWrap.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;padding:10px;border:1px solid rgba(15,23,42,.12);border-radius:12px;background:#f8fafc;";
+        formWrap.innerHTML = `
+            <input type="text" name="name" placeholder="Your Full Name *" required maxlength="120" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
+            <input type="email" name="email" placeholder="Email Address" maxlength="160" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
+            <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" maxlength="40" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
+            <button type="submit" style="padding:9px 12px;border:0;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;font-size:13px;cursor:pointer;">${restoredPayload ? "Retry Submit Enquiry" : "Submit Enquiry"}</button>
+        `;
+
+        if (restoredPayload) {
+            formWrap.elements.name.value = restoredPayload.name || "";
+            formWrap.elements.email.value = restoredPayload.email || "";
+            formWrap.elements.phone.value = restoredPayload.phone || "";
+        }
+
+        const submitBtn = formWrap.querySelector("button[type='submit']");
+        formWrap.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = formWrap.elements.name.value.trim();
+            const email = formWrap.elements.email.value.trim();
+            const phone = formWrap.elements.phone.value.trim();
+            if (!name || (!email && !phone)) {
+                addMessage("Please enter your name and at least an email address or phone number.", "bot");
+                return;
+            }
+
+            let pendingLead = null;
+            try { pendingLead = JSON.parse(localStorage.getItem("psBuddyPendingLead") || "null"); } catch (_) {}
+
+            const sameDetails = pendingLead &&
+                pendingLead.name === name &&
+                (pendingLead.email || "") === email &&
+                (pendingLead.phone || "") === phone;
+
+            const payload = sameDetails
+                ? pendingLead
+                : {
+                    name,
+                    email: email || undefined,
+                    phone: phone || undefined,
+                    business_name: brief.industry,
+                    service_category: brief.project,
+                    budget: brief.budget,
+                    notes: `Project: ${brief.project} | Industry: ${brief.industry} | Budget: ${brief.budget} | Timeline: ${brief.timeline}`,
+                    sessionId: conversationId,
+                    pageUrl: location.href,
+                    idempotency_key: createSessionId(),
+                    brief
+                };
+
+            try { localStorage.setItem("psBuddyPendingLead", JSON.stringify(payload)); } catch (_) {}
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+            try {
+                const res = await fetch("/.netlify/functions/psbuddy-lead", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.ok && data.lead_ref) {
+                    try { localStorage.removeItem("psBuddyPendingLead"); } catch (_) {}
+                    setMascotState("success", 3000);
+                    formWrap.remove();
+                    addMessage(`Thank you, ${name}! Your enquiry has been saved to our CRM. Reference: ${data.lead_ref}. Our team will reach out shortly.`, "bot");
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Retry Submit Enquiry";
+                    addMessage(data.error || "Could not submit your enquiry right now. Your details are saved—please click Retry.", "bot");
+                }
+            } catch (_) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Retry Submit Enquiry";
+                addMessage("Network error while submitting. Your details are preserved—please click Retry.", "bot");
+            }
+        });
+
+        messages.appendChild(formWrap);
+        messages.scrollTop = messages.scrollHeight;
     }
 
     function finishProjectBrief() {
@@ -232,15 +331,15 @@
             "Budget: " + brief.budget,
             "Timeline: " + brief.timeline
         ].join("\n");
-        addMessage("Thanks! Your brief is ready. Review it in WhatsApp and send it when you're ready; PS Web Studio can then confirm the scope and next steps.", "bot", [
+        addMessage("Thanks! Your brief is ready. Enter your contact details below to submit directly to our CRM, or review it in WhatsApp.", "bot", [
             {
                 label: "Review brief in WhatsApp",
                 href: whatsappUrl + "?text=" + encodeURIComponent(summary),
-                primary: true,
                 external: true
             },
             { label: "See pricing", href: pageUrl("pricing.html") }
         ]);
+        renderPendingLeadForm(brief, null);
     }
 
     function answerIntent(text) {
@@ -370,6 +469,12 @@
             } else addMessage("Hi! I'm PS Buddy, your AI assistant from PSWeb Studio. 👋\n\nLooking for a website, web application, or SEO solution? Tell me about your business, and I'll help you find the right solution!", "bot", null, [
                 "Explore Our Services", "View Our Portfolio", "Get a Website Quote", "Talk About My Project"
             ], false);
+            try {
+                const pendingLead = JSON.parse(localStorage.getItem("psBuddyPendingLead") || "null");
+                if (pendingLead && pendingLead.idempotency_key && pendingLead.brief) {
+                    renderPendingLeadForm(pendingLead.brief, pendingLead);
+                }
+            } catch (_) {}
         }
         window.requestAnimationFrame(() => input.focus());
     }
@@ -405,7 +510,12 @@
         projectBrief = null;
         messages.replaceChildren();
         transcript.length = 0;
-        try { localStorage.removeItem("psBuddyHistory"); } catch (_) { /* Ignore unavailable storage. */ }
+        conversationId = createSessionId();
+        quoteIdempotencyKey = null;
+        try {
+            localStorage.removeItem("psBuddyHistory");
+            localStorage.setItem("psBuddySessionId", conversationId);
+        } catch (_) { /* Ignore unavailable storage. */ }
         hasWelcomed = false;
         openChat();
     });

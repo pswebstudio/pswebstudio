@@ -6,7 +6,8 @@ import {
 } from "./psbuddy-kb.js";
 
 export const handler = async (event) => {
-  const headers = getCorsHeaders();
+  const origin = event.headers?.origin || event.headers?.Origin || "";
+  const headers = getCorsHeaders(origin);
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
 
   const ip = event.headers["x-nf-client-connection-ip"] || event.headers["x-forwarded-for"] || "unknown";

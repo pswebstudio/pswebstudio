@@ -68,7 +68,8 @@ async function callGroq(apiKey, model, messages) {
 }
 
 export const handler = async (event) => {
-  const headers = getCorsHeaders();
+  const origin = event.headers?.origin || event.headers?.Origin || "";
+  const headers = getCorsHeaders(origin);
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
@@ -162,7 +163,7 @@ export const handler = async (event) => {
 
         const toolResult =
           call.function?.name === "save_crm_lead"
-            ? await insertCrmLead(args, { sessionId, pageUrl })
+            ? await insertCrmLead(args, { sessionId, pageUrl, idempotencyKey: body.idempotencyKey })
             : { ok: false, error: "Unknown tool" };
 
         if (toolResult.ok) {

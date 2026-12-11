@@ -56,16 +56,39 @@ export async function insertCrmLead(rawArgs, meta = {}) {
   const sessionId = isValidUuid(meta.sessionId) ? meta.sessionId : null;
   const pageUrl = String(meta.pageUrl || "").slice(0, 2000) || null;
   const leadRef = generateLeadRef();
+  const rawToken = String(meta.idempotencyKey || rawArgs?.idempotency_key || "").trim().slice(0, 128);
+  const idempotencyKey = rawToken || (globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
   const payload = {
     ...validated.data,
     session_id: sessionId,
     page_url: pageUrl,
     lead_ref: leadRef,
+    idempotency_key: idempotencyKey,
     status: "New"
   };
 
   try {
+    // Check if this exact idempotency token was already processed
+    if (rawToken) {
+      const dupRes = await fetch(
+        `${sb.url}/rest/v1/chatbot_leads?idempotency_key=eq.${encodeURIComponent(idempotencyKey)}&select=lead_ref&limit=1`,
+        { headers: { apikey: sb.key, Authorization: `Bearer ${sb.key}` } }
+      );
+      if (!dupRes.ok) {
+        return { ok: false, error: "Could not verify lead submission status." };
+      }
+      const existing = await dupRes.json();
+      if (Array.isArray(existing) && existing.length > 0) {
+        return {
+          ok: true,
+          duplicate: true,
+          lead_ref: existing[0].lead_ref,
+          message: `Your enquiry was already received (Reference: ${existing[0].lead_ref}).`
+        };
+      }
+    }
+
     const res = await fetch(`${sb.url}/rest/v1/chatbot_leads`, {
       method: "POST",
       headers: {
@@ -76,6 +99,26 @@ export async function insertCrmLead(rawArgs, meta = {}) {
       },
       body: JSON.stringify(payload)
     });
+
+    if (res.status === 409) {
+      // Race condition: concurrent request inserted the same idempotency_key
+      const raceRes = await fetch(
+        `${sb.url}/rest/v1/chatbot_leads?idempotency_key=eq.${encodeURIComponent(idempotencyKey)}&select=lead_ref&limit=1`,
+        { headers: { apikey: sb.key, Authorization: `Bearer ${sb.key}` } }
+      );
+      if (raceRes.ok) {
+        const raceRows = await raceRes.json();
+        if (Array.isArray(raceRows) && raceRows.length > 0) {
+          return {
+            ok: true,
+            duplicate: true,
+            lead_ref: raceRows[0].lead_ref,
+            message: `Your enquiry was already received (Reference: ${raceRows[0].lead_ref}).`
+          };
+        }
+      }
+      return { ok: false, error: "Duplicate submission detected." };
+    }
 
     if (!res.ok) {
       return { ok: false, error: "Could not save lead to CRM." };
@@ -92,7 +135,8 @@ export async function insertCrmLead(rawArgs, meta = {}) {
 }
 
 export const handler = async (event) => {
-  const headers = getCorsHeaders();
+  const origin = event.headers?.origin || event.headers?.Origin || "";
+  const headers = getCorsHeaders(origin);
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
