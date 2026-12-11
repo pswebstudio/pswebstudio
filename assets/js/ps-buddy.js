@@ -130,8 +130,9 @@
 
         if (!response.ok) {
             console.error("PS Buddy AI error:", response.status, data);
+            const safeError = typeof data.error === "string" ? data.error.trim().slice(0, 240) : "";
             return {
-                text: "Our AI assistant is temporarily unavailable. Please try again shortly or contact our team."
+                text: safeError || "Our AI assistant is temporarily unavailable. Please try again shortly or contact our team."
             };
         }
 
