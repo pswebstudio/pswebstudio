@@ -119,9 +119,20 @@ export const handler = async (event) => {
     let leadRef = null;
 
     for (let step = 0; step < 3; step++) {
-      const result = await callGroq(groqKey, model, messages);
+      let result = await callGroq(groqKey, model, messages);
+
+      if (!result.ok && (result.status === 400 || result.status === 404) && model !== "llama-3.1-8b-instant") {
+        result = await callGroq(groqKey, "llama-3.1-8b-instant", messages);
+      }
 
       if (!result.ok) {
+        if (result.status === 401) {
+          return {
+            statusCode: 502,
+            headers,
+            body: JSON.stringify({ error: "AI API key is invalid or unauthorized." })
+          };
+        }
         if (result.status === 429) {
           return {
             statusCode: 429,

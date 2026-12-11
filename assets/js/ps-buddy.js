@@ -112,22 +112,48 @@
     }
 
     async function askAssistant(question, idempotencyKey) {
-        try {
-            const response = await fetch("/.netlify/functions/psbuddy-chat", {
-                method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, pageUrl: location.href, sessionId: conversationId, idempotencyKey })
-            });
-            if (response.ok) {
-                const data = await response.json();
-                if (data.leadSaved) {
-                    setMascotState("success", 3000);
-                    quoteIdempotencyKey = null;
-                }
-                if (data.answer) return { text: data.answer };
-            }
-        } catch (_) { /* Keep the site assistant useful when the AI endpoint is not configured. */ }
-        return answerIntent(question);
+    try {
+        const response = await fetch("/.netlify/functions/psbuddy-chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                message: question,
+                history: transcript.slice(0, -1).slice(-12),
+                page: location.pathname,
+                pageUrl: location.href,
+                sessionId: conversationId,
+                idempotencyKey
+            })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            console.error("PS Buddy AI error:", response.status, data);
+            return {
+                text: "Our AI assistant is temporarily unavailable. Please try again shortly or contact our team."
+            };
+        }
+
+        if (data.answer) {
+            console.log("PS Buddy: Groq AI response received");
+            return { text: data.answer };
+        }
+
+        console.error("PS Buddy: Empty AI response", data);
+
+        return {
+            text: "I couldn't generate an answer. Please try again."
+        };
+
+    } catch (error) {
+        console.error("PS Buddy connection error:", error);
+
+        return {
+            text: "Unable to connect to our AI assistant. Please try again."
+        };
     }
+}
 
     function setMascotState(state, duration) {
         if (!mascotStates.has(state)) {
