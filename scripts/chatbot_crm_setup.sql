@@ -1,4 +1,5 @@
 -- Run once in the Supabase SQL editor to add the PS Buddy inbox to the existing CRM.
+-- Public visitors write through the Netlify function using the server-side service role key.
 CREATE TABLE IF NOT EXISTS public.chatbot_sessions (
     id UUID PRIMARY KEY,
     page_url TEXT,
@@ -23,14 +24,8 @@ ALTER TABLE public.chatbot_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.chatbot_messages ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Visitors can create chatbot sessions" ON public.chatbot_sessions;
-CREATE POLICY "Visitors can create chatbot sessions" ON public.chatbot_sessions
-    FOR INSERT TO anon WITH CHECK (true);
 DROP POLICY IF EXISTS "Visitors can update chatbot sessions" ON public.chatbot_sessions;
-CREATE POLICY "Visitors can update chatbot sessions" ON public.chatbot_sessions
-    FOR UPDATE TO anon USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS "Visitors can add chatbot messages" ON public.chatbot_messages;
-CREATE POLICY "Visitors can add chatbot messages" ON public.chatbot_messages
-    FOR INSERT TO anon WITH CHECK (true);
 DROP POLICY IF EXISTS "Admins can read chatbot sessions" ON public.chatbot_sessions;
 CREATE POLICY "Admins can read chatbot sessions" ON public.chatbot_sessions
     FOR SELECT TO authenticated USING (true);
@@ -38,7 +33,7 @@ DROP POLICY IF EXISTS "Admins can read chatbot messages" ON public.chatbot_messa
 CREATE POLICY "Admins can read chatbot messages" ON public.chatbot_messages
     FOR SELECT TO authenticated USING (true);
 
-GRANT INSERT, UPDATE ON public.chatbot_sessions TO anon;
-GRANT INSERT ON public.chatbot_messages TO anon;
+REVOKE ALL ON public.chatbot_sessions, public.chatbot_messages FROM anon, authenticated;
 GRANT SELECT ON public.chatbot_sessions, public.chatbot_messages TO authenticated;
-GRANT USAGE, SELECT ON SEQUENCE public.chatbot_messages_id_seq TO anon;
+GRANT ALL ON public.chatbot_sessions, public.chatbot_messages TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.chatbot_messages_id_seq TO service_role;

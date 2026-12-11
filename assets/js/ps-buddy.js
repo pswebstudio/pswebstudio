@@ -85,8 +85,6 @@
     const conversationId = window.crypto?.randomUUID?.() || ("psb-" + Date.now() + "-" + Math.random().toString(36).slice(2));
     const transcript = [];
     let pending = false;
-    const supabaseUrl = "https://jerlrkqevhevulupcowu.supabase.co";
-    const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Implcmxya3FldmhldnVsdXBjb3d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxODgyODksImV4cCI6MjEwMTc2NDI4OX0.VBKZPlgv9LiSJttmP0pI4Q-3eRPqDKnU9fyp-SvRLg";
 
     function recordMessage(role, content) {
         transcript.push({ role, content: String(content).slice(0, 1200), created_at: new Date().toISOString() });
@@ -95,16 +93,10 @@
             history.push({ role, content: String(content).slice(0, 1200), at: Date.now() });
             localStorage.setItem("psBuddyHistory", JSON.stringify(history.slice(-40)));
         } catch (_) { /* Private browsing may disable local storage. */ }
-        if (window.crypto?.randomUUID) {
-            const createdAt = new Date().toISOString();
-            fetch(`${supabaseUrl}/rest/v1/chatbot_sessions`, {
-                method: "POST", headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
-                body: JSON.stringify({ id: conversationId, page_url: location.href, updated_at: createdAt })
-            }).then(() => fetch(`${supabaseUrl}/rest/v1/chatbot_messages`, {
-                method: "POST", headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-                body: JSON.stringify({ session_id: conversationId, role, content: String(content).slice(0, 1200), created_at: createdAt })
-            })).catch(() => {});
-        }
+        if (window.crypto?.randomUUID) fetch("/.netlify/functions/chat-log", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId: conversationId, role, content: String(content).slice(0, 1200), pageUrl: location.href })
+        }).catch(() => {});
     }
 
     async function askAssistant(question) {
