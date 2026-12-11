@@ -37,3 +37,36 @@ REVOKE ALL ON public.chatbot_sessions, public.chatbot_messages FROM anon, authen
 GRANT SELECT ON public.chatbot_sessions, public.chatbot_messages TO authenticated;
 GRANT ALL ON public.chatbot_sessions, public.chatbot_messages TO service_role;
 GRANT USAGE, SELECT ON SEQUENCE public.chatbot_messages_id_seq TO service_role;
+
+-- Leads captured directly by PS Buddy into the CRM
+CREATE TABLE IF NOT EXISTS public.chatbot_leads (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id UUID REFERENCES public.chatbot_sessions(id) ON DELETE SET NULL,
+    name TEXT NOT NULL,
+    phone TEXT,
+    email TEXT,
+    project_type TEXT,
+    budget TEXT,
+    notes TEXT,
+    page_url TEXT,
+    status TEXT NOT NULL DEFAULT 'new',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS chatbot_leads_created_idx
+    ON public.chatbot_leads(created_at DESC);
+
+ALTER TABLE public.chatbot_leads ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admins can read chatbot leads" ON public.chatbot_leads;
+CREATE POLICY "Admins can read chatbot leads" ON public.chatbot_leads
+    FOR SELECT TO authenticated USING (true);
+
+DROP POLICY IF EXISTS "Admins can update chatbot leads" ON public.chatbot_leads;
+CREATE POLICY "Admins can update chatbot leads" ON public.chatbot_leads
+    FOR UPDATE TO authenticated USING (true) WITH CHECK (true);
+
+REVOKE ALL ON public.chatbot_leads FROM anon, authenticated;
+GRANT SELECT, UPDATE ON public.chatbot_leads TO authenticated;
+GRANT ALL ON public.chatbot_leads TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.chatbot_leads_id_seq TO service_role;

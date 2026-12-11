@@ -103,10 +103,11 @@
         try {
             const response = await fetch("/.netlify/functions/chat-assistant", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, sessionId: conversationId })
+                body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, pageUrl: location.href, sessionId: conversationId })
             });
             if (response.ok) {
                 const data = await response.json();
+                if (data.leadSaved) setMascotState("success", 3000);
                 if (data.answer) return { text: data.answer };
             }
         } catch (_) { /* Keep the site assistant useful when the AI endpoint is not configured. */ }
