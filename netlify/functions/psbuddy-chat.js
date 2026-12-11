@@ -43,6 +43,26 @@ const TOOLS = [
   }
 ];
 
+function createRequestId() {
+  return `psbuddy-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function jsonResponse(statusCode, headers, requestId, payload) {
+  return {
+    statusCode,
+    headers: { ...headers, "X-Request-Id": requestId },
+    body: JSON.stringify({ ...payload, requestId })
+  };
+}
+
+function getGroqKey() {
+  const key = String(process.env.GROQ_API_KEY || "").trim();
+  if (!key || /^(new_groq_api_key|your[_-].*key|replace[_-].*|placeholder)$/i.test(key)) {
+    return null;
+  }
+  return key;
+}
+
 async function callGroq(apiKey, model, messages) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -73,39 +93,52 @@ async function callGroq(apiKey, model, messages) {
 }
 
 export const handler = async (event) => {
+  const requestId = createRequestId();
   const requestHeaders = event.headers || {};
   const origin = requestHeaders.origin || requestHeaders.Origin || "";
   const headers = getCorsHeaders(origin);
-  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
+
+  if (event.httpMethod === "OPTIONS") {
+    return { statusCode: 204, headers: { ...headers, "X-Request-Id": requestId }, body: "" };
+  }
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
+    return jsonResponse(405, headers, requestId, { error: "Method not allowed", code: "METHOD_NOT_ALLOWED" });
   }
 
   const ip = requestHeaders["x-nf-client-connection-ip"] || requestHeaders["x-forwarded-for"] || "unknown";
   if (!checkRateLimit(ip)) {
-    return {
-      statusCode: 429,
-      headers,
-      body: JSON.stringify({ error: "You're sending messages too quickly. Please wait a moment and try again." })
-    };
+    return jsonResponse(429, headers, requestId, {
+      error: "You're sending messages too quickly. Please wait a moment and try again.",
+      code: "RATE_LIMITED"
+    });
   }
 
-  const groqKey = process.env.GROQ_API_KEY;
+  let body;
+  try {
+    body = JSON.parse(event.body || "{}");
+  } catch {
+    return jsonResponse(400, headers, requestId, { error: "Invalid request body.", code: "INVALID_JSON" });
+  }
+
+  const message = String(body.message || "").trim().slice(0, 1200);
+  if (!message) {
+    return jsonResponse(400, headers, requestId, { error: "Message is required.", code: "MESSAGE_REQUIRED" });
+  }
+
+  const groqKey = getGroqKey();
   if (!groqKey) {
-    return { statusCode: 503, headers, body: JSON.stringify({ error: "AI assistant is not configured." }) };
+    console.error("PS Buddy configuration error", { requestId, code: "GROQ_API_KEY_MISSING_OR_PLACEHOLDER" });
+    return jsonResponse(503, headers, requestId, {
+      error: "PS Buddy is not configured yet. Add a valid GROQ_API_KEY in Netlify environment variables, then redeploy.",
+      code: "AI_NOT_CONFIGURED"
+    });
   }
 
   try {
-    const body = JSON.parse(event.body || "{}");
-    const message = String(body.message || "").trim().slice(0, 1200);
-    if (!message) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: "Message is required." }) };
-    }
-
     const sessionId = isValidUuid(body.sessionId) ? body.sessionId : null;
     const pageUrl = String(body.pageUrl || "").slice(0, 2000);
     const history = Array.isArray(body.history)
-      ? body.history.slice(-12).map((item) => ({
+      ? body.history.slice(-12).filter((item) => item && typeof item === "object").map((item) => ({
           role: item.role === "user" ? "user" : "assistant",
           content: String(item.content || "").slice(0, 1200)
         }))
@@ -114,10 +147,9 @@ export const handler = async (event) => {
     const crm = await fetchCrmContext();
     const systemPrompt = buildSystemPrompt(crm);
     const configuredModel = String(process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL).trim();
-    // Old Llama model IDs were shut down for free/developer accounts.
     const model = DEPRECATED_GROQ_MODELS.has(configuredModel)
       ? DEFAULT_GROQ_MODEL
-      : configuredModel;
+      : configuredModel || DEFAULT_GROQ_MODEL;
 
     const messages = [
       { role: "system", content: systemPrompt },
@@ -130,59 +162,68 @@ export const handler = async (event) => {
 
     for (let step = 0; step < 3; step++) {
       let result = await callGroq(groqKey, model, messages);
+      let activeModel = model;
 
       if (!result.ok && (result.status === 400 || result.status === 404) && model !== FALLBACK_GROQ_MODEL) {
-        console.warn("PS Buddy Groq primary model failed; retrying fallback.", {
-          status: result.status,
-          model,
-          providerError: String(result.data?.error?.message || result.data?.error || "").slice(0, 300)
-        });
+        // Retry only with the known supported GPT-OSS fallback. Never log provider payloads.
         result = await callGroq(groqKey, FALLBACK_GROQ_MODEL, messages);
+        activeModel = FALLBACK_GROQ_MODEL;
       }
 
       if (!result.ok) {
-        console.error("PS Buddy Groq request failed.", {
-          status: result.status,
-          model: result.status === 400 || result.status === 404 ? FALLBACK_GROQ_MODEL : model,
-          providerError: String(result.data?.error?.message || result.data?.error || "").slice(0, 300)
+        const providerStatus = result.status;
+        const code = providerStatus === 401
+          ? "GROQ_UNAUTHORIZED"
+          : providerStatus === 429
+            ? "GROQ_RATE_LIMITED"
+            : providerStatus >= 500
+              ? "GROQ_UPSTREAM_ERROR"
+              : "GROQ_REQUEST_REJECTED";
+
+        console.error("PS Buddy provider request failed", {
+          requestId,
+          providerStatus,
+          model: activeModel,
+          code
         });
-        if (result.status === 401) {
-          return {
-            statusCode: 502,
-            headers,
-            body: JSON.stringify({ error: "AI API key is invalid or unauthorized." })
-          };
+
+        if (providerStatus === 401) {
+          return jsonResponse(503, headers, requestId, {
+            error: "The Groq API key configured in Netlify is invalid or unauthorized. Replace it with a valid key and redeploy.",
+            code: "AI_CREDENTIALS_INVALID"
+          });
         }
-        if (result.status === 429) {
-          return {
-            statusCode: 429,
-            headers,
-            body: JSON.stringify({ error: "PS Buddy is busy right now. Please try again in a few seconds." })
-          };
+        if (providerStatus === 429) {
+          return jsonResponse(429, headers, requestId, {
+            error: "PS Buddy is busy right now. Please try again in a few seconds.",
+            code: "AI_RATE_LIMITED"
+          });
         }
-        return {
-          statusCode: 502,
-          headers,
-          body: JSON.stringify({ error: "AI service is temporarily unavailable. Please try again." })
-        };
+        return jsonResponse(502, headers, requestId, {
+          error: "The AI provider could not complete the request. Please try again shortly.",
+          code
+        });
       }
 
       const choice = result.data?.choices?.[0]?.message;
       if (!choice) {
-        return { statusCode: 502, headers, body: JSON.stringify({ error: "Empty response from AI." }) };
+        console.error("PS Buddy provider returned an empty completion", { requestId, model: activeModel });
+        return jsonResponse(502, headers, requestId, {
+          error: "The AI provider returned an empty response. Please try again.",
+          code: "AI_EMPTY_RESPONSE"
+        });
       }
 
       const toolCalls = Array.isArray(choice.tool_calls) ? choice.tool_calls : [];
       if (!toolCalls.length) {
         const answer = String(choice.content || "").trim();
         if (!answer) {
-          return { statusCode: 502, headers, body: JSON.stringify({ error: "Empty response from AI." }) };
+          return jsonResponse(502, headers, requestId, {
+            error: "The AI provider returned an empty response. Please try again.",
+            code: "AI_EMPTY_RESPONSE"
+          });
         }
-        return {
-          statusCode: 200,
-          headers,
-          body: JSON.stringify({ answer, leadSaved, leadRef })
-        };
+        return jsonResponse(200, headers, requestId, { answer, leadSaved, leadRef });
       }
 
       messages.push(choice);
@@ -190,7 +231,9 @@ export const handler = async (event) => {
         let args = {};
         try {
           args = JSON.parse(call.function?.arguments || "{}");
-        } catch (_) {}
+        } catch {
+          args = {};
+        }
 
         const toolResult =
           call.function?.name === "save_crm_lead"
@@ -210,18 +253,19 @@ export const handler = async (event) => {
       }
     }
 
-    return { statusCode: 500, headers, body: JSON.stringify({ error: "Could not complete assistant response." }) };
+    return jsonResponse(500, headers, requestId, {
+      error: "Could not complete assistant response. Please try again.",
+      code: "AI_TOOL_LOOP_LIMIT"
+    });
   } catch (err) {
-    console.error("PS Buddy handler error:", err?.message || err);
     const isAbort = err && err.name === "AbortError";
-    return {
-      statusCode: isAbort ? 504 : 500,
-      headers,
-      body: JSON.stringify({
-        error: isAbort
-          ? "Request timed out. Please try again."
-          : "Could not process your message. Please try again."
-      })
-    };
+    const code = isAbort ? "AI_TIMEOUT" : "AI_HANDLER_ERROR";
+    console.error("PS Buddy handler failed", { requestId, code });
+    return jsonResponse(isAbort ? 504 : 500, headers, requestId, {
+      error: isAbort
+        ? "The AI request timed out. Please try again."
+        : "Could not process your message. Please try again.",
+      code
+    });
   }
 };
