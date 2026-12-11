@@ -8,8 +8,13 @@ import {
 import { insertCrmLead } from "./psbuddy-lead.js";
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile";
-const REQUEST_TIMEOUT_MS = 15000;
+const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
+const FALLBACK_GROQ_MODEL = "openai/gpt-oss-20b";
+const DEPRECATED_GROQ_MODELS = new Set([
+  "llama-3.3-70b-versatile",
+  "llama-3.1-8b-instant"
+]);
+const REQUEST_TIMEOUT_MS = 30000;
 
 const TOOLS = [
   {
@@ -54,8 +59,8 @@ async function callGroq(apiKey, model, messages) {
         messages,
         tools: TOOLS,
         tool_choice: "auto",
-        temperature: 0.5,
-        max_tokens: 550
+        temperature: 1,
+        max_completion_tokens: 550
       }),
       signal: controller.signal
     });
@@ -68,14 +73,15 @@ async function callGroq(apiKey, model, messages) {
 }
 
 export const handler = async (event) => {
-  const origin = event.headers?.origin || event.headers?.Origin || "";
+  const requestHeaders = event.headers || {};
+  const origin = requestHeaders.origin || requestHeaders.Origin || "";
   const headers = getCorsHeaders(origin);
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
   }
 
-  const ip = event.headers["x-nf-client-connection-ip"] || event.headers["x-forwarded-for"] || "unknown";
+  const ip = requestHeaders["x-nf-client-connection-ip"] || requestHeaders["x-forwarded-for"] || "unknown";
   if (!checkRateLimit(ip)) {
     return {
       statusCode: 429,
@@ -107,7 +113,11 @@ export const handler = async (event) => {
 
     const crm = await fetchCrmContext();
     const systemPrompt = buildSystemPrompt(crm);
-    const model = process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
+    const configuredModel = String(process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL).trim();
+    // Old Llama model IDs were shut down for free/developer accounts.
+    const model = DEPRECATED_GROQ_MODELS.has(configuredModel)
+      ? DEFAULT_GROQ_MODEL
+      : configuredModel;
 
     const messages = [
       { role: "system", content: systemPrompt },
@@ -121,11 +131,21 @@ export const handler = async (event) => {
     for (let step = 0; step < 3; step++) {
       let result = await callGroq(groqKey, model, messages);
 
-      if (!result.ok && (result.status === 400 || result.status === 404) && model !== "llama-3.1-8b-instant") {
-        result = await callGroq(groqKey, "llama-3.1-8b-instant", messages);
+      if (!result.ok && (result.status === 400 || result.status === 404) && model !== FALLBACK_GROQ_MODEL) {
+        console.warn("PS Buddy Groq primary model failed; retrying fallback.", {
+          status: result.status,
+          model,
+          providerError: String(result.data?.error?.message || result.data?.error || "").slice(0, 300)
+        });
+        result = await callGroq(groqKey, FALLBACK_GROQ_MODEL, messages);
       }
 
       if (!result.ok) {
+        console.error("PS Buddy Groq request failed.", {
+          status: result.status,
+          model: result.status === 400 || result.status === 404 ? FALLBACK_GROQ_MODEL : model,
+          providerError: String(result.data?.error?.message || result.data?.error || "").slice(0, 300)
+        });
         if (result.status === 401) {
           return {
             statusCode: 502,
@@ -192,6 +212,7 @@ export const handler = async (event) => {
 
     return { statusCode: 500, headers, body: JSON.stringify({ error: "Could not complete assistant response." }) };
   } catch (err) {
+    console.error("PS Buddy handler error:", err?.message || err);
     const isAbort = err && err.name === "AbortError";
     return {
       statusCode: isAbort ? 504 : 500,
