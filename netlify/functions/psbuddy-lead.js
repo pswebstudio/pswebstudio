@@ -1,0 +1,120 @@
+import {
+  getCorsHeaders,
+  checkRateLimit,
+  isValidUuid,
+  generateLeadRef,
+  getSupabaseConfig
+} from "./psbuddy-kb.js";
+
+function validateLeadPayload(raw) {
+  const name = String(raw.name || "").trim().slice(0, 120);
+  const email = String(raw.email || "").trim().slice(0, 160);
+  const phone = String(raw.phone || "").trim().slice(0, 40);
+  const business_name = String(raw.business_name || "").trim().slice(0, 140) || null;
+  const service_category = String(raw.service_category || raw.project_type || "").trim().slice(0, 120) || null;
+  const budget = String(raw.budget || "").trim().slice(0, 80) || null;
+  const notes = String(raw.notes || raw.description || "").trim().slice(0, 1200) || null;
+
+  if (!name || name.length < 2) {
+    return { error: "Full name is required (at least 2 characters)." };
+  }
+  if (!email && !phone) {
+    return { error: "Please provide at least an email address or phone number." };
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { error: "Please provide a valid email address." };
+  }
+  if (phone && phone.replace(/[^\d+]/g, "").length < 7) {
+    return { error: "Please provide a valid phone number." };
+  }
+
+  return {
+    data: {
+      name,
+      email: email || null,
+      phone: phone || null,
+      business_name,
+      service_category,
+      project_type: service_category,
+      budget,
+      notes
+    }
+  };
+}
+
+export async function insertCrmLead(rawArgs, meta = {}) {
+  const sb = getSupabaseConfig();
+  if (!sb) {
+    return { ok: false, error: "CRM database is not configured." };
+  }
+
+  const validated = validateLeadPayload(rawArgs || {});
+  if (validated.error) {
+    return { ok: false, error: validated.error };
+  }
+
+  const sessionId = isValidUuid(meta.sessionId) ? meta.sessionId : null;
+  const pageUrl = String(meta.pageUrl || "").slice(0, 2000) || null;
+  const leadRef = generateLeadRef();
+
+  const payload = {
+    ...validated.data,
+    session_id: sessionId,
+    page_url: pageUrl,
+    lead_ref: leadRef,
+    status: "New"
+  };
+
+  try {
+    const res = await fetch(`${sb.url}/rest/v1/chatbot_leads`, {
+      method: "POST",
+      headers: {
+        apikey: sb.key,
+        Authorization: `Bearer ${sb.key}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      return { ok: false, error: "Could not save lead to CRM." };
+    }
+
+    return {
+      ok: true,
+      lead_ref: leadRef,
+      message: `Lead saved to PSWeb Studio CRM with reference ${leadRef}.`
+    };
+  } catch (_) {
+    return { ok: false, error: "CRM connection error." };
+  }
+}
+
+export const handler = async (event) => {
+  const headers = getCorsHeaders();
+  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
+  }
+
+  const ip = event.headers["x-nf-client-connection-ip"] || event.headers["x-forwarded-for"] || "unknown";
+  if (!checkRateLimit(ip)) {
+    return { statusCode: 429, headers, body: JSON.stringify({ error: "Too many requests. Please wait a moment." }) };
+  }
+
+  try {
+    const body = JSON.parse(event.body || "{}");
+    const result = await insertCrmLead(body, {
+      sessionId: body.sessionId,
+      pageUrl: body.pageUrl
+    });
+
+    if (!result.ok) {
+      return { statusCode: 400, headers, body: JSON.stringify({ error: result.error }) };
+    }
+    return { statusCode: 201, headers, body: JSON.stringify(result) };
+  } catch (_) {
+    return { statusCode: 400, headers, body: JSON.stringify({ error: "Invalid request payload." }) };
+  }
+};

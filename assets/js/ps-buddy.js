@@ -93,7 +93,7 @@
             history.push({ role, content: String(content).slice(0, 1200), at: Date.now() });
             localStorage.setItem("psBuddyHistory", JSON.stringify(history.slice(-40)));
         } catch (_) { /* Private browsing may disable local storage. */ }
-        if (window.crypto?.randomUUID) fetch("/.netlify/functions/chat-log", {
+        if (window.crypto?.randomUUID) fetch("/.netlify/functions/psbuddy-history", {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ sessionId: conversationId, role, content: String(content).slice(0, 1200), pageUrl: location.href })
         }).catch(() => {});
@@ -101,7 +101,7 @@
 
     async function askAssistant(question) {
         try {
-            const response = await fetch("/.netlify/functions/chat-assistant", {
+            const response = await fetch("/.netlify/functions/psbuddy-chat", {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ message: question, history: transcript.slice(0, -1).slice(-12), page: location.pathname, pageUrl: location.href, sessionId: conversationId })
             });
@@ -367,8 +367,8 @@
             if (saved.length) {
                 saved.slice(-20).forEach((item) => addMessage(item.content, item.role === "user" ? "user" : "bot", null, null, false, false));
                 transcript.push(...saved.slice(-20).map((item) => ({ role: item.role, content: item.content })));
-            } else addMessage("Hi there! I'm PS Buddy, your PS Web Studio assistant. I can answer questions about our services, pricing, projects and more. What would you like to know?", "bot", null, [
-                "Our services", "Pricing", "Portfolio", "Start a project"
+            } else addMessage("Hi! I'm PS Buddy, your AI assistant from PSWeb Studio. 👋\n\nLooking for a website, web application, or SEO solution? Tell me about your business, and I'll help you find the right solution!", "bot", null, [
+                "Explore Our Services", "View Our Portfolio", "Get a Website Quote", "Talk About My Project"
             ], false);
         }
         window.requestAnimationFrame(() => input.focus());

@@ -1,0 +1,194 @@
+import {
+  getCorsHeaders,
+  checkRateLimit,
+  isValidUuid,
+  fetchCrmContext,
+  buildSystemPrompt
+} from "./psbuddy-kb.js";
+import { insertCrmLead } from "./psbuddy-lead.js";
+
+const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+const DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile";
+const REQUEST_TIMEOUT_MS = 15000;
+
+const TOOLS = [
+  {
+    type: "function",
+    function: {
+      name: "save_crm_lead",
+      description:
+        "Save a confirmed customer quotation/enquiry into the PSWeb Studio CRM. Only call after the customer confirms their details.",
+      parameters: {
+        type: "object",
+        properties: {
+          name: { type: "string", description: "Customer's full name" },
+          email: { type: "string", description: "Customer's email address" },
+          phone: { type: "string", description: "Customer's phone or WhatsApp number" },
+          business_name: { type: "string", description: "Business or company name (optional)" },
+          service_category: {
+            type: "string",
+            description: "Required service: Website Development, Web Application Development, or SEO"
+          },
+          budget: { type: "string", description: "Estimated budget (optional)" },
+          notes: { type: "string", description: "Project description and additional requirements" }
+        },
+        required: ["name"]
+      }
+    }
+  }
+];
+
+async function callGroq(apiKey, model, messages) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(GROQ_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        tools: TOOLS,
+        tool_choice: "auto",
+        temperature: 0.5,
+        max_tokens: 550
+      }),
+      signal: controller.signal
+    });
+
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export const handler = async (event) => {
+  const headers = getCorsHeaders();
+  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers, body: "" };
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
+  }
+
+  const ip = event.headers["x-nf-client-connection-ip"] || event.headers["x-forwarded-for"] || "unknown";
+  if (!checkRateLimit(ip)) {
+    return {
+      statusCode: 429,
+      headers,
+      body: JSON.stringify({ error: "You're sending messages too quickly. Please wait a moment and try again." })
+    };
+  }
+
+  const groqKey = process.env.GROQ_API_KEY;
+  if (!groqKey) {
+    return { statusCode: 503, headers, body: JSON.stringify({ error: "AI assistant is not configured." }) };
+  }
+
+  try {
+    const body = JSON.parse(event.body || "{}");
+    const message = String(body.message || "").trim().slice(0, 1200);
+    if (!message) {
+      return { statusCode: 400, headers, body: JSON.stringify({ error: "Message is required." }) };
+    }
+
+    const sessionId = isValidUuid(body.sessionId) ? body.sessionId : null;
+    const pageUrl = String(body.pageUrl || "").slice(0, 2000);
+    const history = Array.isArray(body.history)
+      ? body.history.slice(-12).map((item) => ({
+          role: item.role === "user" ? "user" : "assistant",
+          content: String(item.content || "").slice(0, 1200)
+        }))
+      : [];
+
+    const crm = await fetchCrmContext();
+    const systemPrompt = buildSystemPrompt(crm);
+    const model = process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
+
+    const messages = [
+      { role: "system", content: systemPrompt },
+      ...history,
+      { role: "user", content: message }
+    ];
+
+    let leadSaved = false;
+    let leadRef = null;
+
+    for (let step = 0; step < 3; step++) {
+      const result = await callGroq(groqKey, model, messages);
+
+      if (!result.ok) {
+        if (result.status === 429) {
+          return {
+            statusCode: 429,
+            headers,
+            body: JSON.stringify({ error: "PS Buddy is busy right now. Please try again in a few seconds." })
+          };
+        }
+        return {
+          statusCode: 502,
+          headers,
+          body: JSON.stringify({ error: "AI service is temporarily unavailable. Please try again." })
+        };
+      }
+
+      const choice = result.data?.choices?.[0]?.message;
+      if (!choice) {
+        return { statusCode: 502, headers, body: JSON.stringify({ error: "Empty response from AI." }) };
+      }
+
+      const toolCalls = Array.isArray(choice.tool_calls) ? choice.tool_calls : [];
+      if (!toolCalls.length) {
+        const answer = String(choice.content || "").trim();
+        if (!answer) {
+          return { statusCode: 502, headers, body: JSON.stringify({ error: "Empty response from AI." }) };
+        }
+        return {
+          statusCode: 200,
+          headers,
+          body: JSON.stringify({ answer, leadSaved, leadRef })
+        };
+      }
+
+      messages.push(choice);
+      for (const call of toolCalls) {
+        let args = {};
+        try {
+          args = JSON.parse(call.function?.arguments || "{}");
+        } catch (_) {}
+
+        const toolResult =
+          call.function?.name === "save_crm_lead"
+            ? await insertCrmLead(args, { sessionId, pageUrl })
+            : { ok: false, error: "Unknown tool" };
+
+        if (toolResult.ok) {
+          leadSaved = true;
+          leadRef = toolResult.lead_ref || null;
+        }
+
+        messages.push({
+          role: "tool",
+          tool_call_id: call.id,
+          content: JSON.stringify(toolResult)
+        });
+      }
+    }
+
+    return { statusCode: 500, headers, body: JSON.stringify({ error: "Could not complete assistant response." }) };
+  } catch (err) {
+    const isAbort = err && err.name === "AbortError";
+    return {
+      statusCode: isAbort ? 504 : 500,
+      headers,
+      body: JSON.stringify({
+        error: isAbort
+          ? "Request timed out. Please try again."
+          : "Could not process your message. Please try again."
+      })
+    };
+  }
+};
