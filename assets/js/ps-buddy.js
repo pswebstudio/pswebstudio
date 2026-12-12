@@ -97,6 +97,43 @@
     const transcript = [];
     let pending = false;
     let quoteIdempotencyKey = null;
+    let knowledgeBase = null;
+    fetch("/.netlify/functions/psbuddy-kb")
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => { knowledgeBase = data; })
+        .catch(() => {});
+
+    function getPublishedAnswer(question) {
+        const faqs = knowledgeBase?.faqs;
+        if (!Array.isArray(faqs)) return null;
+        const terms = String(question).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/)
+            .filter((term) => term.length > 2 && !["the", "and", "for", "does", "can", "how", "what", "with", "you", "your", "are", "from", "that", "this", "have", "will"].includes(term));
+        if (!terms.length) return null;
+        const ranked = faqs.map((faq) => {
+            const label = typeof faq === "string" ? faq.split("?")[0] : String(faq.question || "");
+            const normalized = `${label} ${typeof faq === "string" ? faq : faq.answer || ""}`.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ");
+            return { faq, label, score: terms.reduce((sum, term) => sum + (normalized.includes(term) ? 1 : 0), 0) };
+        }).sort((a, b) => b.score - a.score);
+        if (!ranked[0] || ranked[0].score < (terms.length > 2 ? 2 : 1)) return null;
+        if (typeof ranked[0].faq === "string") return ranked[0].faq;
+        return `${ranked[0].faq.answer || ""}${ranked[0].faq.link ? `\n\n${ranked[0].faq.linkLabel || "Learn more"}: ${ranked[0].faq.link}` : ""}`;
+    }
+
+    function getUnavailableAnswer(question) {
+        const published = getPublishedAnswer(question);
+        if (published) return { text: `${published}\n\n(From our published information. AI replies are temporarily unavailable.)` };
+        const fallback = answerIntent(question);
+        if (fallback.text && !fallback.text.startsWith("I don't want to guess")) {
+            return { ...fallback, text: `${fallback.text}\n\n(Answer from published information; AI replies are temporarily unavailable.)` };
+        }
+        return {
+            text: "I couldn't verify that answer from our published information. Our team can help with this question directly.",
+            actions: fallback.actions?.length ? fallback.actions : [
+                { label: "Chat with our team", href: whatsappUrl + "?text=" + encodeURIComponent(question), primary: true, external: true },
+                { label: "Contact page", href: pageUrl("contact.html") }
+            ]
+        };
+    }
 
     function recordMessage(role, content) {
         transcript.push({ role, content: String(content).slice(0, 1200), created_at: new Date().toISOString() });
@@ -122,7 +159,7 @@
                 page: location.pathname,
                 pageUrl: location.href,
                 sessionId: conversationId,
-                idempotencyKey
+                idempotencyKey: idempotencyKey || quoteIdempotencyKey || conversationId
             })
         });
 
@@ -130,10 +167,7 @@
 
         if (!response.ok) {
             console.error("PS Buddy AI error:", response.status, data);
-            const safeError = typeof data.error === "string" ? data.error.trim().slice(0, 240) : "";
-            return {
-                text: safeError || "Our AI assistant is temporarily unavailable. Please try again shortly or contact our team."
-            };
+            return getUnavailableAnswer(question);
         }
 
         if (data.answer) {
@@ -143,16 +177,12 @@
 
         console.error("PS Buddy: Empty AI response", data);
 
-        return {
-            text: "I couldn't generate an answer. Please try again."
-        };
+        return getUnavailableAnswer(question);
 
     } catch (error) {
         console.error("PS Buddy connection error:", error);
 
-        return {
-            text: "Unable to connect to our AI assistant. Please try again."
-        };
+        return getUnavailableAnswer(question);
     }
 }
 
@@ -208,6 +238,75 @@
         messages.scrollTop = messages.scrollHeight;
     }
 
+    function appendInlineMarkdown(target, text) {
+        const tokens = String(text).split(/(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`)/g);
+        tokens.forEach((token) => {
+            if (!token) return;
+            let element = null;
+            let value = token;
+            if (token.startsWith("**") && token.endsWith("**")) {
+                element = document.createElement("strong");
+                value = token.slice(2, -2);
+            } else if (token.startsWith("__") && token.endsWith("__")) {
+                element = document.createElement("strong");
+                value = token.slice(2, -2);
+            } else if (token.startsWith("`") && token.endsWith("`")) {
+                element = document.createElement("code");
+                value = token.slice(1, -1);
+            }
+            if (!element) target.appendChild(document.createTextNode(value));
+            else {
+                element.textContent = value;
+                target.appendChild(element);
+            }
+        });
+    }
+
+    function appendSafeMarkdown(target, text) {
+        let list = null;
+        String(text).split("\n").forEach((line, index) => {
+            const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+            const bulleted = line.match(/^\s*[-*•]\s+(.+)$/);
+            const heading = line.match(/^\s*#{1,3}\s+(.+)$/);
+            if (numbered || bulleted) {
+                const type = numbered ? "ol" : "ul";
+                if (!list || list.tagName.toLowerCase() !== type) {
+                    list = document.createElement(type);
+                    target.appendChild(list);
+                }
+                const item = document.createElement("li");
+                appendInlineMarkdown(item, (numbered || bulleted)[1]);
+                list.appendChild(item);
+                return;
+            }
+            list = null;
+            if (heading) {
+                if (target.childNodes.length) target.appendChild(document.createElement("br"));
+                const strong = document.createElement("strong");
+                appendInlineMarkdown(strong, heading[1]);
+                target.appendChild(strong);
+                target.appendChild(document.createElement("br"));
+                return;
+            }
+            if (index && line) target.appendChild(document.createElement("br"));
+            appendInlineMarkdown(target, line);
+        });
+    }
+
+    function addTypingIndicator() {
+        const row = document.createElement("div");
+        row.className = "ps-buddy-message ps-buddy-message-bot";
+        row.setAttribute("aria-label", "PS Buddy is typing");
+        const dots = document.createElement("div");
+        dots.className = "ps-buddy-typing";
+        dots.setAttribute("aria-hidden", "true");
+        dots.innerHTML = "<span></span><span></span><span></span>";
+        row.appendChild(dots);
+        messages.appendChild(row);
+        scrollMessages();
+        return row;
+    }
+
     function addMessage(text, sender, actions, choices, animateMascot, persist) {
         if (sender === "bot" && animateMascot !== false) setMascotState("talking", 900);
         if (persist !== false && (sender === "bot" || sender === "user")) recordMessage(sender, text);
@@ -216,7 +315,7 @@
         row.className = "ps-buddy-message ps-buddy-message-" + sender;
         const bubble = document.createElement("div");
         bubble.className = "ps-buddy-bubble";
-        bubble.textContent = text;
+        appendSafeMarkdown(bubble, text);
         row.appendChild(bubble);
 
         if (Array.isArray(choices) && choices.length) {
@@ -260,6 +359,7 @@
 
     function startProjectBrief() {
         projectBrief = {};
+        quoteIdempotencyKey = createSessionId();
         addMessage("Absolutely! I'll help you put together a short project brief. At the end, you can submit it directly to our CRM or review it in WhatsApp.", "bot");
         answerQuestion(0);
     }
@@ -267,12 +367,14 @@
     function renderPendingLeadForm(brief, restoredPayload) {
         const formWrap = document.createElement("form");
         formWrap.className = "ps-buddy-brief-form";
-        formWrap.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;padding:10px;border:1px solid rgba(15,23,42,.12);border-radius:12px;background:#f8fafc;";
         formWrap.innerHTML = `
-            <input type="text" name="name" placeholder="Your Full Name *" required maxlength="120" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
-            <input type="email" name="email" placeholder="Email Address" maxlength="160" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
-            <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" maxlength="40" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
-            <button type="submit" style="padding:9px 12px;border:0;border-radius:8px;background:#0f172a;color:#fff;font-weight:600;font-size:13px;cursor:pointer;">${restoredPayload ? "Retry Submit Enquiry" : "Submit Enquiry"}</button>
+            <label class="ps-buddy-sr-only" for="ps-buddy-lead-name">Full name</label>
+            <input id="ps-buddy-lead-name" type="text" name="name" placeholder="Your full name *" required maxlength="120" autocomplete="name">
+            <label class="ps-buddy-sr-only" for="ps-buddy-lead-email">Email address</label>
+            <input id="ps-buddy-lead-email" type="email" name="email" placeholder="Email address" maxlength="160" autocomplete="email">
+            <label class="ps-buddy-sr-only" for="ps-buddy-lead-phone">Phone or WhatsApp number</label>
+            <input id="ps-buddy-lead-phone" type="tel" name="phone" placeholder="Phone / WhatsApp number" maxlength="40" autocomplete="tel">
+            <button type="submit">${restoredPayload ? "Retry submission" : "Send project enquiry"}</button>
         `;
 
         if (restoredPayload) {
@@ -312,7 +414,7 @@
                     notes: `Project: ${brief.project} | Industry: ${brief.industry} | Budget: ${brief.budget} | Timeline: ${brief.timeline}`,
                     sessionId: conversationId,
                     pageUrl: location.href,
-                    idempotency_key: createSessionId(),
+                    idempotency_key: quoteIdempotencyKey || createSessionId(),
                     brief
                 };
 
@@ -418,7 +520,7 @@
         }
         if (/\b(contact|email|phone|call|whatsapp|talk|human|team|person|reach)\b/.test(query)) {
             return {
-                text: "You can reach PS Web Studio by phone at +91 87934 00545 or email official.pswebstudio@outlook.com. WhatsApp opens directly with the team.",
+                text: "You can reach PS Web Studio on WhatsApp at +91 87934 00545 or by email at pswebstudio.dev@gmail.com.",
                 actions: [
                     { label: "Chat on WhatsApp", href: whatsappUrl + "?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question.", primary: true, external: true },
                     { label: "Contact page", href: pageUrl("contact.html") }
@@ -446,7 +548,8 @@
         if (!text || pending) return;
         addMessage(text, "user");
 
-        if (projectBrief) {
+        const clarifyingBriefQuestion = Boolean(projectBrief && (/\?/.test(text) || /^(what|how|why|when|where|which|can you explain|tell me more)\b/i.test(text)));
+        if (projectBrief && !clarifyingBriefQuestion) {
             if (/^(cancel|stop|never mind)$/i.test(text)) {
                 projectBrief = null;
                 addMessage("No problem. Your draft was not sent. Ask me another question whenever you're ready.", "bot");
@@ -463,7 +566,9 @@
             return;
         }
 
-        if (/\b(start|plan|brief|new project|build me|need a website)\b/i.test(text)) {
+        const asksAQuestion = /\?/.test(text) || /^(how|what|which|can you|do you|does|will|is it|is there)\b/i.test(text);
+        const wantsProjectHelp = /^(start|talk about my project|get a website quote)$/i.test(text) || /\b(get (?:a )?quote|request (?:a )?quote|start (?:a|my|new) project|talk about my project|need (?:a )?(?:new )?website|build me (?:a )?website)\b/i.test(text);
+        if (wantsProjectHelp && !asksAQuestion) {
             startProjectBrief();
             return;
         }
@@ -471,18 +576,25 @@
         pending = true;
         input.disabled = true;
         setMascotState("listening");
-        askAssistant(text).then((result) => {
+        const typing = addTypingIndicator();
+        askAssistant(text, quoteIdempotencyKey || conversationId).then((result) => {
             setMascotState("thinking", 220);
-            window.setTimeout(() => addMessage(result.text, "bot", result.actions), 220);
+            return new Promise((resolve) => window.setTimeout(resolve, 220)).then(() => {
+                typing.remove();
+                addMessage(result.text, "bot", result.actions);
+                if (clarifyingBriefQuestion && projectBrief) answerQuestion(Object.keys(projectBrief).length);
+            });
         }).catch(() => {
+            typing.remove();
             addMessage("I couldn't retrieve that answer just now. Please try again, or contact our team and we'll get back to you.", "bot", [
                 { label: "Chat with the team", href: whatsappUrl + "?text=" + encodeURIComponent(text), primary: true, external: true },
                 { label: "Contact page", href: pageUrl("contact.html") }
             ]);
-        }).finally(() => { pending = false; input.disabled = false; input.focus(); });
+        }).finally(() => { typing.remove(); pending = false; input.disabled = false; input.focus(); });
     }
 
     function openChat() {
+        widget.classList.add("is-open");
         panel.hidden = false;
         launcher.setAttribute("aria-expanded", "true");
         updateDialogMode();
@@ -512,6 +624,7 @@
         hasWelcomed = false;
         setMascotState("idle");
         panel.hidden = true;
+        widget.classList.remove("is-open");
         launcher.setAttribute("aria-expanded", "false");
         launcher.focus();
     }
@@ -519,6 +632,7 @@
     function minimizeChat() {
         setMascotState("idle");
         panel.hidden = true;
+        widget.classList.remove("is-open");
         launcher.setAttribute("aria-expanded", "false");
         launcher.focus();
     }

@@ -11,8 +11,8 @@
     --psb-line: #e5ecf5;
     --psb-surface: #fff;
     position: fixed;
-    right: 24px;
-    bottom: 24px;
+    right: clamp(12px, 3vw, 24px);
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     z-index: 2147483000;
     color: var(--psb-ink);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
@@ -118,15 +118,23 @@
     white-space: nowrap;
 }
 
+.ps-buddy.is-open .ps-buddy-launcher {
+    display: none;
+}
+
+.ps-buddy.is-open .ps-buddy-invite {
+    display: none;
+}
+
 .ps-buddy-panel {
     position: absolute;
     right: 0;
-    bottom: 82px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    width: min(390px, calc(100vw - 32px));
-    height: min(590px, calc(100dvh - 120px));
-    min-height: min(390px, calc(100dvh - 120px));
+    width: min(420px, calc(100vw - 32px));
+    height: min(620px, calc(100dvh - 112px));
+    min-height: min(380px, calc(100dvh - 112px));
     overflow: hidden;
     border: 1px solid rgb(222 232 246 / 95%);
     border-radius: 22px;
@@ -286,10 +294,103 @@
     border-radius: 5px 16px 16px 16px;
     background: #f5f8fc;
     color: #283a53;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.65;
     overflow-wrap: anywhere;
     white-space: pre-line;
+}
+
+.ps-buddy-bubble strong {
+    color: #122949;
+    font-weight: 750;
+}
+
+.ps-buddy-bubble ul,
+.ps-buddy-bubble ol {
+    margin: 4px 0;
+    padding-left: 21px;
+}
+
+.ps-buddy-bubble li + li {
+    margin-top: 4px;
+}
+
+.ps-buddy-bubble code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: #e8eef7;
+    color: #143252;
+    font-size: .92em;
+}
+
+.ps-buddy-message-user .ps-buddy-bubble strong {
+    color: inherit;
+}
+
+.ps-buddy-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 10px 13px;
+    border: 1px solid var(--psb-line);
+    border-radius: 5px 14px 14px 14px;
+    background: #f5f8fc;
+}
+
+.ps-buddy-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #5380b8;
+    animation: ps-buddy-typing 1s infinite ease-in-out;
+}
+
+.ps-buddy-typing span:nth-child(2) { animation-delay: .14s; }
+.ps-buddy-typing span:nth-child(3) { animation-delay: .28s; }
+
+.ps-buddy-brief-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 12px;
+    padding: 14px;
+    border: 1px solid #dbe7f6;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff, #f4f8ff);
+    box-shadow: 0 6px 18px rgb(27 58 102 / 6%);
+}
+
+.ps-buddy-brief-form input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d8e2f0;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--psb-ink);
+    font-size: 13px;
+}
+
+.ps-buddy-brief-form input:focus-visible {
+    outline: 3px solid #79bdff;
+    outline-offset: 1px;
+}
+
+.ps-buddy-brief-form button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0879f9, #0649b7);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ps-buddy-brief-form button:disabled {
+    cursor: wait;
+    opacity: .7;
 }
 
 .ps-buddy-message-user .ps-buddy-bubble {
@@ -434,13 +535,13 @@
 
 .ps-buddy-invite {
     position: absolute;
-    right: 80px;
-    bottom: 2px;
+    right: 0;
+    bottom: 78px;
     display: flex;
     align-items: center;
     gap: 10px;
     width: max-content;
-    max-width: min(300px, calc(100vw - 118px));
+    max-width: min(320px, calc(100vw - 32px));
     padding: 11px 34px 11px 11px;
     border: 1px solid #e5edf8;
     border-radius: 15px;
@@ -450,6 +551,19 @@
     font-size: 12px;
     line-height: 1.45;
     animation: ps-buddy-enter .25s ease-out;
+}
+
+.ps-buddy-invite::after {
+    position: absolute;
+    right: 19px;
+    bottom: -7px;
+    width: 12px;
+    height: 12px;
+    border-right: 1px solid #e5edf8;
+    border-bottom: 1px solid #e5edf8;
+    background: #fff;
+    content: "";
+    transform: rotate(45deg);
 }
 
 .ps-buddy-invite strong {
@@ -620,6 +734,11 @@
     }
 }
 
+@keyframes ps-buddy-typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-3px); opacity: 1; }
+}
+
 @media (max-width: 600px) {
     .ps-buddy {
         right: 14px;
@@ -635,10 +754,6 @@
         padding-bottom: env(safe-area-inset-bottom, 0px);
         border: 0;
         border-radius: 0;
-    }
-
-    .ps-buddy-panel:not([hidden]) ~ .ps-buddy-launcher {
-        display: none;
     }
 
     .ps-buddy-header {
@@ -661,7 +776,8 @@
     }
 
     .ps-buddy-invite {
-        right: 66px;
+        right: 0;
+        bottom: 68px;
         max-width: calc(100vw - 100px);
     }
 }
