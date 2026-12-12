@@ -418,7 +418,7 @@
         }
         if (/\b(contact|email|phone|call|whatsapp|talk|human|team|person|reach)\b/.test(query)) {
             return {
-                text: "You can reach PS Web Studio by phone at +91 87934 00545 or email pswebstudio.dev@gmail.com. WhatsApp opens directly with the team.",
+                text: "You can reach PS Web Studio by phone at +91 87934 00545 or email official.pswebstudio@outlook.com. WhatsApp opens directly with the team.",
                 actions: [
                     { label: "Chat on WhatsApp", href: whatsappUrl + "?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question.", primary: true, external: true },
                     { label: "Contact page", href: pageUrl("contact.html") }

@@ -70,13 +70,17 @@ export function getSupabaseConfig() {
   return url && key ? { url, key } : null;
 }
 
+export function logFn(fnName, category, status, reqId, detail = "") {
+  console.error(JSON.stringify({ fn: fnName, category, status, reqId, detail: String(detail).slice(0, 200) }));
+}
+
 export const KNOWLEDGE_BASE = {
   company: {
     name: "PSWeb Studio",
     location: "India",
-    description: "PSWeb Studio is a digital agency specializing in custom responsive websites, web applications, CRM/admin dashboards, travel portals, and technical/on-page SEO.",
+    description: "PSWeb Studio is a digital agency specializing in website development, web applications, UI design, landing pages, dashboards, portals, PHP, Laravel, and API integrations.",
     whatsapp: "+91 87934 00545",
-    email: "pswebstudio.dev@gmail.com",
+    email: "official.pswebstudio@outlook.com",
     pages: {
       contact: "/contact.html",
       services: "/service.html",
@@ -87,13 +91,13 @@ export const KNOWLEDGE_BASE = {
   },
   services: [
     {
-      name: "Website Development",
-      summary: "Custom responsive websites, business websites, landing pages, and website redesigns built for speed, mobile UX, and conversions.",
+      name: "Website Development & UI Design",
+      summary: "Custom responsive websites, landing pages, UI design, and website redesigns built for speed, mobile UX, and conversions.",
       process: "Discovery & goals -> UI/UX design -> Responsive development -> Testing & speed optimization -> Launch & support."
     },
     {
-      name: "Web Application Development",
-      summary: "Custom web apps, travel portals, e-commerce platforms, and CRM/admin dashboards tailored to business workflows.",
+      name: "Web Applications, Dashboards & Portals",
+      summary: "Custom web applications, dashboards, travel/business portals, PHP, Laravel, and third-party API integrations tailored to business workflows.",
       process: "Requirements & architecture -> Database & API design -> Frontend & backend build -> QA testing -> Deployment."
     },
     {

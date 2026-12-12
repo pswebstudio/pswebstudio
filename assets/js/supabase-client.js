@@ -4,19 +4,14 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // Supabase configuration
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const serviceRoleKey = import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY;
 
-// Public client for frontend
+// Public client for frontend (protected by RLS)
 export const supabase = createClient(supabaseUrl, supabaseKey);
-
-// Admin client with service role for migrations
-export const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
 
 // API Service Class
 class ApiService {
     constructor() {
         this.supabase = supabase;
-        this.admin = supabaseAdmin;
     }
 
     // ============ AUTH ============
