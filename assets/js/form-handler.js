@@ -44,6 +44,28 @@
         });
     }
 
+    // Mirrors every website enquiry into the PS Web Studio CRM (chatbot_leads)
+    // through the Netlify function that holds the service-role key.
+    function sendToCrm(payload) {
+        try {
+            return fetch('/.netlify/functions/psbuddy-lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.assign({}, payload, {
+                    pageUrl: window.location.href,
+                    idempotencyKey: 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10)
+                }))
+            }).then(function (res) {
+                if (res.ok) console.log('✅ Lead synced to CRM');
+                else console.warn('CRM lead sync status:', res.status);
+            }).catch(function (err) {
+                console.warn('CRM lead sync skipped:', err);
+            });
+        } catch (err) {
+            console.warn('CRM lead sync skipped:', err);
+        }
+    }
+
     // ========================
     // EMAILJS HELPER
     // ========================
@@ -244,6 +266,16 @@
                     console.warn('Supabase DB error:', dbErr);
                 }
 
+                // 1b. Mirror into the CRM
+                sendToCrm({
+                    name: data.name,
+                    email: data.email,
+                    phone: data.phone || null,
+                    service_category: 'General Website Inquiry',
+                    notes: data.message,
+                    source: 'Website · Offcanvas'
+                });
+
                 // 2. EmailJS notification
                 await sendEmailNotification(EMAILJS_TEMPLATE_ID, {
                     to_email: RECIPIENT_EMAIL,
@@ -314,6 +346,16 @@
                 } catch (dbErr) {
                     console.warn('Supabase DB error:', dbErr);
                 }
+
+                // 1b. Mirror into the CRM
+                sendToCrm({
+                    name: data.name,
+                    email: data.email,
+                    phone: data.phone || null,
+                    service_category: data.subject || 'Website Inquiry',
+                    notes: data.message,
+                    source: 'Website · Contact page'
+                });
 
                 // 2. EmailJS notification
                 await sendEmailNotification(EMAILJS_TEMPLATE_ID, {
@@ -390,6 +432,18 @@
                 } catch (dbErr) {
                     console.warn('Supabase DB error:', dbErr);
                 }
+
+                // 1b. Mirror into the CRM
+                sendToCrm({
+                    name: data.name,
+                    email: data.email,
+                    phone: data.phone,
+                    business_name: company || null,
+                    service_category: data.service || 'Custom Web Development',
+                    budget: data.budget || null,
+                    notes: data.message || null,
+                    source: 'Website · Quote modal'
+                });
 
                 // 2. EmailJS notification
                 await sendEmailNotification(EMAILJS_TEMPLATE_ID, {

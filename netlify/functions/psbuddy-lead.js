@@ -14,6 +14,7 @@ function validateLeadPayload(raw) {
   const service_category = String(raw.service_category || raw.project_type || "").trim().slice(0, 120) || null;
   const budget = String(raw.budget || "").trim().slice(0, 80) || null;
   const notes = String(raw.notes || raw.description || "").trim().slice(0, 1200) || null;
+  const source = String(raw.source || "").trim().slice(0, 80) || "PS Buddy";
 
   if (!name || name.length < 2) {
     return { error: "Full name is required (at least 2 characters)." };
@@ -37,7 +38,8 @@ function validateLeadPayload(raw) {
       service_category,
       project_type: service_category,
       budget,
-      notes
+      notes,
+      source
     }
   };
 }

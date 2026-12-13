@@ -221,7 +221,251 @@
 
         .loading-spinner { display: flex; justify-content: center; align-items: center; min-height: 300px; }
 
+        /* ---------- CRM ---------- */
+        .crm-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .crm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--pd-line); }
+        .crm-toolbar .ad-search { flex: 1 1 240px; max-width: 320px; }
+        .crm-select { padding: 9px 30px 9px 12px; border: 1px solid var(--pd-line); border-radius: 9px; background: var(--pd-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23637085' d='M0 0h10L5 6z'/%3E%3C/svg%3E") no-repeat right 11px center; color: var(--pd-ink); font-size: 13.5px; appearance: none; }
+        .crm-select:focus { border-color: var(--pd-accent); outline: none; box-shadow: 0 0 0 3px var(--pd-accent-soft); }
+        .crm-viewtoggle { display: inline-flex; padding: 3px; border: 1px solid var(--pd-line); border-radius: 10px; background: var(--pd-page); }
+        .crm-viewtoggle button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 0; border-radius: 7px; background: transparent; color: var(--pd-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .crm-viewtoggle button.active { background: var(--pd-card); color: var(--pd-accent-dark); box-shadow: 0 1px 3px rgb(15 27 45 / 12%); }
+
+        .crm-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; background: var(--pd-accent-soft); color: var(--pd-accent-dark); }
+        .crm-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        .crm-badge.stage-New { background: var(--pd-accent-soft); color: var(--pd-accent-dark); }
+        .crm-badge.stage-Contacted { background: #e8edff; color: #3a4ec4; }
+        .crm-badge.stage-Qualified { background: #e7f7f1; color: #0e7a57; }
+        .crm-badge.stage-Proposal { background: var(--pd-warn-soft); color: var(--pd-warn); }
+        .crm-badge.stage-Negotiation { background: #f3e9ff; color: #7a3bb8; }
+        .crm-badge.stage-Won { background: var(--pd-ok-soft); color: var(--pd-ok); }
+        .crm-badge.stage-Lost { background: var(--pd-danger-soft); color: var(--pd-danger); }
+        :root[data-theme="dark"] .crm-badge.stage-Contacted { background: #1c2450; color: #a9b8ff; }
+        :root[data-theme="dark"] .crm-badge.stage-Negotiation { background: #2c1f42; color: #d0a8ff; }
+        .crm-prio { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 650; color: var(--pd-muted); }
+        .crm-prio::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9aa7b8; }
+        .crm-prio.High { color: #b06a00; } .crm-prio.High::before { background: #e79a1a; }
+        .crm-prio.Urgent { color: var(--pd-danger); } .crm-prio.Urgent::before { background: var(--pd-danger); }
+        .crm-prio.Low { color: var(--pd-muted); }
+
+        .crm-score { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; background: conic-gradient(var(--pd-accent) calc(var(--score, 0) * 1%), var(--pd-line) 0); position: relative; }
+        .crm-score::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--pd-card); }
+        .crm-score span { position: relative; z-index: 1; }
+        .crm-score.hot { background: conic-gradient(#e5484d calc(var(--score, 0) * 1%), var(--pd-line) 0); }
+
+        .crm-value { font-weight: 650; color: var(--pd-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .crm-sub { display: block; font-size: 12.5px; color: var(--pd-muted); font-weight: 450; }
+        .crm-due { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+        .crm-due.overdue { color: var(--pd-danger); }
+        .crm-due.today { color: var(--pd-warn); }
+        .crm-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+        .crm-tag { padding: 1px 8px; border-radius: 999px; background: var(--pd-page); border: 1px solid var(--pd-line); color: var(--pd-muted); font-size: 11.5px; font-weight: 550; }
+
+        /* Pipeline board */
+        .crm-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 12px; padding: 16px; overflow-x: auto; align-items: start; }
+        .crm-col { display: flex; flex-direction: column; min-height: 220px; border: 1px solid var(--pd-line); border-radius: 12px; background: var(--pd-page); }
+        .crm-col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; border-bottom: 1px solid var(--pd-line); }
+        .crm-col-head strong { font-size: 13px; font-weight: 700; }
+        .crm-col-head .count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--pd-card); border: 1px solid var(--pd-line); font-size: 11.5px; font-weight: 650; color: var(--pd-muted); text-align: center; }
+        .crm-col-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 9px; min-height: 130px; transition: background-color .15s; }
+        .crm-col-body.drag-over { background: var(--pd-accent-soft); border-radius: 0 0 10px 10px; }
+        .crm-lead-card { padding: 11px 12px; border: 1px solid var(--pd-line); border-radius: 10px; background: var(--pd-card); box-shadow: 0 1px 2px rgb(15 27 45 / 5%); cursor: grab; }
+        .crm-lead-card:active { cursor: grabbing; }
+        .crm-lead-card.dragging { opacity: .45; }
+        .crm-lead-card:hover { border-color: var(--pd-accent); }
+        .crm-lead-card .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .crm-lead-card strong { display: block; font-size: 13.5px; color: var(--pd-ink); line-height: 1.25; }
+        .crm-lead-card .biz { display: block; font-size: 12px; color: var(--pd-muted); }
+        .crm-lead-card .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 9px; }
+        .crm-lead-card .mini { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--pd-muted); }
+        .crm-empty-col { padding: 18px 10px; border: 1px dashed var(--pd-line); border-radius: 9px; text-align: center; color: var(--pd-muted); font-size: 12px; }
+
+        /* Lead detail modal */
+        .crm-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+        .crm-panel { border: 1px solid var(--pd-line); border-radius: 12px; background: var(--pd-raised); overflow: hidden; }
+        .crm-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--pd-line); }
+        .crm-panel-head h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
+        .crm-panel-body { padding: 16px; }
+        .crm-kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; font-size: 13.5px; }
+        .crm-kv dt { color: var(--pd-muted); font-weight: 500; }
+        .crm-kv dd { margin: 0; color: var(--pd-ink); overflow-wrap: anywhere; }
+        .crm-summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--pd-line); }
+        .crm-summary .who strong { display: block; font-size: 17px; }
+        .crm-summary .who span { font-size: 13px; color: var(--pd-muted); }
+        .crm-summary .grow { flex: 1; min-width: 0; }
+
+        .crm-note-form textarea { width: 100%; min-height: 70px; padding: 9px 11px; border: 1px solid var(--pd-line); border-radius: 9px; background: var(--pd-input); color: var(--pd-ink); font-size: 13.5px; resize: vertical; }
+        .crm-note-form textarea:focus { border-color: var(--pd-accent); outline: none; box-shadow: 0 0 0 3px var(--pd-accent-soft); }
+        .crm-note-form .row-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+        .crm-timeline { display: grid; gap: 10px; margin-top: 14px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+        .crm-note { padding: 10px 12px; border: 1px solid var(--pd-line); border-radius: 10px; background: var(--pd-card); }
+        .crm-note .note-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+        .crm-note .note-head span { font-size: 11.5px; color: var(--pd-muted); }
+        .crm-note .note-body { font-size: 13px; color: var(--pd-body); white-space: pre-wrap; overflow-wrap: anywhere; }
+        .crm-note .kind { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 650; color: var(--pd-accent-dark); }
+        .crm-note .del { border: 0; background: transparent; color: var(--pd-muted); cursor: pointer; padding: 0 2px; }
+        .crm-note .del:hover { color: var(--pd-danger); }
+
+        .crm-task { display: flex; align-items: flex-start; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--pd-line); }
+        .crm-task:last-child { border-bottom: 0; }
+        .crm-task input { margin-top: 3px; }
+        .crm-task .t-body { flex: 1; min-width: 0; }
+        .crm-task .t-title { font-size: 13px; color: var(--pd-ink); }
+        .crm-task.done .t-title { text-decoration: line-through; color: var(--pd-muted); }
+        .crm-task .t-meta { font-size: 11.5px; color: var(--pd-muted); }
+        .crm-task .t-meta.overdue { color: var(--pd-danger); font-weight: 600; }
+        .crm-task-add { display: flex; gap: 8px; margin-top: 10px; }
+        .crm-task-add input[type="text"] { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--pd-line); border-radius: 8px; background: var(--pd-input); color: var(--pd-ink); font-size: 13px; }
+        .crm-task-add input[type="date"] { padding: 8px 10px; border: 1px solid var(--pd-line); border-radius: 8px; background: var(--pd-input); color: var(--pd-ink); font-size: 13px; }
+        .crm-empty-sm { padding: 16px 8px; text-align: center; color: var(--pd-muted); font-size: 12.5px; }
+
+        .crm-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--pd-muted); }
+        .crm-name { padding: 0; border: 0; background: transparent; color: var(--pd-ink); font-weight: 650; text-align: left; cursor: pointer; }
+        .crm-name:hover { color: var(--pd-accent-dark); text-decoration: underline; }
+        .crm-panel .form-label { margin-bottom: 4px; font-size: 12.5px; font-weight: 600; color: var(--pd-muted); }
+        .crm-panel .form-control, .crm-panel .form-select { border-color: var(--pd-line); border-radius: 8px; background-color: var(--pd-input); color: var(--pd-ink); font-size: 13.5px; }
+        .crm-panel .form-control:focus, .crm-panel .form-select:focus { border-color: var(--pd-accent); box-shadow: 0 0 0 3px var(--pd-accent-soft); }
+        .crm-panel .tag-container { background: var(--pd-input); }
+        .crm-btn-ghost { padding: 6px 10px; border: 1px solid var(--pd-line); border-radius: 8px; background: transparent; color: var(--pd-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+        .crm-btn-ghost:hover { border-color: var(--pd-danger); color: var(--pd-danger); }
+
+        /* ============ CRM premium UI ============ */
+        .crm-hero { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 18px; padding: 28px 30px; border-radius: 20px; color: #fff; background:
+            radial-gradient(900px 300px at 100% -40%, rgba(125, 211, 252, .55), transparent 62%),
+            radial-gradient(620px 280px at -5% 130%, rgba(13, 156, 224, .45), transparent 65%),
+            linear-gradient(135deg, #0a1730 0%, #123a6b 55%, #0b63a8 100%);
+            box-shadow: 0 26px 60px -34px rgba(9, 64, 138, .85); }
+        .crm-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(120deg, transparent 35%, #000 100%); opacity: .5; }
+        .crm-hero-main, .crm-hero-side { position: relative; z-index: 1; }
+        .crm-hero-main { min-width: 0; max-width: 620px; }
+        .crm-eyebrow { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; padding: 4px 11px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.1); color: #d7ecff; font-size: 11.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(4px); }
+        .crm-hero h1 { margin: 0; font-size: clamp(27px, 2.6vw, 36px); font-weight: 780; letter-spacing: -.04em; }
+        .crm-hero p { max-width: 520px; margin: 8px 0 0; color: #c3d9f2; font-size: 14.5px; line-height: 1.55; }
+        .crm-hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+        .crm-hero-actions .ad-btn { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.1); color: #fff; backdrop-filter: blur(6px); }
+        .crm-hero-actions .ad-btn:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.55); color: #fff; }
+        .crm-hero-actions .ad-btn.primary { background: #fff; border-color: #fff; color: #0b3b70; box-shadow: 0 8px 22px -8px rgba(0,0,0,.5); }
+        .crm-hero-actions .ad-btn.primary:hover { background: #e9f4ff; color: #082a52; }
+        .crm-hero-side { min-width: 230px; padding: 16px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 15px; background: rgba(6, 24, 48, .35); backdrop-filter: blur(10px); }
+        .crm-hero-side small { display: flex; align-items: center; gap: 7px; color: #a9c6e6; font-size: 11.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+        .crm-hero-side b { display: block; margin: 6px 0 3px; font-size: 29px; font-weight: 760; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+        .crm-hero-side span { color: #b7d2ee; font-size: 12.5px; }
+        .crm-hero-side .bar { height: 5px; margin-top: 11px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+        .crm-hero-side .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #a7f3d0); }
+
+        .crm-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+        .crm-kpi { position: relative; overflow: hidden; padding: 16px 17px 15px; border: 1px solid var(--pd-line); border-radius: 15px; background: var(--pd-card); box-shadow: var(--pd-shadow); transition: transform .15s, box-shadow .15s; }
+        .crm-kpi:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -18px rgb(15 27 45 / 30%); }
+        .crm-kpi::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--pd-accent), rgba(13,156,224,0)); }
+        .crm-kpi .k-top { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+        .crm-kpi .k-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--pd-icon-bg); color: var(--pd-icon-color); font-size: 12.5px; }
+        .crm-kpi .k-label { color: var(--pd-muted); font-size: 12px; font-weight: 650; letter-spacing: .02em; }
+        .crm-kpi .k-value { display: block; color: var(--pd-ink); font-size: 27px; font-weight: 760; line-height: 1.05; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+        .crm-kpi .k-value.small { font-size: 21px; }
+        .crm-kpi .k-sub { display: block; margin-top: 4px; color: var(--pd-muted); font-size: 12px; }
+        .crm-kpi.ok::before { background: linear-gradient(90deg, #17a673, transparent); }
+        .crm-kpi.ok .k-icon { background: var(--pd-ok-soft); color: var(--pd-ok); }
+        .crm-kpi.warn::before { background: linear-gradient(90deg, #e79a1a, transparent); }
+        .crm-kpi.warn .k-icon { background: var(--pd-warn-soft); color: var(--pd-warn); }
+        .crm-kpi.hot::before { background: linear-gradient(90deg, #e5484d, transparent); }
+        .crm-kpi.hot .k-icon { background: var(--pd-danger-soft); color: var(--pd-danger); }
+
+        .crm-avatar { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, hsl(var(--h, 210) 72% 55%), hsl(var(--h, 210) 72% 38%)); color: #fff; font-size: 13px; font-weight: 750; letter-spacing: .01em; box-shadow: 0 5px 14px -6px hsl(var(--h, 210) 70% 35% / 70%); }
+        .crm-avatar.sm { flex-basis: 33px; width: 33px; height: 33px; border-radius: 10px; font-size: 11.5px; }
+        .crm-avatar.lg { flex-basis: 54px; width: 54px; height: 54px; border-radius: 16px; font-size: 18px; }
+        .crm-person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .crm-person > div { min-width: 0; }
+        .crm-contact-line { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--pd-body); line-height: 1.6; overflow-wrap: anywhere; }
+        .crm-contact-line i { width: 13px; color: var(--pd-muted); font-size: 11px; }
+        .crm-contact-line.muted { color: var(--pd-muted); }
+        .crm-follow { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--pd-line); border-radius: 999px; background: var(--pd-page); color: var(--pd-muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+        .crm-follow.overdue { border-color: color-mix(in srgb, var(--pd-danger) 35%, transparent); background: var(--pd-danger-soft); color: var(--pd-danger); }
+        .crm-follow.today { border-color: color-mix(in srgb, var(--pd-warn) 35%, transparent); background: var(--pd-warn-soft); color: var(--pd-warn); }
+        .crm-stage-select { padding: 5px 26px 5px 10px; border: 1px solid var(--pd-line); border-radius: 999px; background: var(--pd-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath fill='%23637085' d='M0 0h9L4.5 6z'/%3E%3C/svg%3E") no-repeat right 9px center; color: var(--pd-ink); font-size: 12px; font-weight: 650; appearance: none; cursor: pointer; }
+        .crm-stage-select:focus { outline: none; border-color: var(--pd-accent); box-shadow: 0 0 0 3px var(--pd-accent-soft); }
+        .crm-stage-select.stage-New { border-color: #8fc9ec; background-color: var(--pd-accent-soft); color: var(--pd-accent-dark); }
+        .crm-stage-select.stage-Contacted { border-color: #a9b6ef; background-color: #edf0ff; color: #3a4ec4; }
+        .crm-stage-select.stage-Qualified { border-color: #9fdcc5; background-color: #e8f8f1; color: #0e7a57; }
+        .crm-stage-select.stage-Proposal { border-color: #ecd09a; background-color: var(--pd-warn-soft); color: var(--pd-warn); }
+        .crm-stage-select.stage-Negotiation { border-color: #d3b3f0; background-color: #f5ecff; color: #7a3bb8; }
+        .crm-stage-select.stage-Won { border-color: #9fdcc0; background-color: var(--pd-ok-soft); color: var(--pd-ok); }
+        .crm-stage-select.stage-Lost { border-color: #efb3ae; background-color: var(--pd-danger-soft); color: var(--pd-danger); }
+        :root[data-theme="dark"] .crm-stage-select.stage-Contacted { background-color: #1c2450; color: #a9b8ff; border-color: #3a4ec4; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Qualified { background-color: #12392f; color: #6ee7b7; border-color: #1c7a5c; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Negotiation { background-color: #2c1f42; color: #d0a8ff; border-color: #7a3bb8; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Proposal { background-color: #3d3014; color: #fcd34d; border-color: #8a5a00; }
+
+        .crm-board { padding: 18px; gap: 14px; grid-auto-columns: minmax(252px, 1fr); }
+        .crm-col { border-radius: 15px; background: color-mix(in srgb, var(--pd-page) 85%, var(--pd-card)); }
+        .crm-col-head { padding: 12px 14px 10px; align-items: center; }
+        .crm-col-head strong { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; letter-spacing: .02em; }
+        .crm-stage-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pd-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pd-accent) 18%, transparent); }
+        .crm-col[data-stage="Contacted"] .crm-stage-dot { background: #5566d8; box-shadow: 0 0 0 3px rgb(85 102 216 / 18%); }
+        .crm-col[data-stage="Qualified"] .crm-stage-dot { background: #17a673; box-shadow: 0 0 0 3px rgb(23 166 115 / 18%); }
+        .crm-col[data-stage="Proposal"] .crm-stage-dot { background: #e79a1a; box-shadow: 0 0 0 3px rgb(231 154 26 / 18%); }
+        .crm-col[data-stage="Negotiation"] .crm-stage-dot { background: #9b51e0; box-shadow: 0 0 0 3px rgb(155 81 224 / 18%); }
+        .crm-col[data-stage="Won"] .crm-stage-dot { background: #17a673; box-shadow: 0 0 0 3px rgb(23 166 115 / 18%); }
+        .crm-col[data-stage="Lost"] .crm-stage-dot { background: #e5484d; box-shadow: 0 0 0 3px rgb(229 72 77 / 18%); }
+        .crm-col-value { padding: 0 14px 11px; border-bottom: 1px solid var(--pd-line); color: var(--pd-muted); font-size: 11.5px; font-weight: 600; }
+        .crm-col-body { padding: 10px; gap: 9px; }
+        .crm-lead-card { padding: 12px; border-radius: 12px; box-shadow: 0 2px 6px -2px rgb(15 27 45 / 10%); transition: transform .15s, box-shadow .15s, border-color .15s; }
+        .crm-lead-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgb(15 27 45 / 35%); }
+        .crm-lead-card .top { align-items: center; gap: 9px; }
+        .crm-lead-card .top > div { flex: 1; min-width: 0; }
+        .crm-lead-card strong { font-size: 13px; }
+        .crm-lead-card .biz { font-size: 11.5px; margin-top: 1px; }
+        .crm-card-value { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; }
+        .crm-card-value .v { color: var(--pd-ink); font-size: 16px; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+        .crm-card-value .s { color: var(--pd-muted); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+        .crm-lead-card .meta { margin-top: 8px; }
+        .crm-score.mini { width: 30px; height: 30px; font-size: 10.5px; }
+        .crm-score.mini::after { inset: 3px; }
+        .crm-empty-col { display: grid; gap: 6px; place-items: center; padding: 22px 10px; border: 1px dashed var(--pd-line); border-radius: 10px; background: color-mix(in srgb, var(--pd-card) 55%, transparent); }
+        .crm-empty-col i { color: var(--pd-muted); font-size: 16px; }
+
+        /* Detail workspace */
+        .modal-dialog.crm-wide { max-width: 1160px; }
+        .crm-modal-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-bottom: 16px; padding: 18px 20px; border: 1px solid var(--pd-line); border-radius: 16px; background: linear-gradient(135deg, var(--pd-accent-soft), var(--pd-card) 62%); }
+        .crm-modal-summary .who { flex: 1; min-width: 180px; }
+        .crm-modal-summary .who strong { display: block; color: var(--pd-ink); font-size: 21px; font-weight: 760; letter-spacing: -.03em; }
+        .crm-modal-summary .who span { color: var(--pd-muted); font-size: 13px; }
+        .crm-modal-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .crm-quick { display: flex; gap: 6px; }
+        .crm-quick a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--pd-line); border-radius: 10px; background: var(--pd-card); color: var(--pd-accent-dark); font-size: 14px; transition: transform .15s, border-color .15s, color .15s; }
+        .crm-quick a:hover { transform: translateY(-2px); border-color: var(--pd-accent); color: var(--pd-accent); }
+        .crm-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--pd-line); border-radius: 12px; background: var(--pd-page); }
+        .crm-tab { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 0; border-radius: 9px; background: transparent; color: var(--pd-muted); font-size: 12.5px; font-weight: 650; cursor: pointer; }
+        .crm-tab .pill { padding: 0 6px; border-radius: 999px; background: var(--pd-line); color: var(--pd-ink); font-size: 10.5px; line-height: 17px; }
+        .crm-tab.active { background: var(--pd-card); color: var(--pd-ink); box-shadow: 0 1px 4px rgb(15 27 45 / 12%); }
+        .crm-tab.active .pill { background: var(--pd-accent-soft); color: var(--pd-accent-dark); }
+        .crm-tab-panel { display: none; }
+        .crm-tab-panel.active { display: block; animation: crmFade .18s ease; }
+        @keyframes crmFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        .crm-progress { height: 7px; border-radius: 999px; background: var(--pd-line); overflow: hidden; }
+        .crm-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--pd-accent), #34d399); transition: width .3s; }
+        .crm-panel-head .right { display: flex; align-items: center; gap: 8px; }
+        .crm-subhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 0; }
+        .crm-subhead small { color: var(--pd-muted); font-size: 11.5px; font-weight: 600; }
+        .crm-timeline { max-height: 340px; }
+
+        @media (max-width: 1280px) { .crm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 900px) {
+            .crm-hero { padding: 22px; }
+            .crm-hero-side { width: 100%; min-width: 0; }
+            .crm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .crm-detail-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .crm-kpis { grid-template-columns: minmax(0, 1fr); }
+            .crm-hero-actions { width: 100%; }
+            .crm-hero-actions .ad-btn { flex: 1; }
+            .crm-quick { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) { .crm-kpi, .crm-lead-card, .crm-quick a { transition: none; } }
+
         @media (max-width: 1100px) {
+            .crm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .crm-detail-grid { grid-template-columns: minmax(0, 1fr); }
             .ad-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .ad-dash-grid { grid-template-columns: minmax(0, 1fr); }
         }
@@ -239,6 +483,89 @@
         @media (prefers-reduced-motion: reduce) {
             body, .ad-link, .ad-btn, .theme-toggle, .ad-switch span, .ad-switch span::after { transition: none; }
             .toast-notification { animation: none; }
+        }
+
+        /* CRM workspace: clean, compact content-library layout. */
+        .crm-hero {
+            align-items: center; gap: 18px; margin-bottom: 16px; padding: 8px 0 18px;
+            border-radius: 0; color: var(--pd-ink); background: transparent; box-shadow: none;
+            border-bottom: 1px solid var(--pd-line);
+        }
+        .crm-hero::after { display: none; }
+        .crm-hero-main, .crm-hero-side { z-index: auto; }
+        .crm-eyebrow { display: none; }
+        .crm-hero h1 { font-size: clamp(25px, 2.2vw, 31px); font-weight: 720; letter-spacing: -.035em; }
+        .crm-hero p { margin-top: 5px; color: var(--pd-muted); font-size: 13.5px; }
+        .crm-hero-actions { margin-top: 0; }
+        .crm-hero-actions .ad-btn { border-color: var(--pd-line); background: var(--pd-card); color: var(--pd-ink); backdrop-filter: none; box-shadow: none; }
+        .crm-hero-actions .ad-btn:hover { border-color: #6554e8; color: #5140d8; background: var(--pd-card); }
+        .crm-hero-actions .ad-btn.primary { border-color: #5b4be3; background: #5b4be3; color: #fff; }
+        .crm-hero-actions .ad-btn.primary:hover { border-color: #4938cf; background: #4938cf; color: #fff; }
+        .crm-hero-side { min-width: 190px; padding: 0 0 0 18px; border: 0; border-left: 1px solid var(--pd-line); border-radius: 0; background: transparent; backdrop-filter: none; }
+        .crm-hero-side small, .crm-hero-side span { color: var(--pd-muted); }
+        .crm-hero-side b { margin: 3px 0 1px; color: var(--pd-ink); font-size: 22px; }
+        .crm-hero-side .bar { height: 4px; background: var(--pd-line); }
+        .crm-hero-side .bar i { background: #6252e8; }
+        .crm-kpis { gap: 10px; }
+        .crm-kpi { padding: 13px 15px; border-radius: 11px; box-shadow: none; }
+        .crm-kpi:hover { transform: translateY(-1px); box-shadow: var(--pd-shadow); }
+        .crm-kpi::before { height: 2px; background: #6554e8; }
+        .crm-kpi .k-icon { border-radius: 8px; background: #f0eeff; color: #5948df; }
+        :root[data-theme="dark"] .crm-kpi .k-icon { background: #292448; color: #b4aaff; }
+        .crm-kpi .k-value { font-size: 24px; }
+        .crm-toolbar { gap: 9px; padding: 13px 16px; }
+        .crm-viewtoggle { margin-left: auto; }
+        .crm-viewtoggle button.active { color: #5140d8; }
+        .crm-select, .crm-toolbar .ad-search input { border-radius: 8px; }
+        .crm-toolbar .ad-search { max-width: 360px; }
+        .crm-library-tabs { display: flex; align-items: center; gap: 7px; margin: 4px 0 0; overflow-x: auto; border-bottom: 1px solid var(--pd-line); }
+        .crm-library-tabs button { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; padding: 10px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--pd-muted); font: inherit; font-size: 13px; cursor: pointer; }
+        .crm-library-tabs button:hover, .crm-library-tabs button.active { color: #5140d8; }
+        .crm-library-tabs button.active { border-bottom-color: #6554e8; font-weight: 650; }
+        .crm-library-tabs button span { min-width: 19px; padding: 1px 6px; border-radius: 999px; background: var(--pd-page); color: var(--pd-muted); font-size: 11px; text-align: center; }
+        .crm-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; }
+        .crm-library-card { min-width: 0; padding: 15px; border: 1px solid var(--pd-line); border-radius: 11px; background: var(--pd-card); transition: border-color .15s, box-shadow .15s, transform .15s; }
+        .crm-library-card:hover { transform: translateY(-2px); border-color: #b9b0f5; box-shadow: 0 10px 24px rgb(35 30 90 / 8%); }
+        .crm-library-card-head { display: flex; align-items: center; gap: 9px; }
+        .crm-card-menu { display: grid; place-items: center; width: 30px; height: 30px; margin-left: auto; border: 1px solid var(--pd-line); border-radius: 8px; background: var(--pd-card); color: var(--pd-muted); cursor: pointer; }
+        .crm-card-menu:hover { color: #5140d8; border-color: #b9b0f5; }
+        .crm-library-name { display: block; max-width: 100%; margin-top: 14px; padding: 0; overflow: hidden; border: 0; background: transparent; color: var(--pd-ink); font-size: 15px; font-weight: 680; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+        .crm-library-name:hover { color: #5140d8; }
+        .crm-library-company { display: block; overflow: hidden; color: var(--pd-muted); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+        .crm-library-contact { display: grid; gap: 5px; min-height: 42px; margin-top: 13px; color: var(--pd-body); font-size: 12px; }
+        .crm-library-contact span { display: flex; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .crm-library-contact i { width: 13px; color: var(--pd-muted); }
+        .crm-library-tags { display: flex; gap: 5px; min-height: 24px; margin-top: 9px; }
+        .crm-library-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--pd-line); }
+        .crm-library-footer div { display: grid; gap: 2px; }
+        .crm-library-footer small { color: var(--pd-muted); font-size: 11px; }
+        .crm-library-footer strong { color: var(--pd-ink); font-size: 15px; }
+        .crm-library-updated { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--pd-muted); font-size: 11px; }
+        .crm-library-empty { display: grid; justify-items: center; gap: 8px; padding: 52px 16px; color: var(--pd-muted); text-align: center; }
+        .crm-library-empty i { color: #6554e8; font-size: 24px; }
+        .crm-library-empty strong { color: var(--pd-ink); }
+        :root[data-theme="dark"] .crm-library-tabs button.active { color: #c0b7ff; border-bottom-color: #9183ff; }
+        :root[data-theme="dark"] .crm-library-name:hover, :root[data-theme="dark"] .crm-card-menu:hover { color: #c0b7ff; }
+        @media (max-width: 1100px) { .crm-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .crm-card-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; } .crm-toolbar .ad-search { max-width: none; } }
+        .crm-lead-card, .crm-col { border-radius: 10px; }
+        .crm-board { padding: 14px; gap: 11px; }
+        .crm-lead-card:hover { border-color: #a69bf3; }
+        .crm-stage-dot { box-shadow: none; }
+        .ad-shell:has(.crm-hero) .ad-link.active { background: #f0eeff; color: #5140d8; box-shadow: inset 3px 0 #6554e8; }
+        .ad-shell:has(.crm-hero) .ad-link.active i { border-color: #5140d8; background: #5140d8; color: #fff; }
+        :root[data-theme="dark"] .ad-shell:has(.crm-hero) .ad-link.active { background: #292448; color: #c0b7ff; }
+        :root[data-theme="dark"] .ad-shell:has(.crm-hero) .ad-link.active i { border-color: #5549a8; background: #5549a8; color: #fff; }
+        @media (max-width: 900px) {
+            .crm-hero { align-items: flex-start; }
+            .crm-hero-side { width: auto; min-width: 180px; }
+        }
+        @media (max-width: 560px) {
+            .crm-hero { display: grid; }
+            .crm-hero-side { width: 100%; min-width: 0; padding: 12px 0 0; border-top: 1px solid var(--pd-line); border-left: 0; }
+            .crm-hero-actions { width: auto; }
+            .crm-hero-actions .ad-btn { flex: initial; }
+            .crm-viewtoggle { margin-left: 0; }
         }
     </style>
 </head>
@@ -260,8 +587,10 @@
         <a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a>
         <a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs</a>
         <a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox</a>
+        <a class="ad-link" data-section="leads" href="#"><i class="fa-solid fa-bullseye"></i> Leads CRM</a>
         <a class="ad-link" data-section="services" href="#"><i class="fa-solid fa-gears"></i> Services</a>
         <a class="ad-link" data-section="testimonials" href="#"><i class="fa-regular fa-comment"></i> Testimonials</a>
+        <a class="ad-link" data-section="settings" href="#"><i class="fa-solid fa-gear"></i> Site settings</a>
     </nav>
 
     <div class="ad-shell">
@@ -271,8 +600,10 @@
                 <li><a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a></li>
                 <li><a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs</a></li>
                 <li><a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox</a></li>
+                <li><a class="ad-link" data-section="leads" href="#"><i class="fa-solid fa-bullseye"></i> Leads CRM</a></li>
                 <li><a class="ad-link" data-section="services" href="#"><i class="fa-solid fa-gears"></i> Services</a></li>
                 <li><a class="ad-link" data-section="testimonials" href="#"><i class="fa-regular fa-comment"></i> Testimonials</a></li>
+                <li><a class="ad-link" data-section="settings" href="#"><i class="fa-solid fa-gear"></i> Site settings</a></li>
                 <li class="ad-nav-sep" aria-hidden="true"></li>
                 <li><a class="ad-link" id="viewSiteLink" href="../" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View site</a></li>
             </ul>
@@ -332,10 +663,22 @@
         setTheme(document.documentElement.dataset.theme || 'light');
 
         let modalInstance = null;
+        document.getElementById('editModal').addEventListener('hidden.bs.modal', () => {
+            document.querySelector('#editModal .modal-dialog')?.classList.remove('crm-wide');
+        });
         let currentProjectId = null;
         let currentBlogId = null;
+        let currentServiceId = null;
+        let currentTestimonialId = null;
         let projectsCache = [];
         let blogsCache = [];
+        let servicesCache = [];
+        let testimonialsCache = [];
+        let leadsCache = [];
+        let crmView = 'cards';
+        let crmFilters = { q: '', status: '', priority: '', source: '' };
+        let currentLeadId = null;
+        let currentLead = null;
 
         /* ---------- helpers ---------- */
         function escapeHtml(value) {
@@ -426,8 +769,10 @@
                     case 'projects': area.innerHTML = await getProjectsHTML(); bindProjectSearch(); break;
                     case 'blogs': area.innerHTML = await getBlogsHTML(); break;
                     case 'inbox': area.innerHTML = await getChatInboxHTML(); break;
-                    case 'services': area.innerHTML = comingSoon('Services'); break;
-                    case 'testimonials': area.innerHTML = comingSoon('Testimonials'); break;
+                    case 'leads': area.innerHTML = await getLeadsHTML(); bindCrmToolbar(); renderCrmView(); break;
+                    case 'services': area.innerHTML = await getServicesHTML(); break;
+                    case 'testimonials': area.innerHTML = await getTestimonialsHTML(); break;
+                    case 'settings': area.innerHTML = await getSettingsHTML(); break;
                     default: area.innerHTML = `<div class="ad-empty">Select a section from the sidebar.</div>`;
                 }
             } catch (error) {
@@ -448,6 +793,12 @@
             if (action === 'edit-blog') openBlogForm(id);
             if (action === 'delete-blog') deleteBlog(id);
             if (action === 'open-chat') showChatConversation(id);
+            if (action === 'new-service') openServiceForm();
+            if (action === 'edit-service') openServiceForm(id);
+            if (action === 'delete-service') deleteService(id);
+            if (action === 'new-testimonial') openTestimonialForm();
+            if (action === 'edit-testimonial') openTestimonialForm(id);
+            if (action === 'delete-testimonial') deleteTestimonial(id);
         });
 
         async function getChatInboxHTML() {
@@ -469,6 +820,22 @@
             area.innerHTML = `<div class="ad-head"><div><h1>Chat transcript</h1><p>Conversation ${escapeHtml(id)}</p></div><button class="ad-btn" data-action="goto" data-section="inbox">Back to inbox</button></div><div class="ad-card ad-card-pad">${(data || []).map(m => `<div style="padding:12px 0;border-bottom:1px solid var(--pd-line)"><strong>${m.role === 'user' ? 'Visitor' : 'PS Buddy'}</strong><small style="margin-left:10px;color:var(--pd-muted)">${escapeHtml(new Date(m.created_at).toLocaleString())}</small><p style="margin:6px 0 0;white-space:pre-wrap">${escapeHtml(m.content)}</p></div>`).join('') || '<p>No messages recorded.</p>'}</div>`;
         }
         document.getElementById('content-area').addEventListener('change', async (e) => {
+            const serviceSw = e.target.closest('[data-toggle-service]');
+            if (serviceSw) {
+                const enabled = serviceSw.checked;
+                const { error } = await supabase.from('services').update({ is_enabled: enabled }).eq('id', serviceSw.dataset.toggleService);
+                if (error) { serviceSw.checked = !enabled; showToast('Could not change visibility: ' + error.message, 'error'); }
+                else showToast(enabled ? 'Service is now visible on the site' : 'Service hidden from the site');
+                return;
+            }
+            const testimonialSw = e.target.closest('[data-toggle-testimonial]');
+            if (testimonialSw) {
+                const enabled = testimonialSw.checked;
+                const { error } = await supabase.from('testimonials').update({ is_enabled: enabled }).eq('id', testimonialSw.dataset.toggleTestimonial);
+                if (error) { testimonialSw.checked = !enabled; showToast('Could not change visibility: ' + error.message, 'error'); }
+                else showToast(enabled ? 'Testimonial is now visible on the site' : 'Testimonial hidden from the site');
+                return;
+            }
             const sw = e.target.closest('[data-toggle-project]');
             if (!sw) return;
             const enabled = sw.checked;
@@ -483,18 +850,41 @@
 
         /* ---------- dashboard ---------- */
         async function getDashboardHTML() {
-            const count = (table, filter) => {
-                let q = supabase.from(table).select('*', { count: 'exact', head: true });
-                if (filter) q = q.eq(filter[0], filter[1]);
-                return q;
+            const count = async (table, filter) => {
+                try {
+                    let q = supabase.from(table).select('*', { count: 'exact', head: true });
+                    if (filter) q = q.eq(filter[0], filter[1]);
+                    const res = await q;
+                    if (res.error) return { count: 0, missing: true };
+                    return res;
+                } catch (e) {
+                    return { count: 0, missing: true };
+                }
             };
-            const [total, visible, blogs, recent] = await Promise.all([
+            const [total, visible, blogs, recent, allLeads, servicesCount, testimonialsCount] = await Promise.all([
                 count('projects'),
                 count('projects', ['is_enabled', true]),
                 count('blogs'),
-                supabase.from('projects').select('id,title,industry,status,is_enabled,images').order('display_order', { ascending: true }).limit(5)
+                supabase.from('projects').select('id,title,industry,status,is_enabled,images').order('display_order', { ascending: true }).limit(5),
+                supabase.from('chatbot_leads').select('*').order('created_at', { ascending: false }),
+                count('services'),
+                count('testimonials')
             ]);
             const nTotal = total.count || 0, nVisible = visible.count || 0;
+            const leads = allLeads.error ? [] : (allLeads.data || []);
+            leads.forEach(l => { l.status = crmNormalizeStage(l.status); });
+            const openLeads = leads.filter(l => !CRM_CLOSED.includes(l.status));
+            const followUps = openLeads.filter(l => l.next_follow_up && new Date(l.next_follow_up) <= new Date()).length;
+            const hotLeads = openLeads.filter(l => crmScore(l) >= 70).length;
+
+            const leadRows = leads.slice(0, 5).map(l => `
+                <li>
+                    <div class="ad-proj">
+                        <span class="crm-score ${crmScore(l) >= 70 ? 'hot' : ''}" style="--score:${crmScore(l)};width:34px;height:34px;font-size:11px"><span>${crmScore(l)}</span></span>
+                        <div><strong>${escapeHtml(l.name)}</strong><small>${escapeHtml(l.business_name || 'No company')} · ${escapeHtml(l.status || 'New')}</small></div>
+                    </div>
+                    <button class="ad-btn sm" data-crm-action="open-lead" data-id="${escapeHtml(l.id)}">Open</button>
+                </li>`).join('');
 
             const recentRows = (recent.data || []).map(p => `
                 <li>
@@ -506,11 +896,11 @@
                 </li>`).join('');
 
             return `
-                <div class="ad-head"><div><h1>Dashboard</h1><p>What's on the site right now.</p></div></div>
+                <div class="ad-head"><div><h1>Dashboard</h1><p>What's on the site and in the pipeline right now.</p></div></div>
                 <div class="ad-stats">
                     <div class="ad-card ad-stat"><div><small>Total projects</small><b>${nTotal}</b></div><i class="fa-solid fa-diagram-project"></i></div>
-                    <div class="ad-card ad-stat ok"><div><small>Visible on site</small><b>${nVisible}</b></div><i class="fa-regular fa-eye"></i></div>
-                    <div class="ad-card ad-stat warn"><div><small>Hidden</small><b>${Math.max(nTotal - nVisible, 0)}</b></div><i class="fa-regular fa-eye-slash"></i></div>
+                    <div class="ad-card ad-stat ok"><div><small>Leads in CRM</small><b>${leads.length}</b></div><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="ad-card ad-stat warn"><div><small>Follow-ups due</small><b>${followUps}</b></div><i class="fa-regular fa-clock"></i></div>
                     <div class="ad-card ad-stat"><div><small>Blog posts</small><b>${blogs.count || 0}</b></div><i class="fa-solid fa-blog"></i></div>
                 </div>
                 <div class="ad-dash-grid">
@@ -521,13 +911,33 @@
                     <section class="ad-card ad-card-pad">
                         <h2>Quick actions</h2>
                         <div class="ad-actions">
-                            <button class="ad-btn primary" data-action="new-project"><i class="fa-solid fa-plus"></i> Add project</button>
+                            <button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button>
+                            <button class="ad-btn" data-action="new-project"><i class="fa-solid fa-plus"></i> Add project</button>
                             <button class="ad-btn" data-action="new-blog"><i class="fa-solid fa-plus"></i> Add blog post</button>
-                            <button class="ad-btn" data-action="goto" data-section="projects">Manage projects</button>
-                            <button class="ad-btn" data-action="goto" data-section="blogs">Manage blogs</button>
+                            <button class="ad-btn" data-action="goto" data-section="leads"><i class="fa-solid fa-bullseye"></i> Open Leads CRM</button>
                         </div>
                     </section>
-                </div>`;
+                </div>
+                <section class="ad-card ad-card-pad" style="margin-top:16px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px">
+                        <h2 style="margin:0">Latest leads</h2>
+                        <button class="ad-btn sm" data-action="goto" data-section="leads">View pipeline</button>
+                    </div>
+                    ${hotLeads ? `<p class="ad-hint" style="margin:0 0 4px">${hotLeads} hot lead${hotLeads === 1 ? '' : 's'} scored 70+ — prioritise these today.</p>` : ''}
+                    ${leadRows ? `<ul class="ad-list">${leadRows}</ul>` : `<div class="ad-empty">No leads yet. They will appear here as soon as PS Buddy captures one.</div>`}
+                </section>
+                <section class="ad-card ad-card-pad" style="margin-top:16px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+                        <h2 style="margin:0">Website content</h2>
+                        <button class="ad-btn sm" data-action="goto" data-section="settings"><i class="fa-solid fa-gear"></i> Site settings</button>
+                    </div>
+                    <div class="ad-actions" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+                        <button class="ad-btn" data-action="goto" data-section="projects"><i class="fa-solid fa-diagram-project"></i> Projects <strong style="margin-left:auto">${nTotal}</strong></button>
+                        <button class="ad-btn" data-action="goto" data-section="blogs"><i class="fa-solid fa-blog"></i> Blogs <strong style="margin-left:auto">${blogs.count || 0}</strong></button>
+                        <button class="ad-btn" data-action="goto" data-section="services"><i class="fa-solid fa-gears"></i> Services <strong style="margin-left:auto">${servicesCount.count || 0}</strong></button>
+                        <button class="ad-btn" data-action="goto" data-section="testimonials"><i class="fa-regular fa-comment"></i> Testimonials <strong style="margin-left:auto">${testimonialsCount.count || 0}</strong></button>
+                    </div>
+                </section>`;
         }
 
         /* ---------- tag fields (shared by projects and blogs) ---------- */
@@ -960,6 +1370,1069 @@
             showToast('Post deleted');
             loadSection('blogs');
         }
+
+        /* ---------- services ---------- */
+        async function getServicesHTML() {
+            const { data, error } = await supabase.from('services').select('*').order('display_order', { ascending: true }).order('created_at', { ascending: false });
+            if (error) throw new Error(error.message + ' — run scripts/website_content_setup.sql');
+            servicesCache = data || [];
+            const rows = servicesCache.length ? servicesCache.map(s => `
+                <tr>
+                    <td>
+                        <div class="ad-proj">
+                            <span class="ad-thumb" style="display:grid;place-items:center;width:42px;height:42px;font-size:17px;color:var(--pd-icon-color);background:var(--pd-icon-bg)"><i class="${escapeHtml(s.icon_class || 'fas fa-cog')}"></i></span>
+                            <div><strong>${escapeHtml(s.title)}</strong><small>#${Number(s.display_order) || 0}</small></div>
+                        </div>
+                    </td>
+                    <td>${escapeHtml((s.description || 'No description').slice(0, 90))}${(s.description || '').length > 90 ? '…' : ''}</td>
+                    <td>${(s.features || []).length} feature${(s.features || []).length === 1 ? '' : 's'}</td>
+                    <td><label class="ad-switch"><input type="checkbox" data-toggle-service="${escapeHtml(s.id)}" ${s.is_enabled ? 'checked' : ''} aria-label="Show ${escapeHtml(s.title)} on the site"><span></span></label></td>
+                    <td><div class="actions">
+                        <button class="ad-btn sm" data-action="edit-service" data-id="${escapeHtml(s.id)}" aria-label="Edit ${escapeHtml(s.title)}"><i class="fa-solid fa-pen"></i></button>
+                        <button class="ad-btn sm danger" data-action="delete-service" data-id="${escapeHtml(s.id)}" aria-label="Delete ${escapeHtml(s.title)}"><i class="fa-solid fa-trash"></i></button>
+                    </div></td>
+                </tr>`).join('') : `<tr><td colspan="5"><div class="ad-empty"><i class="fa-solid fa-gears"></i>No services yet. Add the services you offer.</div></td></tr>`;
+            return `
+                <div class="ad-head">
+                    <div><h1>Services</h1><p>The services and feature lists shown across the website.</p></div>
+                    <button class="ad-btn primary" data-action="new-service"><i class="fa-solid fa-plus"></i> Add service</button>
+                </div>
+                <div class="ad-card">
+                    <div class="ad-toolbar"><span class="ad-count">${servicesCache.length} service${servicesCache.length === 1 ? '' : 's'}</span><a class="ad-btn sm" href="${escapeHtml(getSiteUrl())}service.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View services page</a></div>
+                    <div class="ad-scroll"><table class="ad-table" style="min-width:820px">
+                        <thead><tr><th>Service</th><th>Description</th><th>Features</th><th>Visible</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table></div>
+                </div>`;
+        }
+
+        async function openServiceForm(id = null) {
+            currentServiceId = id;
+            const modal = document.getElementById('editModal');
+            modal.querySelector('.modal-dialog')?.classList.remove('crm-wide');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            let service = { title: '', description: '', icon_class: 'fa-solid fa-code', features: [], is_enabled: true, display_order: servicesCache.length + 1 };
+            if (id) {
+                const { data, error } = await supabase.from('services').select('*').eq('id', id).single();
+                if (error || !data) { showToast("Couldn't load this service", 'error'); return; }
+                service = data;
+                service.features = service.features || [];
+                title.textContent = 'Edit service';
+            } else {
+                title.textContent = 'Add service';
+            }
+            const val = (x) => escapeHtml(x || '');
+            body.innerHTML = `
+                <form id="serviceForm" novalidate>
+                    <section class="ad-group">
+                        <h3>Service content</h3>
+                        <div class="mb-3"><label class="form-label" for="s_title">Title *</label><input class="form-control" id="s_title" value="${val(service.title)}" required></div>
+                        <div class="mb-3"><label class="form-label" for="s_description">Description</label><textarea class="form-control" id="s_description" rows="4">${val(service.description)}</textarea></div>
+                        <div class="row g-3">
+                            <div class="col-md-8"><label class="form-label" for="s_icon">Font Awesome icon class</label><input class="form-control" id="s_icon" value="${val(service.icon_class)}" placeholder="fa-solid fa-code"><div class="ad-hint">Preview: <i id="s_icon_preview" class="${val(service.icon_class || 'fa-solid fa-code')}" style="color:var(--pd-accent)"></i></div></div>
+                            <div class="col-md-4"><label class="form-label" for="s_order">Display order</label><input type="number" class="form-control" id="s_order" value="${Number(service.display_order) || 0}"></div>
+                        </div>
+                    </section>
+                    <section class="ad-group"><h3>Feature list</h3>${tagField('s_features', service.features, 'Type a feature, press Enter')}<div class="ad-hint">Each feature appears as a bullet under the service.</div></section>
+                    <section class="ad-group">
+                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s_enabled" ${service.is_enabled !== false ? 'checked' : ''}><label class="form-check-label" for="s_enabled">Show this service on the website</label></div>
+                    </section>
+                    <div class="ad-form-foot">
+                        <button type="button" class="ad-btn" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="ad-btn primary" id="serviceSave"><i class="fa-solid fa-floppy-disk"></i> Save service</button>
+                    </div>
+                </form>`;
+            setupTagField('s_features');
+            const iconInput = document.getElementById('s_icon');
+            iconInput.addEventListener('input', () => { document.getElementById('s_icon_preview').className = iconInput.value.trim() || 'fa-solid fa-code'; });
+            document.getElementById('serviceForm').onsubmit = async (e) => {
+                e.preventDefault();
+                commitPending('s_features');
+                const titleVal = document.getElementById('s_title').value.trim();
+                if (!titleVal) { showToast('Service title is required', 'error'); return; }
+                const payload = {
+                    title: titleVal,
+                    description: document.getElementById('s_description').value.trim() || null,
+                    icon_class: iconInput.value.trim() || 'fa-solid fa-code',
+                    features: getTags('s_features'),
+                    display_order: parseInt(document.getElementById('s_order').value, 10) || 0,
+                    is_enabled: document.getElementById('s_enabled').checked
+                };
+                const saveBtn = document.getElementById('serviceSave');
+                saveBtn.disabled = true;
+                try {
+                    const result = currentServiceId
+                        ? await supabase.from('services').update(payload).eq('id', currentServiceId)
+                        : await supabase.from('services').insert([payload]);
+                    if (result.error) throw result.error;
+                    showToast(currentServiceId ? 'Service updated' : 'Service added');
+                    bootstrap.Modal.getInstance(modal).hide();
+                    goto('services');
+                } catch (err) {
+                    showToast('Could not save: ' + err.message, 'error');
+                } finally { saveBtn.disabled = false; }
+            };
+            if (!modalInstance) modalInstance = new bootstrap.Modal(modal);
+            modalInstance.show();
+        }
+
+        async function deleteService(id) {
+            const s = servicesCache.find(x => String(x.id) === String(id));
+            if (!confirm(`Delete "${s?.title || 'this service'}"? This cannot be undone.`)) return;
+            const { error } = await supabase.from('services').delete().eq('id', id);
+            if (error) { showToast('Could not delete: ' + error.message, 'error'); return; }
+            showToast('Service deleted');
+            goto('services');
+        }
+
+        /* ---------- testimonials ---------- */
+        async function getTestimonialsHTML() {
+            const { data, error } = await supabase.from('testimonials').select('*').order('display_order', { ascending: true }).order('created_at', { ascending: false });
+            if (error) throw new Error(error.message + ' — run scripts/website_content_setup.sql');
+            testimonialsCache = data || [];
+            const rows = testimonialsCache.length ? testimonialsCache.map(t => `
+                <tr>
+                    <td><div><strong>${escapeHtml(t.client_name)}</strong><span class="crm-sub">${escapeHtml(t.company_name || 'No company')}</span></div></td>
+                    <td>${escapeHtml((t.content || '').slice(0, 110))}${(t.content || '').length > 110 ? '…' : ''}</td>
+                    <td><span style="color:#e79a1a;white-space:nowrap">${'★'.repeat(Number(t.rating) || 5)}<span style="color:var(--pd-line)">${'★'.repeat(5 - (Number(t.rating) || 5))}</span></span></td>
+                    <td><label class="ad-switch"><input type="checkbox" data-toggle-testimonial="${escapeHtml(t.id)}" ${t.is_enabled ? 'checked' : ''} aria-label="Show testimonial from ${escapeHtml(t.client_name)}"><span></span></label></td>
+                    <td><div class="actions">
+                        <button class="ad-btn sm" data-action="edit-testimonial" data-id="${escapeHtml(t.id)}" aria-label="Edit testimonial from ${escapeHtml(t.client_name)}"><i class="fa-solid fa-pen"></i></button>
+                        <button class="ad-btn sm danger" data-action="delete-testimonial" data-id="${escapeHtml(t.id)}" aria-label="Delete testimonial from ${escapeHtml(t.client_name)}"><i class="fa-solid fa-trash"></i></button>
+                    </div></td>
+                </tr>`).join('') : `<tr><td colspan="5"><div class="ad-empty"><i class="fa-regular fa-comment"></i>No testimonials yet.</div></td></tr>`;
+            return `
+                <div class="ad-head">
+                    <div><h1>Testimonials</h1><p>Client quotes and ratings shown on the website.</p></div>
+                    <button class="ad-btn primary" data-action="new-testimonial"><i class="fa-solid fa-plus"></i> Add testimonial</button>
+                </div>
+                <div class="ad-card">
+                    <div class="ad-toolbar"><span class="ad-count">${testimonialsCache.length} testimonial${testimonialsCache.length === 1 ? '' : 's'}</span><a class="ad-btn sm" href="${escapeHtml(getSiteUrl())}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View homepage</a></div>
+                    <div class="ad-scroll"><table class="ad-table" style="min-width:820px">
+                        <thead><tr><th>Client</th><th>Quote</th><th>Rating</th><th>Visible</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table></div>
+                </div>`;
+        }
+
+        async function openTestimonialForm(id = null) {
+            currentTestimonialId = id;
+            const modal = document.getElementById('editModal');
+            modal.querySelector('.modal-dialog')?.classList.remove('crm-wide');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            let testimonial = { client_name: '', company_name: '', content: '', rating: 5, is_enabled: true, display_order: testimonialsCache.length + 1 };
+            if (id) {
+                const { data, error } = await supabase.from('testimonials').select('*').eq('id', id).single();
+                if (error || !data) { showToast("Couldn't load this testimonial", 'error'); return; }
+                testimonial = data;
+                title.textContent = 'Edit testimonial';
+            } else {
+                title.textContent = 'Add testimonial';
+            }
+            const val = (x) => escapeHtml(x || '');
+            body.innerHTML = `
+                <form id="testimonialForm" novalidate>
+                    <section class="ad-group">
+                        <h3>Client</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label" for="t_name">Client name *</label><input class="form-control" id="t_name" value="${val(testimonial.client_name)}" required></div>
+                            <div class="col-md-6"><label class="form-label" for="t_company">Company</label><input class="form-control" id="t_company" value="${val(testimonial.company_name)}"></div>
+                            <div class="col-12"><label class="form-label" for="t_content">Quote *</label><textarea class="form-control" id="t_content" rows="4" required>${val(testimonial.content)}</textarea></div>
+                            <div class="col-md-4"><label class="form-label" for="t_rating">Rating</label><select class="form-select" id="t_rating">${[5, 4, 3, 2, 1].map(r => `<option value="${r}" ${Number(testimonial.rating) === r ? 'selected' : ''}>${'★'.repeat(r)} (${r})</option>`).join('')}</select></div>
+                            <div class="col-md-4"><label class="form-label" for="t_order">Display order</label><input type="number" class="form-control" id="t_order" value="${Number(testimonial.display_order) || 0}"></div>
+                            <div class="col-md-4 d-flex align-items-end"><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" role="switch" id="t_enabled" ${testimonial.is_enabled !== false ? 'checked' : ''}><label class="form-check-label" for="t_enabled">Visible on site</label></div></div>
+                        </div>
+                    </section>
+                    <div class="ad-form-foot">
+                        <button type="button" class="ad-btn" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="ad-btn primary" id="testimonialSave"><i class="fa-solid fa-floppy-disk"></i> Save testimonial</button>
+                    </div>
+                </form>`;
+            document.getElementById('testimonialForm').onsubmit = async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('t_name').value.trim();
+                const content = document.getElementById('t_content').value.trim();
+                if (!name || !content) { showToast('Client name and quote are required', 'error'); return; }
+                const payload = {
+                    client_name: name,
+                    company_name: document.getElementById('t_company').value.trim() || null,
+                    content,
+                    rating: parseInt(document.getElementById('t_rating').value, 10) || 5,
+                    display_order: parseInt(document.getElementById('t_order').value, 10) || 0,
+                    is_enabled: document.getElementById('t_enabled').checked
+                };
+                const saveBtn = document.getElementById('testimonialSave');
+                saveBtn.disabled = true;
+                try {
+                    const result = currentTestimonialId
+                        ? await supabase.from('testimonials').update(payload).eq('id', currentTestimonialId)
+                        : await supabase.from('testimonials').insert([payload]);
+                    if (result.error) throw result.error;
+                    showToast(currentTestimonialId ? 'Testimonial updated' : 'Testimonial added');
+                    bootstrap.Modal.getInstance(modal).hide();
+                    goto('testimonials');
+                } catch (err) {
+                    showToast('Could not save: ' + err.message, 'error');
+                } finally { saveBtn.disabled = false; }
+            };
+            if (!modalInstance) modalInstance = new bootstrap.Modal(modal);
+            modalInstance.show();
+        }
+
+        async function deleteTestimonial(id) {
+            const t = testimonialsCache.find(x => String(x.id) === String(id));
+            if (!confirm(`Delete the testimonial from "${t?.client_name || 'this client'}"? This cannot be undone.`)) return;
+            const { error } = await supabase.from('testimonials').delete().eq('id', id);
+            if (error) { showToast('Could not delete: ' + error.message, 'error'); return; }
+            showToast('Testimonial deleted');
+            goto('testimonials');
+        }
+
+        /* ---------- site settings ---------- */
+        async function getSettingsHTML() {
+            const { data, error } = await supabase.from('site_settings').select('*').eq('id', 1).maybeSingle();
+            if (error) throw new Error(error.message + ' — run scripts/website_content_setup.sql');
+            const settings = data || {};
+            const val = (x) => escapeHtml(x || '');
+            return `
+                <div class="ad-head">
+                    <div><h1>Site settings</h1><p>Global details used across the website — brand, SEO, contact information and footer.</p></div>
+                    <a class="ad-btn" href="${escapeHtml(getSiteUrl())}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open website</a>
+                </div>
+                <form id="settingsForm" class="needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <section class="ad-group h-100">
+                                <h3><i class="fa-solid fa-globe"></i> Brand & SEO</h3>
+                                <div class="mb-3"><label class="form-label" for="set_site_name">Site name</label><input class="form-control" id="set_site_name" value="${val(settings.site_name)}"></div>
+                                <div class="mb-3"><label class="form-label" for="set_meta_title">Meta title</label><input class="form-control" id="set_meta_title" value="${val(settings.meta_title)}"><div class="ad-hint">Shown in the browser tab and search results.</div></div>
+                                <div><label class="form-label" for="set_meta_description">Meta description</label><textarea class="form-control" id="set_meta_description" rows="3">${val(settings.meta_description)}</textarea></div>
+                            </section>
+                        </div>
+                        <div class="col-lg-6">
+                            <section class="ad-group h-100">
+                                <h3><i class="fa-solid fa-address-book"></i> Contact details</h3>
+                                <div class="mb-3"><label class="form-label" for="set_email">Contact email</label><input type="email" class="form-control" id="set_email" value="${val(settings.contact_email)}"></div>
+                                <div class="mb-3"><label class="form-label" for="set_phone">Phone number</label><input class="form-control" id="set_phone" value="${val(settings.phone_number)}"></div>
+                                <div><label class="form-label" for="set_address">Address</label><textarea class="form-control" id="set_address" rows="2">${val(settings.address)}</textarea></div>
+                            </section>
+                        </div>
+                        <div class="col-12">
+                            <section class="ad-group">
+                                <h3><i class="fa-solid fa-shoe-prints"></i> Footer</h3>
+                                <div class="mb-3"><label class="form-label" for="set_footer">Footer content</label><input class="form-control" id="set_footer" value="${val(settings.footer_content)}"></div>
+                                <div><label class="form-label" for="set_copyright">Copyright text</label><input class="form-control" id="set_copyright" value="${val(settings.copyright_text)}"></div>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="ad-form-foot" style="position:static;margin:0;border:1px solid var(--pd-line);border-radius:12px">
+                        <span class="ad-hint" style="margin:0;flex:1">These values are read by the website's site-settings loader.</span>
+                        <button type="submit" class="ad-btn primary" id="settingsSave"><i class="fa-solid fa-floppy-disk"></i> Save settings</button>
+                    </div>
+                </form>`;
+        }
+
+        document.getElementById('content-area').addEventListener('submit', async (e) => {
+            if (e.target.id !== 'settingsForm') return;
+            e.preventDefault();
+            const g = (id) => document.getElementById(id)?.value.trim() || null;
+            const email = g('set_email');
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Contact email looks invalid', 'error'); return; }
+            const payload = {
+                id: 1,
+                site_name: g('set_site_name'),
+                meta_title: g('set_meta_title'),
+                meta_description: g('set_meta_description'),
+                contact_email: email,
+                phone_number: g('set_phone'),
+                address: g('set_address'),
+                footer_content: g('set_footer'),
+                copyright_text: g('set_copyright')
+            };
+            const btn = document.getElementById('settingsSave');
+            btn.disabled = true;
+            try {
+                const { error } = await supabase.from('site_settings').upsert([payload], { onConflict: 'id' });
+                if (error) throw error;
+                showToast('Site settings saved');
+            } catch (err) {
+                showToast('Could not save settings: ' + err.message, 'error');
+            } finally { btn.disabled = false; }
+        });
+
+        /* ---------- CRM: leads, pipeline, activity, tasks ---------- */
+        const CRM_STAGES = ['New', 'Contacted', 'Qualified', 'Proposal', 'Negotiation', 'Won', 'Lost'];
+        const CRM_PRIORITIES = ['Low', 'Medium', 'High', 'Urgent'];
+        const CRM_SOURCES = ['PS Buddy', 'Website', 'Contact form', 'Referral', 'Google', 'Social', 'Manual', 'Other'];
+        const CRM_KINDS = { note: 'Note', call: 'Call', email: 'Email', meeting: 'Meeting', whatsapp: 'WhatsApp', status: 'Stage change' };
+        const CRM_KIND_ICONS = { note: 'fa-note-sticky', call: 'fa-phone', email: 'fa-envelope', meeting: 'fa-handshake', whatsapp: 'fa-comment-dots', status: 'fa-arrow-right-arrow-left' };
+        const CRM_CLOSED = ['Won', 'Lost'];
+        const crmNormalizeStage = (value) => CRM_STAGES.find(s => s.toLowerCase() === String(value || '').trim().toLowerCase()) || 'New';
+
+        function crmMoney(value, currency) {
+            const n = Number(value) || 0;
+            try {
+                return new Intl.NumberFormat('en-IN', { style: 'currency', currency: currency || 'INR', maximumFractionDigits: 0 }).format(n);
+            } catch (e) {
+                return n.toLocaleString('en-IN');
+            }
+        }
+        function crmFmtDate(value) {
+            if (!value) return '—';
+            const d = new Date(value);
+            return isNaN(d) ? '—' : d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+        function crmFmtDateTime(value) {
+            if (!value) return '—';
+            const d = new Date(value);
+            return isNaN(d) ? '—' : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        }
+        function crmDueClass(value) {
+            if (!value) return '';
+            const d = new Date(value); d.setHours(0, 0, 0, 0);
+            const t = new Date(); t.setHours(0, 0, 0, 0);
+            if (d < t) return 'overdue';
+            if (d.getTime() === t.getTime()) return 'today';
+            return '';
+        }
+        function crmScore(lead) {
+            let s = 0;
+            if (lead.email) s += 14;
+            if (lead.phone) s += 14;
+            if (lead.business_name) s += 10;
+            if (lead.budget) s += 8;
+            if ((lead.notes || '').length > 60) s += 6;
+            if (lead.service_category) s += 6;
+            s += ({ Urgent: 26, High: 18, Medium: 10, Low: 4 })[lead.priority] || 0;
+            if (lead.next_follow_up) s += 6;
+            if (lead.status === 'Won') s = 100;
+            if (lead.status === 'Lost') s = Math.min(s, 15);
+            return Math.max(0, Math.min(100, Math.round(s)));
+        }
+        const crmOptions = (items, selected) => items.map(v => `<option value="${escapeHtml(v)}" ${String(selected) === String(v) ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
+        const crmInitials = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+
+        function crmHue(name) {
+            let h = 0;
+            const s = String(name || 'x');
+            for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+            return h;
+        }
+
+        function crmSummary() {
+            const open = leadsCache.filter(l => !CRM_CLOSED.includes(l.status));
+            const won = leadsCache.filter(l => l.status === 'Won');
+            const pipeline = open.reduce((sum, l) => sum + (Number(l.deal_value) || 0), 0);
+            const revenue = won.reduce((sum, l) => sum + (Number(l.deal_value) || 0), 0);
+            const today = new Date(); today.setHours(23, 59, 59, 999);
+            const weekAgo = Date.now() - 7 * 86400000;
+            const due = open.filter(l => l.next_follow_up && new Date(l.next_follow_up) <= today);
+            const overdue = due.filter(l => crmDueClass(l.next_follow_up) === 'overdue').length;
+            const hot = open.filter(l => crmScore(l) >= 70).length;
+            const newWeek = leadsCache.filter(l => l.created_at && new Date(l.created_at).getTime() >= weekAgo).length;
+            return { open, won, pipeline, revenue, due: due.length, overdue, hot, newWeek };
+        }
+
+        function crmStatsHTML() {
+            const s = crmSummary();
+            return `
+                <div class="crm-kpi">
+                    <div class="k-top"><span class="k-icon"><i class="fa-solid fa-bullseye"></i></span><span class="k-label">Total leads</span></div>
+                    <b class="k-value">${leadsCache.length}</b>
+                    <span class="k-sub">${s.newWeek} new this week</span>
+                </div>
+                <div class="crm-kpi">
+                    <div class="k-top"><span class="k-icon"><i class="fa-solid fa-diagram-project"></i></span><span class="k-label">Open pipeline</span></div>
+                    <b class="k-value small">${crmMoney(s.pipeline)}</b>
+                    <span class="k-sub">${s.open.length} active lead${s.open.length === 1 ? '' : 's'}</span>
+                </div>
+                <div class="crm-kpi ok">
+                    <div class="k-top"><span class="k-icon"><i class="fa-solid fa-trophy"></i></span><span class="k-label">Won revenue</span></div>
+                    <b class="k-value small">${crmMoney(s.revenue)}</b>
+                    <span class="k-sub">${s.won.length} deal${s.won.length === 1 ? '' : 's'} closed</span>
+                </div>
+                <div class="crm-kpi warn">
+                    <div class="k-top"><span class="k-icon"><i class="fa-regular fa-clock"></i></span><span class="k-label">Follow-ups due</span></div>
+                    <b class="k-value">${s.due}</b>
+                    <span class="k-sub">${s.overdue ? `${s.overdue} overdue — act now` : 'Nothing overdue'}</span>
+                </div>
+                <div class="crm-kpi hot">
+                    <div class="k-top"><span class="k-icon"><i class="fa-solid fa-fire"></i></span><span class="k-label">Hot leads</span></div>
+                    <b class="k-value">${s.hot}</b>
+                    <span class="k-sub">Scored 70 or higher</span>
+                </div>`;
+        }
+
+        function filteredLeads() {
+            const q = crmFilters.q;
+            return leadsCache.filter(l => {
+                if (crmFilters.status && l.status !== crmFilters.status) return false;
+                if (crmFilters.priority && l.priority !== crmFilters.priority) return false;
+                if (crmFilters.source && l.source !== crmFilters.source) return false;
+                if (q && ![l.name, l.email, l.phone, l.business_name, l.service_category, l.notes, l.assigned_to, ...(l.tags || [])]
+                    .some(v => String(v || '').toLowerCase().includes(q))) return false;
+                return true;
+            });
+        }
+
+        async function getLeadsHTML() {
+            const { data, error } = await supabase.from('chatbot_leads').select('*').order('created_at', { ascending: false });
+            if (error) throw error;
+            leadsCache = data || [];
+            leadsCache.forEach(l => { l.status = crmNormalizeStage(l.status); });
+            const sources = [...new Set([...CRM_SOURCES, ...leadsCache.map(l => l.source).filter(Boolean)])];
+            const s = crmSummary();
+            const conversion = leadsCache.length ? Math.round((s.won.length / leadsCache.length) * 100) : 0;
+            const filtersActive = crmFilters.q || crmFilters.status || crmFilters.priority || crmFilters.source;
+            return `
+                <section class="crm-hero">
+                    <div class="crm-hero-main">
+                        <span class="crm-eyebrow"><i class="fa-solid fa-bolt"></i> Revenue workspace</span>
+                        <h1>Leads CRM</h1>
+                        <p>Every enquiry from PS Buddy, the contact form and manual outreach — scored, prioritised and moving through one pipeline.</p>
+                        <div class="crm-hero-actions">
+                            <button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button>
+                            <button class="ad-btn" data-crm-action="export"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="crm-hero-side">
+                        <small><i class="fa-solid fa-arrow-trend-up"></i> Open pipeline</small>
+                        <b id="crmHeroPipeline">${crmMoney(s.pipeline)}</b>
+                        <span id="crmHeroMeta">${s.open.length} open · ${s.hot} hot · ${conversion}% win rate</span>
+                        <div class="bar"><i id="crmHeroBar" style="width:${Math.min(100, Math.max(3, conversion))}%"></i></div>
+                    </div>
+                </section>
+                <div class="crm-kpis" id="crmStats">${crmStatsHTML()}</div>
+                <nav class="crm-library-tabs" aria-label="Lead stages">
+                    <button type="button" data-crm-action="status-tab" data-status="" class="${crmFilters.status ? '' : 'active'}">All leads <span>${leadsCache.length}</span></button>
+                    ${CRM_STAGES.map(stage => `<button type="button" data-crm-action="status-tab" data-status="${stage}" class="${crmFilters.status === stage ? 'active' : ''}">${stage} <span>${leadsCache.filter(l => l.status === stage).length}</span></button>`).join('')}
+                </nav>
+                <div class="ad-card" style="margin-top:16px">
+                    <div class="crm-toolbar">
+                        <div class="ad-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="crmSearch" value="${escapeHtml(crmFilters.q)}" placeholder="Search name, company, email or tag" aria-label="Search leads"></div>
+                        <select class="crm-select" id="crmStatusFilter" aria-label="Filter by stage">
+                            <option value="">All stages</option>${crmOptions(CRM_STAGES, crmFilters.status)}
+                        </select>
+                        <select class="crm-select" id="crmPriorityFilter" aria-label="Filter by priority">
+                            <option value="">All priorities</option>${crmOptions(CRM_PRIORITIES, crmFilters.priority)}
+                        </select>
+                        <select class="crm-select" id="crmSourceFilter" aria-label="Filter by source">
+                            <option value="">All sources</option>${crmOptions(sources, crmFilters.source)}
+                        </select>
+                        ${filtersActive ? `<button class="ad-btn sm" data-crm-action="clear-filters" title="Clear filters"><i class="fa-solid fa-filter-circle-xmark"></i> Clear</button>` : ''}
+                        <div class="crm-viewtoggle" role="group" aria-label="View">
+                            <button type="button" data-crm-view="cards" class="${crmView === 'cards' ? 'active' : ''}"><i class="fa-solid fa-grip"></i> Cards</button>
+                            <button type="button" data-crm-view="table" class="${crmView === 'table' ? 'active' : ''}"><i class="fa-solid fa-table-list"></i> Table</button>
+                            <button type="button" data-crm-view="board" class="${crmView === 'board' ? 'active' : ''}"><i class="fa-solid fa-columns"></i> Pipeline</button>
+                        </div>
+                        <span class="ad-count" id="crmCount"></span>
+                    </div>
+                    <div id="crmViewRoot"></div>
+                </div>`;
+        }
+
+        function bindCrmToolbar() {
+            const search = document.getElementById('crmSearch');
+            const status = document.getElementById('crmStatusFilter');
+            const priority = document.getElementById('crmPriorityFilter');
+            const source = document.getElementById('crmSourceFilter');
+            let timer;
+            search?.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(() => { crmFilters.q = search.value.trim().toLowerCase(); renderCrmView(); }, 120);
+            });
+            status?.addEventListener('change', () => { crmFilters.status = status.value; renderCrmView(); });
+            priority?.addEventListener('change', () => { crmFilters.priority = priority.value; renderCrmView(); });
+            source?.addEventListener('change', () => { crmFilters.source = source.value; renderCrmView(); });
+            document.querySelectorAll('[data-crm-view]').forEach(btn => {
+                btn.addEventListener('click', () => { crmView = btn.dataset.crmView; renderCrmView(); });
+            });
+        }
+
+        function renderCrmView() {
+            const root = document.getElementById('crmViewRoot');
+            if (!root) return;
+            const list = filteredLeads();
+            root.innerHTML = crmView === 'board' ? crmBoardHTML(list) : crmView === 'cards' ? crmCardsHTML(list) : crmTableHTML(list);
+            const count = document.getElementById('crmCount');
+            if (count) count.textContent = `${list.length} lead${list.length === 1 ? '' : 's'}`;
+            const stats = document.getElementById('crmStats');
+            if (stats) stats.innerHTML = crmStatsHTML();
+            updateCrmHero();
+            document.querySelectorAll('[data-crm-view]').forEach(b => b.classList.toggle('active', b.dataset.crmView === crmView));
+            document.querySelectorAll('[data-crm-action="status-tab"]').forEach(b => b.classList.toggle('active', b.dataset.status === crmFilters.status));
+        }
+
+        function crmCardsHTML(list) {
+            if (!list.length) return `<div class="crm-library-empty"><i class="fa-regular fa-folder-open"></i><strong>No leads found</strong><span>Try another stage or search, or add a new lead.</span></div>`;
+            return `<div class="crm-card-grid">${list.map(l => {
+                const stage = crmNormalizeStage(l.status);
+                const hue = crmHue(l.name);
+                const score = crmScore(l);
+                const dueClass = crmDueClass(l.next_follow_up);
+                return `<article class="crm-library-card">
+                    <div class="crm-library-card-head">
+                        <span class="crm-avatar" style="--h:${hue}">${escapeHtml(crmInitials(l.name))}</span>
+                        <span class="crm-badge stage-${escapeHtml(stage)}">${escapeHtml(stage)}</span>
+                        <button type="button" class="crm-card-menu" data-crm-action="open-lead" data-id="${escapeHtml(l.id)}" aria-label="Open ${escapeHtml(l.name)}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                    </div>
+                    <button type="button" class="crm-library-name" data-crm-action="open-lead" data-id="${escapeHtml(l.id)}">${escapeHtml(l.name)}</button>
+                    <span class="crm-library-company">${escapeHtml(l.business_name || l.service_category || 'No company')}</span>
+                    <div class="crm-library-contact">
+                        ${l.email ? `<span><i class="fa-regular fa-envelope"></i>${escapeHtml(l.email)}</span>` : ''}
+                        ${l.phone ? `<span><i class="fa-solid fa-phone"></i>${escapeHtml(l.phone)}</span>` : ''}
+                        ${!l.email && !l.phone ? '<span>No contact details</span>' : ''}
+                    </div>
+                    <div class="crm-library-tags">${(l.tags || []).slice(0, 3).map(t => `<span class="crm-tag">${escapeHtml(t)}</span>`).join('')}</div>
+                    <div class="crm-library-footer">
+                        <div><small>Deal value</small><strong>${crmMoney(l.deal_value, l.currency)}</strong></div>
+                        <span class="crm-score mini ${score >= 70 ? 'hot' : ''}" style="--score:${score}" title="Lead score ${score}/100"><span>${score}</span></span>
+                    </div>
+                    <div class="crm-library-updated"><span class="crm-follow ${dueClass}"><i class="fa-regular fa-calendar"></i>${l.next_follow_up ? crmFmtDate(l.next_follow_up) : 'No follow-up'}</span><span>${escapeHtml(l.source || 'PS Buddy')}</span></div>
+                </article>`;
+            }).join('')}</div>`;
+        }
+
+        function updateCrmHero() {
+            const pipelineEl = document.getElementById('crmHeroPipeline');
+            if (!pipelineEl) return;
+            const s = crmSummary();
+            const conversion = leadsCache.length ? Math.round((s.won.length / leadsCache.length) * 100) : 0;
+            pipelineEl.textContent = crmMoney(s.pipeline);
+            const meta = document.getElementById('crmHeroMeta');
+            if (meta) meta.textContent = `${s.open.length} open · ${s.hot} hot · ${conversion}% win rate`;
+            const bar = document.getElementById('crmHeroBar');
+            if (bar) bar.style.width = `${Math.min(100, Math.max(3, conversion))}%`;
+        }
+
+        function crmTableHTML(list) {
+            if (!list.length) {
+                const noneYet = leadsCache.length === 0;
+                return `<div class="ad-empty">
+                    <i class="fa-regular ${noneYet ? 'fa-lightbulb' : 'fa-folder-open'}"></i>
+                    <p style="margin:0 0 12px">${noneYet ? 'No leads yet. Add one manually or let PS Buddy capture the next enquiry.' : 'No leads match these filters.'}</p>
+                    <button class="ad-btn sm ${noneYet ? 'primary' : ''}" data-crm-action="${noneYet ? 'new-lead' : 'clear-filters'}">
+                        <i class="fa-solid ${noneYet ? 'fa-plus' : 'fa-filter-circle-xmark'}"></i> ${noneYet ? 'Add your first lead' : 'Clear filters'}
+                    </button>
+                </div>`;
+            }
+            const rows = list.map(l => {
+                const score = crmScore(l);
+                const stage = crmNormalizeStage(l.status);
+                const dueClass = crmDueClass(l.next_follow_up);
+                const hue = crmHue(l.name);
+                return `<tr>
+                    <td>
+                        <div class="crm-person">
+                            <span class="crm-avatar" style="--h:${hue}">${escapeHtml(crmInitials(l.name))}</span>
+                            <div>
+                                <button class="crm-name" data-crm-action="open-lead" data-id="${escapeHtml(l.id)}">${escapeHtml(l.name)}</button>
+                                <span class="crm-sub">${escapeHtml(l.business_name || l.service_category || 'No company')}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        ${l.email ? `<div class="crm-contact-line"><i class="fa-regular fa-envelope"></i>${escapeHtml(l.email)}</div>` : ''}
+                        ${l.phone ? `<div class="crm-contact-line muted"><i class="fa-solid fa-phone"></i>${escapeHtml(l.phone)}</div>` : ''}
+                        ${!l.email && !l.phone ? `<span class="crm-sub">No contact info</span>` : ''}
+                    </td>
+                    <td><select class="crm-stage-select stage-${escapeHtml(stage)}" data-crm-stage="${escapeHtml(l.id)}" aria-label="Change stage for ${escapeHtml(l.name)}">${crmOptions(CRM_STAGES, stage)}</select></td>
+                    <td><span class="crm-prio ${escapeHtml(l.priority || 'Medium')}">${escapeHtml(l.priority || 'Medium')}</span></td>
+                    <td class="crm-value">${crmMoney(l.deal_value, l.currency)}<span class="crm-sub">${escapeHtml(l.source || 'PS Buddy')}</span></td>
+                    <td><span class="crm-follow ${dueClass}"><i class="fa-regular fa-calendar"></i>${l.next_follow_up ? crmFmtDate(l.next_follow_up) : 'Not set'}</span></td>
+                    <td><span class="crm-score ${score >= 70 ? 'hot' : ''}" style="--score:${score}" title="Lead score ${score}/100"><span>${score}</span></span></td>
+                    <td><div class="actions">
+                        <button class="ad-btn sm" data-crm-action="open-lead" data-id="${escapeHtml(l.id)}" aria-label="Open ${escapeHtml(l.name)}" title="Open lead"><i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="ad-btn sm danger" data-crm-action="delete-lead" data-id="${escapeHtml(l.id)}" aria-label="Delete ${escapeHtml(l.name)}" title="Delete lead"><i class="fa-solid fa-trash"></i></button>
+                    </div></td>
+                </tr>`;
+            }).join('');
+            return `<div class="ad-scroll"><table class="ad-table" style="min-width:1060px">
+                <thead><tr><th>Lead</th><th>Contact</th><th>Stage</th><th>Priority</th><th>Value</th><th>Follow-up</th><th>Score</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                <tbody>${rows}</tbody></table></div>`;
+        }
+
+        function crmBoardHTML(list) {
+            return `<div class="crm-board">${CRM_STAGES.map(stage => {
+                const items = list.filter(l => (l.status || 'New') === stage);
+                const total = items.reduce((sum, l) => sum + (Number(l.deal_value) || 0), 0);
+                return `<div class="crm-col" data-stage="${stage}">
+                    <div class="crm-col-head"><strong><span class="crm-stage-dot"></span>${stage}</strong><span class="count">${items.length}</span></div>
+                    <div class="crm-col-value">${items.length ? `${crmMoney(total)} pipeline` : 'No leads yet'}</div>
+                    <div class="crm-col-body" data-crm-drop="${stage}">
+                        ${items.length ? items.map(l => {
+                            const score = crmScore(l);
+                            const hue = crmHue(l.name);
+                            const dueClass = crmDueClass(l.next_follow_up);
+                            return `<div class="crm-lead-card" draggable="true" data-lead-id="${escapeHtml(l.id)}" data-crm-action="open-lead" data-id="${escapeHtml(l.id)}">
+                                <div class="top">
+                                    <span class="crm-avatar sm" style="--h:${hue}">${escapeHtml(crmInitials(l.name))}</span>
+                                    <div><strong>${escapeHtml(l.name)}</strong><span class="biz">${escapeHtml(l.business_name || l.service_category || 'No company')}</span></div>
+                                    <span class="crm-prio ${escapeHtml(l.priority || 'Medium')}">${escapeHtml(l.priority || 'Medium')}</span>
+                                </div>
+                                <div class="crm-card-value"><span class="v">${crmMoney(l.deal_value, l.currency)}</span><span class="s">${escapeHtml(l.source || 'PS Buddy')}</span></div>
+                                ${(l.tags || []).length ? `<div class="crm-tags" style="margin-top:8px">${(l.tags || []).slice(0, 3).map(t => `<span class="crm-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+                                <div class="meta">
+                                    <span class="crm-follow ${dueClass}"><i class="fa-regular fa-calendar"></i>${l.next_follow_up ? crmFmtDate(l.next_follow_up) : 'No follow-up'}</span>
+                                    <span class="crm-score mini ${score >= 70 ? 'hot' : ''}" style="--score:${score}" title="Lead score ${score}/100"><span>${score}</span></span>
+                                </div>
+                            </div>`;
+                        }).join('') : `<div class="crm-empty-col"><i class="fa-regular fa-hand-pointer"></i><span>Drop leads here</span></div>`}
+                    </div>
+                </div>`;
+            }).join('')}</div>`;
+        }
+
+        function crmActivitiesHTML(activities, error) {
+            if (error) return `<div class="crm-empty-sm">Run <code>scripts/advanced_crm_setup.sql</code> to enable the activity log.</div>`;
+            if (!activities.length) return `<div class="crm-empty-sm">No activity yet. Log your first call, email or note.</div>`;
+            return activities.map(a => `
+                <div class="crm-note">
+                    <div class="note-head">
+                        <span class="kind"><i class="fa-solid ${CRM_KIND_ICONS[a.kind] || 'fa-note-sticky'}"></i>${escapeHtml(CRM_KINDS[a.kind] || 'Note')}</span>
+                        <span>${escapeHtml(a.author || 'Admin')} · ${escapeHtml(crmFmtDateTime(a.created_at))}</span>
+                        <button class="del" data-crm-action="delete-note" data-id="${escapeHtml(a.id)}" aria-label="Delete note"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="note-body">${escapeHtml(a.body)}</div>
+                </div>`).join('');
+        }
+
+        function crmTasksHTML(tasks, error) {
+            if (error) return `<div class="crm-empty-sm">Run <code>scripts/advanced_crm_setup.sql</code> to enable tasks.</div>`;
+            if (!tasks.length) return `<div class="crm-empty-sm">No tasks yet. Add a follow-up below.</div>`;
+            return tasks.map(t => {
+                const overdue = !t.done && crmDueClass(t.due_at) === 'overdue';
+                return `<label class="crm-task ${t.done ? 'done' : ''}">
+                    <input type="checkbox" data-crm-task-toggle="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} aria-label="Mark ${escapeHtml(t.title)} done">
+                    <span class="t-body">
+                        <span class="t-title">${escapeHtml(t.title)}</span>
+                        <span class="t-meta ${overdue ? 'overdue' : ''}">${t.due_at ? `Due ${escapeHtml(crmFmtDate(t.due_at))}${overdue ? ' · overdue' : ''}` : 'No due date'}${t.assigned_to ? ` · ${escapeHtml(t.assigned_to)}` : ''}</span>
+                    </span>
+                </label>`;
+            }).join('');
+        }
+
+        async function crmAuthor() {
+            try { const { data } = await supabase.auth.getUser(); return data?.user?.email || 'Admin'; }
+            catch (e) { return 'Admin'; }
+        }
+
+        async function openLeadDetail(id) {
+            const sameLead = String(currentLeadId) === String(id);
+            const activeTab = sameLead ? (document.querySelector('[data-crm-panel].active')?.dataset.crmPanel || 'activity') : 'activity';
+            currentLeadId = id;
+            const { data: lead, error } = await supabase.from('chatbot_leads').select('*').eq('id', id).single();
+            if (error || !lead) { showToast("Couldn't load this lead", 'error'); return; }
+            currentLead = lead;
+            lead.status = crmNormalizeStage(lead.status);
+            lead.tags = lead.tags || [];
+
+            const [actsRes, tasksRes] = await Promise.all([
+                supabase.from('crm_activities').select('*').eq('lead_id', id).order('created_at', { ascending: false }).limit(100),
+                supabase.from('crm_tasks').select('*').eq('lead_id', id).order('done', { ascending: true }).order('due_at', { ascending: true, nullsFirst: false })
+            ]);
+            const activities = actsRes.error ? [] : (actsRes.data || []);
+            const tasks = tasksRes.error ? [] : (tasksRes.data || []);
+            const score = crmScore(lead);
+            const hue = crmHue(lead.name);
+            const openTasks = tasks.filter(t => !t.done).length;
+            const doneTasks = tasks.length - openTasks;
+            const taskPct = tasks.length ? Math.round((doneTasks / tasks.length) * 100) : 0;
+
+            const modal = document.getElementById('editModal');
+            modal.querySelector('.modal-dialog')?.classList.add('crm-wide');
+            document.getElementById('modalTitle').textContent = `Lead · ${lead.name}`;
+            const body = document.getElementById('modalBody');
+            const v = (x) => escapeHtml(x || '');
+            body.innerHTML = `
+                <form id="leadDetailForm" novalidate>
+                    <div class="crm-modal-summary">
+                        <span class="crm-avatar lg" style="--h:${hue}">${escapeHtml(crmInitials(lead.name))}</span>
+                        <div class="who">
+                            <strong>${escapeHtml(lead.name)}</strong>
+                            <span>${escapeHtml(lead.business_name || lead.service_category || 'No company')} · ${escapeHtml(lead.source || 'PS Buddy')}</span>
+                            <div class="crm-modal-badges">
+                                <span class="crm-badge stage-${escapeHtml(lead.status)}">${escapeHtml(lead.status)}</span>
+                                <span class="crm-prio ${escapeHtml(lead.priority || 'Medium')}">${escapeHtml(lead.priority || 'Medium')} priority</span>
+                                ${(lead.tags || []).slice(0, 4).map(t => `<span class="crm-tag">${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                        </div>
+                        <span class="crm-score ${score >= 70 ? 'hot' : ''}" style="--score:${score};width:52px;height:52px;font-size:14px" title="Lead score ${score}/100"><span>${score}</span></span>
+                        <div class="crm-quick">
+                            ${lead.email ? `<a href="mailto:${escapeHtml(lead.email)}" title="Email ${escapeHtml(lead.email)}" aria-label="Email lead"><i class="fa-regular fa-envelope"></i></a>` : ''}
+                            ${lead.phone ? `<a href="tel:${escapeHtml(lead.phone.replace(/[^\d+]/g, ''))}" title="Call ${escapeHtml(lead.phone)}" aria-label="Call lead"><i class="fa-solid fa-phone"></i></a>` : ''}
+                            ${lead.phone ? `<a href="https://wa.me/${escapeHtml(lead.phone.replace(/[^\d]/g, ''))}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp lead"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+                        </div>
+                    </div>
+                    <div class="crm-detail-grid">
+                        <div>
+                            <section class="crm-panel">
+                                <div class="crm-panel-head"><h3><i class="fa-regular fa-address-card"></i> Lead details</h3><span class="crm-value">${crmMoney(lead.deal_value, lead.currency)}</span></div>
+                                <div class="crm-panel-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6"><label class="form-label" for="crm_name">Full name *</label><input class="form-control" id="crm_name" value="${v(lead.name)}" required></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_assigned">Assigned to</label><input class="form-control" id="crm_assigned" value="${v(lead.assigned_to)}" placeholder="Owner email or name"></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_email">Email</label><input type="email" class="form-control" id="crm_email" value="${v(lead.email)}"></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_phone">Phone</label><input class="form-control" id="crm_phone" value="${v(lead.phone)}"></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_business">Business</label><input class="form-control" id="crm_business" value="${v(lead.business_name)}"></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_service">Service / project type</label><input class="form-control" id="crm_service" value="${v(lead.service_category || lead.project_type)}"></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_status">Stage</label><select class="form-select" id="crm_status">${crmOptions(CRM_STAGES, lead.status || 'New')}</select></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_priority">Priority</label><select class="form-select" id="crm_priority">${crmOptions(CRM_PRIORITIES, lead.priority || 'Medium')}</select></div>
+                                        <div class="col-md-4"><label class="form-label" for="crm_value">Deal value</label><input type="number" min="0" step="0.01" class="form-control" id="crm_value" value="${Number(lead.deal_value) || 0}"></div>
+                                        <div class="col-md-3"><label class="form-label" for="crm_currency">Currency</label><input class="form-control" id="crm_currency" value="${v(lead.currency || 'INR')}" maxlength="3"></div>
+                                        <div class="col-md-5"><label class="form-label" for="crm_followup">Next follow-up</label><input type="date" class="form-control" id="crm_followup" value="${v((lead.next_follow_up || '').slice(0, 10))}"></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_source">Source</label><select class="form-select" id="crm_source">${crmOptions([...new Set([...CRM_SOURCES, lead.source].filter(Boolean))], lead.source || 'PS Buddy')}</select></div>
+                                        <div class="col-md-6"><label class="form-label" for="crm_budget">Budget note</label><input class="form-control" id="crm_budget" value="${v(lead.budget)}" placeholder="e.g. ₹40k–₹60k"></div>
+                                        <div class="col-12"><label class="form-label">Tags</label>${tagField('crm_tags', lead.tags, 'Type a tag, press Enter')}</div>
+                                        <div class="col-12"><label class="form-label" for="crm_notes">Lead notes / original message</label><textarea class="form-control" id="crm_notes" rows="3">${v(lead.notes)}</textarea></div>
+                                        <div class="col-12" id="crm_lost_wrap" style="${lead.status === 'Lost' ? '' : 'display:none'}"><label class="form-label" for="crm_lost_reason">Lost reason</label><input class="form-control" id="crm_lost_reason" value="${v(lead.lost_reason)}" placeholder="Why did this lead not convert?"></div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <div>
+                            <section class="crm-panel">
+                                <div class="crm-panel-head" style="padding:9px 10px">
+                                    <div class="crm-tabs" role="tablist">
+                                        <button type="button" class="crm-tab active" data-crm-action="tab" data-tab="activity"><i class="fa-solid fa-clock-rotate-left"></i> Activity <span class="pill">${activities.length}</span></button>
+                                        <button type="button" class="crm-tab" data-crm-action="tab" data-tab="tasks"><i class="fa-regular fa-square-check"></i> Tasks <span class="pill">${openTasks}</span></button>
+                                    </div>
+                                </div>
+                                <div class="crm-panel-body">
+                                    <div class="crm-tab-panel active" data-crm-panel="activity">
+                                        <div class="crm-note-form">
+                                            <div class="row g-2">
+                                                <div class="col-5"><select class="form-select" id="crmNoteKind">${Object.entries(CRM_KINDS).filter(([k]) => k !== 'status').map(([k, label]) => `<option value="${k}">${label}</option>`).join('')}</select></div>
+                                                <div class="col-7" style="display:flex;justify-content:flex-end;align-items:center"><span class="ad-hint" style="margin:0">Logged in your admin account</span></div>
+                                            </div>
+                                            <textarea id="crmNoteBody" placeholder="Log a call, email, meeting or note…" style="margin-top:8px"></textarea>
+                                            <div class="row-actions"><span class="ad-hint" style="margin:0">Saving updates the lead's last contact.</span><button type="button" class="ad-btn sm primary" data-crm-action="add-note"><i class="fa-solid fa-plus"></i> Log activity</button></div>
+                                        </div>
+                                        <div class="crm-timeline">${crmActivitiesHTML(activities, actsRes.error)}</div>
+                                    </div>
+                                    <div class="crm-tab-panel" data-crm-panel="tasks">
+                                        <div class="crm-subhead"><small>${doneTasks} of ${tasks.length} completed</small><small>${openTasks} open</small></div>
+                                        <div class="crm-progress" style="margin-top:8px"><span style="width:${taskPct}%"></span></div>
+                                        <div id="crmTaskList" style="margin-top:10px">${crmTasksHTML(tasks, tasksRes.error)}</div>
+                                        <div class="crm-task-add">
+                                            <input type="text" id="crmTaskTitle" placeholder="New task…" aria-label="New task title">
+                                            <input type="date" id="crmTaskDue" aria-label="Task due date">
+                                            <button type="button" class="ad-btn sm primary" data-crm-action="add-task" aria-label="Add task"><i class="fa-solid fa-plus"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="ad-form-foot">
+                        <button type="button" class="ad-btn danger" data-crm-action="delete-lead" data-id="${escapeHtml(lead.id)}"><i class="fa-solid fa-trash"></i> Delete</button>
+                        <span style="flex:1"></span>
+                        <button type="button" class="ad-btn" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="ad-btn primary" id="crmLeadSave"><i class="fa-solid fa-floppy-disk"></i> Save lead</button>
+                    </div>
+                </form>`;
+
+            setupTagField('crm_tags');
+            if (activeTab !== 'activity') switchCrmTab(activeTab);
+            document.getElementById('crm_status').addEventListener('change', (e) => {
+                document.getElementById('crm_lost_wrap').style.display = e.target.value === 'Lost' ? '' : 'none';
+            });
+
+            document.getElementById('leadDetailForm').onsubmit = async (e) => {
+                e.preventDefault();
+                commitPending('crm_tags');
+                const g = (fid) => document.getElementById(fid)?.value.trim() || '';
+                const name = g('crm_name');
+                const email = g('crm_email');
+                const phone = g('crm_phone');
+                if (!name) { showToast('Name is required', 'error'); return; }
+                if (!email && !phone) { showToast('Add an email or phone number', 'error'); return; }
+                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Email looks invalid', 'error'); return; }
+                const status = document.getElementById('crm_status').value;
+                const payload = {
+                    name, email: email || null, phone: phone || null,
+                    business_name: g('crm_business') || null,
+                    service_category: g('crm_service') || null,
+                    project_type: g('crm_service') || null,
+                    budget: g('crm_budget') || null,
+                    status,
+                    priority: document.getElementById('crm_priority').value,
+                    deal_value: parseFloat(g('crm_value')) || 0,
+                    currency: (g('crm_currency') || 'INR').toUpperCase().slice(0, 3),
+                    next_follow_up: g('crm_followup') || null,
+                    source: document.getElementById('crm_source').value,
+                    assigned_to: g('crm_assigned') || null,
+                    tags: getTags('crm_tags'),
+                    notes: g('crm_notes') || null,
+                    lost_reason: status === 'Lost' ? (g('crm_lost_reason') || null) : null,
+                    score: crmScore({ ...lead, status, priority: document.getElementById('crm_priority').value })
+                };
+                const saveBtn = document.getElementById('crmLeadSave');
+                saveBtn.disabled = true;
+                try {
+                    const { error: saveError } = await supabase.from('chatbot_leads').update(payload).eq('id', id);
+                    if (saveError) throw saveError;
+                    if (status !== (lead.status || 'New')) {
+                        await supabase.from('crm_activities').insert([{ lead_id: id, author: await crmAuthor(), kind: 'status', body: `Stage moved from ${lead.status || 'New'} to ${status}` }]);
+                    }
+                    showToast('Lead updated');
+                    bootstrap.Modal.getInstance(modal).hide();
+                    goto('leads');
+                } catch (err) {
+                    showToast('Could not save: ' + err.message, 'error');
+                } finally {
+                    saveBtn.disabled = false;
+                }
+            };
+
+            if (!modalInstance) modalInstance = new bootstrap.Modal(modal);
+            modalInstance.show();
+        }
+
+        function openLeadForm() {
+            currentLeadId = null;
+            const modal = document.getElementById('editModal');
+            modal.querySelector('.modal-dialog')?.classList.remove('crm-wide');
+            document.getElementById('modalTitle').textContent = 'Add lead';
+            const body = document.getElementById('modalBody');
+            body.innerHTML = `
+                <form id="newLeadForm" novalidate>
+                    <section class="ad-group">
+                        <h3>Contact</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label" for="nl_name">Full name *</label><input class="form-control" id="nl_name" required></div>
+                            <div class="col-md-6"><label class="form-label" for="nl_business">Business</label><input class="form-control" id="nl_business"></div>
+                            <div class="col-md-6"><label class="form-label" for="nl_email">Email</label><input type="email" class="form-control" id="nl_email"></div>
+                            <div class="col-md-6"><label class="form-label" for="nl_phone">Phone</label><input class="form-control" id="nl_phone"></div>
+                        </div>
+                    </section>
+                    <section class="ad-group">
+                        <h3>Opportunity</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label" for="nl_service">Service / project type</label><input class="form-control" id="nl_service"></div>
+                            <div class="col-md-6"><label class="form-label" for="nl_source">Source</label><select class="form-select" id="nl_source">${crmOptions(CRM_SOURCES, 'Manual')}</select></div>
+                            <div class="col-md-4"><label class="form-label" for="nl_status">Stage</label><select class="form-select" id="nl_status">${crmOptions(CRM_STAGES, 'New')}</select></div>
+                            <div class="col-md-4"><label class="form-label" for="nl_priority">Priority</label><select class="form-select" id="nl_priority">${crmOptions(CRM_PRIORITIES, 'Medium')}</select></div>
+                            <div class="col-md-4"><label class="form-label" for="nl_followup">Follow-up</label><input type="date" class="form-control" id="nl_followup"></div>
+                            <div class="col-md-6"><label class="form-label" for="nl_value">Deal value</label><input type="number" min="0" class="form-control" id="nl_value" value="0"></div>
+                            <div class="col-md-3"><label class="form-label" for="nl_currency">Currency</label><input class="form-control" id="nl_currency" value="INR" maxlength="3"></div>
+                            <div class="col-md-3"><label class="form-label" for="nl_assigned">Assigned to</label><input class="form-control" id="nl_assigned"></div>
+                            <div class="col-12"><label class="form-label">Tags</label>${tagField('nl_tags', [], 'Type a tag, press Enter')}</div>
+                            <div class="col-12"><label class="form-label" for="nl_notes">Notes</label><textarea class="form-control" id="nl_notes" rows="3"></textarea></div>
+                        </div>
+                    </section>
+                    <div class="ad-form-foot">
+                        <button type="button" class="ad-btn" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="ad-btn primary" id="nlSave"><i class="fa-solid fa-floppy-disk"></i> Add lead</button>
+                    </div>
+                </form>`;
+            setupTagField('nl_tags');
+            document.getElementById('newLeadForm').onsubmit = async (e) => {
+                e.preventDefault();
+                commitPending('nl_tags');
+                const g = (fid) => document.getElementById(fid)?.value.trim() || '';
+                const name = g('nl_name'), email = g('nl_email'), phone = g('nl_phone');
+                if (!name) { showToast('Name is required', 'error'); return; }
+                if (!email && !phone) { showToast('Add an email or phone number', 'error'); return; }
+                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Email looks invalid', 'error'); return; }
+                const payload = {
+                    name, email: email || null, phone: phone || null,
+                    business_name: g('nl_business') || null,
+                    service_category: g('nl_service') || null,
+                    project_type: g('nl_service') || null,
+                    source: document.getElementById('nl_source').value,
+                    status: document.getElementById('nl_status').value,
+                    priority: document.getElementById('nl_priority').value,
+                    next_follow_up: g('nl_followup') || null,
+                    deal_value: parseFloat(g('nl_value')) || 0,
+                    currency: (g('nl_currency') || 'INR').toUpperCase().slice(0, 3),
+                    assigned_to: g('nl_assigned') || null,
+                    tags: getTags('nl_tags'),
+                    notes: g('nl_notes') || null
+                };
+                payload.score = crmScore(payload);
+                const saveBtn = document.getElementById('nlSave');
+                saveBtn.disabled = true;
+                try {
+                    const { data: inserted, error: saveError } = await supabase.from('chatbot_leads').insert([payload]).select('id').single();
+                    if (saveError) throw saveError;
+                    if (inserted?.id) {
+                        await supabase.from('crm_activities').insert([{ lead_id: inserted.id, author: await crmAuthor(), kind: 'note', body: 'Lead created manually from the CRM.' }]);
+                    }
+                    showToast('Lead added');
+                    bootstrap.Modal.getInstance(modal).hide();
+                    goto('leads');
+                } catch (err) {
+                    showToast('Could not add lead: ' + err.message, 'error');
+                } finally {
+                    saveBtn.disabled = false;
+                }
+            };
+            if (!modalInstance) modalInstance = new bootstrap.Modal(modal);
+            modalInstance.show();
+        }
+
+        async function updateLeadStage(id, stage, sourceEl) {
+            const lead = leadsCache.find(l => String(l.id) === String(id));
+            const previous = lead?.status || 'New';
+            if (previous === stage) return;
+            const { error } = await supabase.from('chatbot_leads').update({
+                status: stage,
+                last_contacted_at: new Date().toISOString()
+            }).eq('id', id);
+            if (error) {
+                if (sourceEl) sourceEl.value = previous;
+                showToast('Could not move lead: ' + error.message, 'error');
+                return;
+            }
+            if (lead) lead.status = stage;
+            await supabase.from('crm_activities').insert([{ lead_id: id, author: await crmAuthor(), kind: 'status', body: `Stage moved from ${previous} to ${stage}` }]);
+            showToast(`Moved to ${stage}`);
+            renderCrmView();
+        }
+
+        async function crmAddNote() {
+            const bodyEl = document.getElementById('crmNoteBody');
+            const body = bodyEl?.value.trim();
+            if (!body) { showToast('Write something before logging', 'error'); bodyEl?.focus(); return; }
+            const kind = document.getElementById('crmNoteKind')?.value || 'note';
+            const { error } = await supabase.from('crm_activities').insert([{ lead_id: currentLeadId, author: await crmAuthor(), kind, body }]);
+            if (error) { showToast('Could not log activity: ' + error.message, 'error'); return; }
+            await supabase.from('chatbot_leads').update({ last_contacted_at: new Date().toISOString() }).eq('id', currentLeadId);
+            await openLeadDetail(currentLeadId);
+            showToast('Activity logged');
+        }
+
+        async function crmAddTask() {
+            const titleEl = document.getElementById('crmTaskTitle');
+            const title = titleEl?.value.trim();
+            if (!title) { showToast('Task needs a title', 'error'); titleEl?.focus(); return; }
+            const due = document.getElementById('crmTaskDue')?.value || null;
+            const { error } = await supabase.from('crm_tasks').insert([{ lead_id: currentLeadId, title, due_at: due, assigned_to: currentLead?.assigned_to || null }]);
+            if (error) { showToast('Could not add task: ' + error.message, 'error'); return; }
+            await openLeadDetail(currentLeadId);
+            showToast('Task added');
+        }
+
+        async function crmToggleTask(id, done, checkbox) {
+            const { error } = await supabase.from('crm_tasks').update({ done, completed_at: done ? new Date().toISOString() : null }).eq('id', id);
+            if (error) { if (checkbox) checkbox.checked = !done; showToast('Could not update task: ' + error.message, 'error'); return; }
+            await openLeadDetail(currentLeadId);
+        }
+
+        async function crmDeleteNote(id) {
+            if (!confirm('Delete this activity entry?')) return;
+            const { error } = await supabase.from('crm_activities').delete().eq('id', id);
+            if (error) { showToast('Could not delete: ' + error.message, 'error'); return; }
+            await openLeadDetail(currentLeadId);
+        }
+
+        async function crmDeleteLead(id) {
+            const lead = leadsCache.find(l => String(l.id) === String(id)) || currentLead;
+            if (!confirm(`Delete "${lead?.name || 'this lead'}" and all its activity? This cannot be undone.`)) return;
+            const { error } = await supabase.from('chatbot_leads').delete().eq('id', id);
+            if (error) { showToast('Could not delete lead: ' + error.message, 'error'); return; }
+            showToast('Lead deleted');
+            const modal = document.getElementById('editModal');
+            bootstrap.Modal.getInstance(modal)?.hide();
+            goto('leads');
+        }
+
+        function crmExportCsv() {
+            const rows = filteredLeads();
+            if (!rows.length) { showToast('No leads to export', 'error'); return; }
+            const headers = ['Name', 'Business', 'Email', 'Phone', 'Service', 'Stage', 'Priority', 'Score', 'Value', 'Currency', 'Source', 'Assigned to', 'Next follow-up', 'Tags', 'Created', 'Notes'];
+            const cell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+            const csv = [headers.join(','), ...rows.map(l => [
+                l.name, l.business_name, l.email, l.phone, l.service_category || l.project_type, l.status, l.priority,
+                crmScore(l), l.deal_value, l.currency, l.source, l.assigned_to, l.next_follow_up, (l.tags || []).join(' | '),
+                l.created_at, l.notes
+            ].map(cell).join(','))].join('\r\n');
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `psweb-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            showToast(`Exported ${rows.length} lead${rows.length === 1 ? '' : 's'}`);
+        }
+
+        document.addEventListener('click', (e) => {
+            const el = e.target.closest('[data-crm-action]');
+            if (!el) return;
+            e.preventDefault();
+            const { crmAction: action, id, tab } = el.dataset;
+            if (action === 'new-lead') openLeadForm();
+            if (action === 'open-lead') openLeadDetail(id);
+            if (action === 'delete-lead') crmDeleteLead(id);
+            if (action === 'add-note') crmAddNote();
+            if (action === 'add-task') crmAddTask();
+            if (action === 'delete-note') crmDeleteNote(id);
+            if (action === 'export') crmExportCsv();
+            if (action === 'tab') switchCrmTab(tab);
+            if (action === 'status-tab') {
+                crmFilters.status = el.dataset.status || '';
+                const filter = document.getElementById('crmStatusFilter');
+                if (filter) filter.value = crmFilters.status;
+                loadSection('leads');
+            }
+            if (action === 'clear-filters') {
+                crmFilters = { q: '', status: '', priority: '', source: '' };
+                loadSection('leads');
+            }
+        });
+
+        function switchCrmTab(tab) {
+            document.querySelectorAll('[data-crm-action="tab"]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+            document.querySelectorAll('[data-crm-panel]').forEach(panel => {
+                panel.classList.toggle('active', panel.dataset.crmPanel === tab);
+            });
+        }
+
+        document.addEventListener('change', (e) => {
+            const stageSel = e.target.closest('[data-crm-stage]');
+            if (stageSel) { updateLeadStage(stageSel.dataset.crmStage, stageSel.value, stageSel); return; }
+            const task = e.target.closest('[data-crm-task-toggle]');
+            if (task) { crmToggleTask(task.dataset.crmTaskToggle, task.checked, task); }
+        });
+
+        /* Pipeline drag-and-drop */
+        document.addEventListener('dragstart', (e) => {
+            const card = e.target.closest('.crm-lead-card');
+            if (!card) return;
+            e.dataTransfer.setData('text/plain', card.dataset.leadId);
+            e.dataTransfer.effectAllowed = 'move';
+            card.classList.add('dragging');
+        });
+        document.addEventListener('dragend', (e) => {
+            e.target.closest('.crm-lead-card')?.classList.remove('dragging');
+            document.querySelectorAll('.crm-col-body.drag-over').forEach(el => el.classList.remove('drag-over'));
+        });
+        document.addEventListener('dragover', (e) => {
+            const body = e.target.closest('.crm-col-body');
+            if (!body) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            body.classList.add('drag-over');
+        });
+        document.addEventListener('dragleave', (e) => {
+            const body = e.target.closest('.crm-col-body');
+            if (body && !body.contains(e.relatedTarget)) body.classList.remove('drag-over');
+        });
+        document.addEventListener('drop', (e) => {
+            const body = e.target.closest('.crm-col-body');
+            if (!body) return;
+            e.preventDefault();
+            body.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text/plain');
+            if (id) updateLeadStage(id, body.dataset.crmDrop);
+        });
 
         /* ---------- start ---------- */
         const isAuth = await checkAuth();
