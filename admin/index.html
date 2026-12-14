@@ -4348,16 +4348,18 @@
             const sideAvatar = document.getElementById('sideUserAvatar');
             const sideEmail = document.getElementById('sideUserEmail');
             const sideName = document.getElementById('sideUserName');
-            if (sideAvatar) sideAvatar.textContent = initials;
-            if (sideEmail) sideEmail.textContent = email;
-            if (sideName) sideName.textContent = displayName;
+            if (sideAvatar && sideAvatar.textContent !== initials) sideAvatar.textContent = initials;
+            if (sideEmail && sideEmail.textContent !== email) sideEmail.textContent = email;
+            if (sideName && sideName.textContent !== displayName) sideName.textContent = displayName;
             const avatar = label.querySelector('.u-avatar');
             if (meta) {
-                if (avatar) avatar.textContent = initials;
+                /* Only write when the value changes: this label is MutationObserved,
+                   so unconditional textContent writes would retrigger sync forever. */
+                if (avatar && avatar.textContent !== initials) avatar.textContent = initials;
                 const nameEl = meta.querySelector('strong');
                 const emailEl = meta.querySelector('small');
-                if (nameEl) nameEl.textContent = displayName;
-                if (emailEl) emailEl.textContent = email;
+                if (nameEl && nameEl.textContent !== displayName) nameEl.textContent = displayName;
+                if (emailEl && emailEl.textContent !== email) emailEl.textContent = email;
             } else {
                 label.innerHTML = `<span class="u-avatar" aria-hidden="true">${escapeHtml(initials)}</span><span class="ad-user-meta"><strong>${escapeHtml(displayName)}</strong><small>${escapeHtml(email)}</small></span>`;
             }
