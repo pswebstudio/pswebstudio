@@ -8,6 +8,31 @@
   status = 200
 
 [[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/blog-detail.html?slug=:splat"
+  status = 301
+
+[[redirects]]
+  from = "/news.html"
+  to = "/blog.html"
+  status = 301
+
+[[redirects]]
+  from = "/news-grid.html"
+  to = "/blog.html"
+  status = 301
+
+[[redirects]]
+  from = "/news-details.html"
+  to = "/blog.html"
+  status = 301
+
+[[redirects]]
   from = "/services"
   to = "/service.html"
   status = 200

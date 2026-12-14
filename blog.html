@@ -1125,13 +1125,26 @@
     let page = 1;
 
     const fallbackImages = [
-        'assets/img/home-1/news/news-17.jpg',
-        'assets/img/home-1/news/news-8.jpg',
-        'assets/img/home-1/news/news-9.jpg',
-        'assets/img/home-1/news/news-10.jpg',
-        'assets/img/home-1/news/news-11.jpg',
-        'assets/img/home-1/news/news-18.jpg'
+        'assets/img/blog/blog-1.jpg',
+        'assets/img/blog/blog-3.jpg',
+        'assets/img/blog/blog-4.jpg',
+        'assets/img/blog/blog-6.jpg',
+        'assets/img/blog/website-redesign-checklist.jpg',
+        'assets/img/blog/core-web-vitals-guide.jpg'
     ];
+
+    // Only images that actually exist in the repo may be used directly;
+    // anything else (e.g. legacy DB paths) falls back to a known image.
+    const KNOWN_IMAGES = new Set([
+        'assets/img/blog/blog-1.jpg',
+        'assets/img/blog/blog-3.jpg',
+        'assets/img/blog/blog-4.jpg',
+        'assets/img/blog/blog-6.jpg',
+        'assets/img/blog/core-web-vitals-guide.jpg',
+        'assets/img/blog/enquiry-booking-system.jpg',
+        'assets/img/blog/static-vs-dynamic-website.jpg',
+        'assets/img/blog/website-redesign-checklist.jpg'
+    ]);
 
     // Escape anything coming from the database before it touches innerHTML
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => (
@@ -1142,8 +1155,9 @@
 
     function resolveImage(imgStr, index) {
         if (!imgStr) return fb(index);
-        if (imgStr.startsWith('http') || imgStr.startsWith('assets/')) return imgStr;
-        return `assets/img/blog/${imgStr}`;
+        if (imgStr.startsWith('http')) return imgStr;
+        const path = imgStr.startsWith('assets/') ? imgStr : `assets/img/blog/${imgStr}`;
+        return KNOWN_IMAGES.has(path) ? path : fb(index);
     }
 
     const tagsOf = (b) => (Array.isArray(b.tags) ? b.tags : String(b.tags || '').split(','))
@@ -1355,7 +1369,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', initBlog);
-    </script>`r`n<script defer src="assets/js/ps-buddy.js"></script>
+    </script>
+<script defer src="assets/js/ps-buddy.js"></script>
     <script src="assets/js/cms.js"></script>
 </body>
 </html>

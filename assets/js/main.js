@@ -1,6 +1,12 @@
 (function($) {
     "use strict";
 
+    // Safety: pages that forget the Swiper bundle must not throw fatally.
+    // Sliders simply stay static instead of breaking the whole page script.
+    if (typeof window.Swiper === 'undefined') {
+        window.Swiper = class Swiper { constructor() { this.el = null; } };
+    }
+
     const $documentOn = $(document);
     const $windowOn = $(window);
 
@@ -118,16 +124,18 @@
         }
 
         //>> Counterup Start <<//
-        $(".count").counterUp({
-            delay: 15,
-            time: 4000,
-        });
+        if ($.fn.counterUp && $(".count").length) {
+            $(".count").counterUp({
+                delay: 15,
+                time: 4000,
+            });
+        }
 
         //>> Wow Animation Start <<//
         new WOW().init();
 
         //>> Nice Select Start <<//
-        if ($('.single-select').length) {
+        if ($.fn.niceSelect && $('.single-select').length) {
             $('.single-select').niceSelect();
         }
 

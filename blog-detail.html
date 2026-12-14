@@ -402,7 +402,7 @@
                         <div>
                             <article class="bl-card bd-article">
                                 <div class="bd-hero" id="articleHeroThumbWrap">
-                                    <img id="articleHeroImage" src="assets/img/home-1/news/news-17.jpg" alt="Article thumbnail">
+                                    <img id="articleHeroImage" src="assets/img/blog/blog-1.jpg" alt="Article thumbnail">
                                 </div>
                                 <div class="bd-inner">
                                     <div class="bd-meta">
@@ -425,7 +425,7 @@
                                     </div>
 
                                     <div class="bd-author">
-                                        <img src="assets/img/inner-page/news-details/client-1.png" alt="" onerror="this.src='assets/img/logo/psweb-logo.png'">
+                                        <img src="assets/img/logo/psweb-logo.png" alt="">
                                         <div>
                                             <h5 id="authorCardName">PS Web Studio</h5>
                                             <span class="role">Web Developer &amp; UI Specialist</span>
@@ -862,12 +862,12 @@
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     const fallbackImages = [
-        'assets/img/home-1/news/news-17.jpg',
-        'assets/img/home-1/news/news-8.jpg',
-        'assets/img/home-1/news/news-9.jpg',
-        'assets/img/home-1/news/news-10.jpg',
-        'assets/img/home-1/news/news-11.jpg',
-        'assets/img/home-1/news/news-18.jpg'
+        'assets/img/blog/blog-1.jpg',
+        'assets/img/blog/blog-3.jpg',
+        'assets/img/blog/blog-4.jpg',
+        'assets/img/blog/blog-6.jpg',
+        'assets/img/blog/website-redesign-checklist.jpg',
+        'assets/img/blog/core-web-vitals-guide.jpg'
     ];
 
     // Escape anything coming from the database before it touches innerHTML
@@ -877,10 +877,24 @@
     const $ = (id) => document.getElementById(id);
     const fb = (i) => fallbackImages[i % fallbackImages.length];
 
+    // Only images that actually exist in the repo may be used directly;
+    // anything else (e.g. legacy DB paths) falls back to a known image.
+    const KNOWN_IMAGES = new Set([
+        'assets/img/blog/blog-1.jpg',
+        'assets/img/blog/blog-3.jpg',
+        'assets/img/blog/blog-4.jpg',
+        'assets/img/blog/blog-6.jpg',
+        'assets/img/blog/core-web-vitals-guide.jpg',
+        'assets/img/blog/enquiry-booking-system.jpg',
+        'assets/img/blog/static-vs-dynamic-website.jpg',
+        'assets/img/blog/website-redesign-checklist.jpg'
+    ]);
+
     function resolveImage(imgStr, index) {
         if (!imgStr) return fb(index);
-        if (imgStr.startsWith('http') || imgStr.startsWith('assets/')) return imgStr;
-        return `assets/img/blog/${imgStr}`;
+        if (imgStr.startsWith('http')) return imgStr;
+        const path = imgStr.startsWith('assets/') ? imgStr : `assets/img/blog/${imgStr}`;
+        return KNOWN_IMAGES.has(path) ? path : fb(index);
     }
     const tagsOf = (b) => (Array.isArray(b.tags) ? b.tags : String(b.tags || '').split(','))
         .map(t => String(t).trim()).filter(Boolean);
@@ -1021,7 +1035,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', loadArticle);
-    </script>`r`n<script defer src="assets/js/ps-buddy.js"></script>
+    </script>
+<script defer src="assets/js/ps-buddy.js"></script>
     <script src="assets/js/cms.js"></script>
 </body>
 </html>
