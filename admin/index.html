@@ -6,6 +6,10 @@
     <meta name="robots" content="noindex, nofollow">
     <title>PS Web Studio CMS · Admin</title>
     <link rel="icon" type="image/x-icon" href="../assets/img/favico/favicon.ico">
+    <meta name="theme-color" content="#0d2a52">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script>
@@ -485,99 +489,1717 @@
             .toast-notification { animation: none; }
         }
 
-        /* CRM workspace: clean, compact content-library layout. */
-        .crm-hero {
-            align-items: center; gap: 18px; margin-bottom: 16px; padding: 8px 0 18px;
-            border-radius: 0; color: var(--pd-ink); background: transparent; box-shadow: none;
-            border-bottom: 1px solid var(--pd-line);
+        /* ============================================================
+           CRM — brand workspace (PS Web Studio blues)
+           ============================================================ */
+        .crm-hero.crm-pro-hero {
+            position: relative;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 22px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            padding: 26px 28px;
+            border: 1px solid #dbe9f7;
+            border-radius: 22px;
+            color: var(--pd-ink);
+            background:
+                radial-gradient(720px 320px at 90% -20%, rgba(13, 156, 224, .12), transparent 66%),
+                linear-gradient(135deg, #ffffff 0%, #f6fbff 58%, #ecf7ff 100%) !important;
+            box-shadow: 0 24px 50px -42px rgba(22, 62, 142, .55);
         }
-        .crm-hero::after { display: none; }
-        .crm-hero-main, .crm-hero-side { z-index: auto; }
-        .crm-eyebrow { display: none; }
-        .crm-hero h1 { font-size: clamp(25px, 2.2vw, 31px); font-weight: 720; letter-spacing: -.035em; }
-        .crm-hero p { margin-top: 5px; color: var(--pd-muted); font-size: 13.5px; }
-        .crm-hero-actions { margin-top: 0; }
-        .crm-hero-actions .ad-btn { border-color: var(--pd-line); background: var(--pd-card); color: var(--pd-ink); backdrop-filter: none; box-shadow: none; }
-        .crm-hero-actions .ad-btn:hover { border-color: #6554e8; color: #5140d8; background: var(--pd-card); }
-        .crm-hero-actions .ad-btn.primary { border-color: #5b4be3; background: #5b4be3; color: #fff; }
-        .crm-hero-actions .ad-btn.primary:hover { border-color: #4938cf; background: #4938cf; color: #fff; }
-        .crm-hero-side { min-width: 190px; padding: 0 0 0 18px; border: 0; border-left: 1px solid var(--pd-line); border-radius: 0; background: transparent; backdrop-filter: none; }
-        .crm-hero-side small, .crm-hero-side span { color: var(--pd-muted); }
-        .crm-hero-side b { margin: 3px 0 1px; color: var(--pd-ink); font-size: 22px; }
-        .crm-hero-side .bar { height: 4px; background: var(--pd-line); }
-        .crm-hero-side .bar i { background: #6252e8; }
-        .crm-kpis { gap: 10px; }
-        .crm-kpi { padding: 13px 15px; border-radius: 11px; box-shadow: none; }
-        .crm-kpi:hover { transform: translateY(-1px); box-shadow: var(--pd-shadow); }
-        .crm-kpi::before { height: 2px; background: #6554e8; }
-        .crm-kpi .k-icon { border-radius: 8px; background: #f0eeff; color: #5948df; }
-        :root[data-theme="dark"] .crm-kpi .k-icon { background: #292448; color: #b4aaff; }
-        .crm-kpi .k-value { font-size: 24px; }
-        .crm-toolbar { gap: 9px; padding: 13px 16px; }
-        .crm-viewtoggle { margin-left: auto; }
-        .crm-viewtoggle button.active { color: #5140d8; }
-        .crm-select, .crm-toolbar .ad-search input { border-radius: 8px; }
+        .crm-hero.crm-pro-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 46%;
+            height: 100%;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(13, 156, 224, .22) 1px, transparent 1px);
+            background-size: 16px 16px;
+            mask-image: radial-gradient(420px 260px at 78% 20%, #000 0%, transparent 72%);
+            opacity: .55;
+        }
+        .crm-hero.crm-pro-hero::after { display: none; }
+        .crm-pro-hero .crm-hero-main {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4px 0 4px 2px;
+        }
+        .crm-pro-hero .crm-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            margin: 0 0 12px;
+            padding: 5px 11px;
+            border: 1px solid #cfe9fa;
+            border-radius: 999px;
+            background: #eef9ff;
+            color: #0b6fa6;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            backdrop-filter: none;
+        }
+        .crm-pro-hero .crm-eyebrow i { display: none; }
+        .crm-eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0d9ce0;
+            box-shadow: 0 0 0 3px rgba(13, 156, 224, .16);
+        }
+        .crm-pro-hero h1 {
+            margin: 0;
+            color: #0e1b2e;
+            font-family: inherit;
+            font-size: clamp(30px, 3vw, 40px);
+            font-weight: 800;
+            line-height: 1.04;
+            letter-spacing: -.045em;
+        }
+        .crm-pro-hero h1 .crm-title-accent { color: #0d9ce0; }
+        .crm-pro-hero p {
+            max-width: 560px;
+            margin: 10px 0 0;
+            color: #5b6b82;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+        .crm-pro-hero .crm-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 19px;
+        }
+        .crm-pro-hero .crm-hero-actions .ad-btn {
+            padding: 10px 16px;
+            border: 1px solid #d6e4f3;
+            border-radius: 10px;
+            background: #fff;
+            color: #163e8e;
+            font-size: 13px;
+            font-weight: 650;
+            backdrop-filter: none;
+            box-shadow: 0 2px 6px rgba(22, 62, 142, .06);
+        }
+        .crm-pro-hero .crm-hero-actions .ad-btn:hover {
+            border-color: #9ccfee;
+            background: #f6fbff;
+            color: #0b6fa6;
+        }
+        .crm-pro-hero .crm-hero-actions .ad-btn.primary {
+            border-color: #0d9ce0;
+            background: linear-gradient(180deg, #16a8e8, #0d8fce);
+            color: #fff;
+            box-shadow: 0 10px 22px -12px rgba(13, 156, 224, .85);
+        }
+        .crm-pro-hero .crm-hero-actions .ad-btn.primary:hover {
+            border-color: #0b82bd;
+            background: linear-gradient(180deg, #13a0dd, #0b82bd);
+            color: #fff;
+        }
+        .crm-pro-hero .crm-hero-side {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 268px;
+            max-width: 320px;
+            padding: 22px 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 16px;
+            background: linear-gradient(155deg, #1b4a9e 0%, #14397f 58%, #0f2b61 100%);
+            box-shadow: 0 20px 38px -26px rgba(15, 42, 92, .9);
+            backdrop-filter: none;
+        }
+        .crm-pro-hero .crm-hero-side::before {
+            content: "";
+            position: absolute;
+            top: -46px;
+            right: -40px;
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .crm-pro-hero .crm-hero-side::after {
+            content: "";
+            position: absolute;
+            top: -16px;
+            right: 4px;
+            width: 92px;
+            height: 92px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .crm-pro-hero .crm-hero-side small {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #a9c8f0;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .crm-pro-hero .crm-hero-side small i { color: #7dd3fc; }
+        .crm-pro-hero .crm-hero-side b {
+            margin: 9px 0 3px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 33px;
+            font-weight: 780;
+            letter-spacing: -.045em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .crm-pro-hero .crm-hero-side span {
+            color: #b8d2f2;
+            font-size: 11.5px;
+            line-height: 1.45;
+        }
+        .crm-pro-hero .crm-hero-side .bar {
+            height: 3px;
+            margin-top: 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .16);
+            overflow: hidden;
+        }
+        .crm-pro-hero .crm-hero-side .bar i {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #7dd3fc, #e0f2fe);
+            box-shadow: none;
+        }
+
+        /* Briefing cards */
+        .crm-briefing {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 16px;
+            border: 0;
+            background: transparent;
+            overflow: visible;
+        }
+        .crm-brief-cell {
+            position: relative;
+            min-width: 0;
+            padding: 15px 16px 16px;
+            border: 1px solid #e2ebf6;
+            border-radius: 16px;
+            background: var(--pd-card);
+            box-shadow: 0 12px 28px -26px rgba(22, 62, 142, .5);
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+        .crm-brief-cell:hover {
+            transform: translateY(-2px);
+            border-color: #c4e3f7;
+            box-shadow: 0 18px 32px -24px rgba(22, 62, 142, .55);
+        }
+        .crm-brief-cell:first-child { border-left: 1px solid #e2ebf6; }
+        .crm-brief-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--pd-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .crm-brief-label i {
+            display: grid;
+            place-items: center;
+            width: 25px;
+            height: 25px;
+            border-radius: 8px;
+            background: #eaf7ff;
+            color: #0b82bd;
+            font-size: 10px;
+        }
+        .crm-brief-cell:nth-child(2) .crm-brief-label i { background: #edf1ff; color: #3157c4; }
+        .crm-brief-cell:nth-child(3) .crm-brief-label i { background: #fdeeee; color: #d64545; }
+        .crm-brief-cell:nth-child(4) .crm-brief-label i { background: #e9f9f1; color: #12855a; }
+        .crm-brief-value {
+            display: block;
+            overflow: hidden;
+            margin-top: 9px;
+            color: var(--pd-ink);
+            font-size: 20px;
+            font-weight: 760;
+            letter-spacing: -.035em;
+            line-height: 1.18;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .crm-brief-value.sm { font-size: 15.5px; font-weight: 720; }
+        .crm-brief-sub {
+            display: block;
+            margin-top: 4px;
+            color: var(--pd-muted);
+            font-size: 11.5px;
+            line-height: 1.45;
+        }
+        .crm-brief-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #0b7cbd;
+            font-size: 11.5px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+        .crm-brief-link:hover { color: #0b5c8c; text-decoration: underline; }
+        .crm-brief-cell.risk .crm-brief-value { color: #d64545; }
+        :root[data-theme="dark"] .crm-brief-link { color: #7dd3fc; }
+        :root[data-theme="dark"] .crm-brief-cell.risk .crm-brief-value { color: #fca5a5; }
+
+        /* KPI cards */
+        .crm-kpis {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 16px;
+            border: 0;
+            background: transparent;
+            overflow: visible;
+        }
+        .crm-kpi {
+            padding: 16px 17px 15px;
+            border: 1px solid #e2ebf6;
+            border-radius: 16px;
+            background: var(--pd-card);
+            box-shadow: 0 12px 28px -26px rgba(22, 62, 142, .5);
+            transition: transform .15s, box-shadow .15s, border-color .15s;
+        }
+        .crm-kpi:hover {
+            transform: translateY(-2px);
+            border-color: #c4e3f7;
+            box-shadow: 0 18px 32px -24px rgba(22, 62, 142, .55);
+        }
+        .crm-kpi::before { display: none; }
+        .crm-kpi .k-top { align-items: center; gap: 9px; margin-bottom: 11px; }
+        .crm-kpi .k-icon {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: #eaf7ff;
+            color: #0b82bd;
+            font-size: 12px;
+        }
+        .crm-kpi .k-label {
+            color: var(--pd-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .crm-kpi .k-value {
+            color: var(--pd-ink);
+            font-size: 27px;
+            font-weight: 780;
+            letter-spacing: -.045em;
+            line-height: 1.05;
+        }
+        .crm-kpi .k-value.small { font-size: 21px; }
+        .crm-kpi .k-sub {
+            margin-top: 5px;
+            color: var(--pd-muted);
+            font-size: 11.5px;
+            line-height: 1.45;
+        }
+        .crm-kpi.ok .k-icon { background: #e9f9f1; color: #12855a; }
+        .crm-kpi.warn .k-icon { background: #fff5e5; color: #b06f00; }
+        .crm-kpi.hot .k-icon { background: #fdeeee; color: #c93d3d; }
+        .k-meter {
+            display: block;
+            height: 4px;
+            margin-top: 11px;
+            border-radius: 999px;
+            background: #e9f0f8;
+            overflow: hidden;
+        }
+        .k-meter i {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #0d9ce0, #55c3ef);
+        }
+        .crm-kpi.ok .k-meter i { background: linear-gradient(90deg, #16a36a, #5ed3a3); }
+        .crm-kpi.warn .k-meter i { background: linear-gradient(90deg, #e0a01a, #f5c451); }
+        .crm-kpi.hot .k-meter i { background: linear-gradient(90deg, #e05656, #f59a9a); }
+        :root[data-theme="dark"] .crm-kpi .k-icon { background: #12344d; color: #7dd3fc; }
+        :root[data-theme="dark"] .crm-kpi.ok .k-icon { background: #12392f; color: #6ee7b7; }
+        :root[data-theme="dark"] .crm-kpi.warn .k-icon { background: #3a2c12; color: #fcd34d; }
+        :root[data-theme="dark"] .crm-kpi.hot .k-icon { background: #3a1c22; color: #fca5a5; }
+        :root[data-theme="dark"] .k-meter { background: #223449; }
+
+        /* Stage tabs */
+        .crm-library-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0 0 14px;
+            padding: 5px;
+            overflow-x: auto;
+            border: 1px solid #e2ebf6;
+            border-radius: 14px;
+            background: var(--pd-card);
+            box-shadow: 0 10px 26px -28px rgba(22, 62, 142, .45);
+        }
+        .crm-library-tabs button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex: 0 0 auto;
+            padding: 8px 13px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--pd-muted);
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s, color .15s, box-shadow .15s;
+        }
+        .crm-library-tabs button:hover { background: #f3f9ff; color: #163e8e; }
+        .crm-library-tabs button.active {
+            border: 0;
+            background: linear-gradient(180deg, #1d4fa6, #163e8e);
+            color: #fff;
+            font-weight: 650;
+            box-shadow: 0 8px 16px -10px rgba(22, 62, 142, .85);
+        }
+        .crm-library-tabs button span {
+            min-width: 20px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #eef4fb;
+            color: #5b6b82;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+        .crm-library-tabs button.active span { background: rgba(255, 255, 255, .17); color: #fff; }
+        :root[data-theme="dark"] .crm-library-tabs button:hover { background: #17324b; color: #bfe0f7; }
+        :root[data-theme="dark"] .crm-library-tabs button span { background: #1c3049; color: #9fb3cc; }
+
+        /* Workspace frame + toolbar */
+        .crm-workspace-card {
+            border-radius: 18px;
+            border-color: #e2ebf6;
+            box-shadow: 0 20px 44px -40px rgba(22, 62, 142, .55);
+        }
+        .crm-toolbar {
+            gap: 9px;
+            padding: 15px 17px;
+            border-bottom: 1px solid #e8f0f9;
+            background: var(--pd-card);
+            border-radius: 18px 18px 0 0;
+        }
         .crm-toolbar .ad-search { max-width: 360px; }
-        .crm-library-tabs { display: flex; align-items: center; gap: 7px; margin: 4px 0 0; overflow-x: auto; border-bottom: 1px solid var(--pd-line); }
-        .crm-library-tabs button { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; padding: 10px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--pd-muted); font: inherit; font-size: 13px; cursor: pointer; }
-        .crm-library-tabs button:hover, .crm-library-tabs button.active { color: #5140d8; }
-        .crm-library-tabs button.active { border-bottom-color: #6554e8; font-weight: 650; }
-        .crm-library-tabs button span { min-width: 19px; padding: 1px 6px; border-radius: 999px; background: var(--pd-page); color: var(--pd-muted); font-size: 11px; text-align: center; }
-        .crm-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; }
-        .crm-library-card { min-width: 0; padding: 15px; border: 1px solid var(--pd-line); border-radius: 11px; background: var(--pd-card); transition: border-color .15s, box-shadow .15s, transform .15s; }
-        .crm-library-card:hover { transform: translateY(-2px); border-color: #b9b0f5; box-shadow: 0 10px 24px rgb(35 30 90 / 8%); }
+        .crm-toolbar .ad-search input {
+            border-radius: 10px;
+            border-color: #dbe7f4;
+            background: #f8fbff;
+        }
+        .crm-toolbar .ad-search input:focus {
+            border-color: #7dc9ee;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(13, 156, 224, .12);
+            outline: none;
+        }
+        .crm-select {
+            border-radius: 10px;
+            border-color: #dbe7f4;
+            background-color: #f8fbff;
+        }
+        .crm-select:focus { border-color: #7dc9ee; box-shadow: 0 0 0 3px rgba(13, 156, 224, .12); }
+        .crm-viewtoggle {
+            margin-left: auto;
+            padding: 3px;
+            border-radius: 10px;
+            border-color: #dbe7f4;
+            background: #f4f9fe;
+        }
+        .crm-viewtoggle button { border-radius: 8px; font-size: 12.5px; }
+        .crm-viewtoggle button.active {
+            color: #163e8e;
+            box-shadow: 0 2px 5px rgba(22, 62, 142, .12);
+        }
+        .crm-toolbar .ad-btn.sm { border-radius: 9px; }
+
+        /* Lead cards */
+        .crm-card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            padding: 18px;
+        }
+        .crm-library-card {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            padding: 16px;
+            border: 1px solid #e4edf7;
+            border-radius: 16px;
+            background: var(--pd-card);
+            box-shadow: 0 12px 26px -28px rgba(22, 62, 142, .5);
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+        .crm-library-card:hover {
+            transform: translateY(-2px);
+            border-color: #b9ddf5;
+            box-shadow: 0 20px 36px -26px rgba(22, 62, 142, .55);
+        }
+        .crm-library-card.crm-smart::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 3px;
+            background: linear-gradient(90deg, #0d9ce0, #66c9ef 55%, transparent);
+            opacity: .55;
+            display: block;
+        }
+        .crm-library-card.crm-smart.hot { border-color: #f3cb9b; }
+        .crm-library-card.crm-smart.hot::before { background: linear-gradient(90deg, #f0a03c, #f7c76e 55%, transparent); opacity: .9; }
+        .crm-library-card.crm-smart.hot:hover { border-color: #eab062; }
         .crm-library-card-head { display: flex; align-items: center; gap: 9px; }
-        .crm-card-menu { display: grid; place-items: center; width: 30px; height: 30px; margin-left: auto; border: 1px solid var(--pd-line); border-radius: 8px; background: var(--pd-card); color: var(--pd-muted); cursor: pointer; }
-        .crm-card-menu:hover { color: #5140d8; border-color: #b9b0f5; }
-        .crm-library-name { display: block; max-width: 100%; margin-top: 14px; padding: 0; overflow: hidden; border: 0; background: transparent; color: var(--pd-ink); font-size: 15px; font-weight: 680; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
-        .crm-library-name:hover { color: #5140d8; }
-        .crm-library-company { display: block; overflow: hidden; color: var(--pd-muted); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
-        .crm-library-contact { display: grid; gap: 5px; min-height: 42px; margin-top: 13px; color: var(--pd-body); font-size: 12px; }
+        .crm-card-menu {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            margin-left: auto;
+            border: 1px solid #e2ebf6;
+            border-radius: 9px;
+            background: #f8fbff;
+            color: #7c8da4;
+            cursor: pointer;
+        }
+        .crm-card-menu:hover { border-color: #9ccfee; color: #0b7cbd; background: #f0f9ff; }
+        .crm-library-name {
+            display: block;
+            max-width: 100%;
+            margin-top: 13px;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            background: transparent;
+            color: var(--pd-ink);
+            font-size: 15.5px;
+            font-weight: 750;
+            letter-spacing: -.02em;
+            text-align: left;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .crm-library-name:hover { color: #0b7cbd; }
+        .crm-library-company {
+            display: block;
+            overflow: hidden;
+            color: var(--pd-muted);
+            font-size: 12px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .crm-library-contact {
+            display: grid;
+            gap: 5px;
+            min-height: 40px;
+            margin-top: 12px;
+            color: var(--pd-body);
+            font-size: 11.5px;
+        }
         .crm-library-contact span { display: flex; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .crm-library-contact i { width: 13px; color: var(--pd-muted); }
-        .crm-library-tags { display: flex; gap: 5px; min-height: 24px; margin-top: 9px; }
-        .crm-library-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--pd-line); }
+        .crm-library-contact i { width: 13px; color: #93a4ba; }
+        .crm-library-tags { display: flex; gap: 5px; min-height: 22px; margin-top: 8px; }
+        .crm-library-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 11px;
+            padding-top: 11px;
+            border-top: 1px solid var(--pd-line);
+        }
         .crm-library-footer div { display: grid; gap: 2px; }
         .crm-library-footer small { color: var(--pd-muted); font-size: 11px; }
-        .crm-library-footer strong { color: var(--pd-ink); font-size: 15px; }
-        .crm-library-updated { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--pd-muted); font-size: 11px; }
+        .crm-library-footer strong { color: var(--pd-ink); font-size: 15.5px; font-weight: 760; letter-spacing: -.02em; }
+        .crm-library-updated { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; color: var(--pd-muted); font-size: 10.5px; }
         .crm-library-empty { display: grid; justify-items: center; gap: 8px; padding: 52px 16px; color: var(--pd-muted); text-align: center; }
-        .crm-library-empty i { color: #6554e8; font-size: 24px; }
+        .crm-library-empty i { color: #0d9ce0; font-size: 24px; }
         .crm-library-empty strong { color: var(--pd-ink); }
-        :root[data-theme="dark"] .crm-library-tabs button.active { color: #c0b7ff; border-bottom-color: #9183ff; }
-        :root[data-theme="dark"] .crm-library-name:hover, :root[data-theme="dark"] .crm-card-menu:hover { color: #c0b7ff; }
-        @media (max-width: 1100px) { .crm-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 560px) { .crm-card-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; } .crm-toolbar .ad-search { max-width: none; } }
-        .crm-lead-card, .crm-col { border-radius: 10px; }
-        .crm-board { padding: 14px; gap: 11px; }
-        .crm-lead-card:hover { border-color: #a69bf3; }
-        .crm-stage-dot { box-shadow: none; }
-        .ad-shell:has(.crm-hero) .ad-link.active { background: #f0eeff; color: #5140d8; box-shadow: inset 3px 0 #6554e8; }
-        .ad-shell:has(.crm-hero) .ad-link.active i { border-color: #5140d8; background: #5140d8; color: #fff; }
-        :root[data-theme="dark"] .ad-shell:has(.crm-hero) .ad-link.active { background: #292448; color: #c0b7ff; }
-        :root[data-theme="dark"] .ad-shell:has(.crm-hero) .ad-link.active i { border-color: #5549a8; background: #5549a8; color: #fff; }
+        .crm-next-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin-top: 11px;
+            padding: 9px 10px;
+            border: 1px solid #d8ecfa;
+            border-left: 3px solid #0d9ce0;
+            border-radius: 9px;
+            background: #f3fbff;
+            color: #23506f;
+            font-size: 11.5px;
+            line-height: 1.45;
+        }
+        .crm-next-step i { margin-top: 2px; color: #0d8fce; font-size: 10px; }
+        :root[data-theme="dark"] .crm-next-step {
+            border-color: #1d3b55;
+            border-left-color: #0d9ce0;
+            background: #10283d;
+            color: #b8d7ec;
+        }
+        :root[data-theme="dark"] .crm-next-step i { color: #7dd3fc; }
+
+        /* Avatars */
+        .crm-avatar {
+            border-radius: 50%;
+            background: hsl(var(--h, 205) 72% 94%);
+            color: hsl(var(--h, 205) 58% 34%);
+            box-shadow: inset 0 0 0 1px hsl(var(--h, 205) 55% 84% / .65);
+            font-weight: 750;
+        }
+        .crm-avatar.sm { border-radius: 50%; }
+        .crm-avatar.lg { border-radius: 50%; }
+        :root[data-theme="dark"] .crm-avatar {
+            background: hsl(var(--h, 205) 42% 22%);
+            color: hsl(var(--h, 205) 65% 82%);
+            box-shadow: inset 0 0 0 1px hsl(var(--h, 205) 40% 34% / .8);
+        }
+
+        /* Status language */
+        .crm-badge {
+            padding: 3px 9px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: #eef4fb;
+            color: #5b6b82;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .crm-badge::before {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .crm-badge.stage-New { background: #e8f6fe; color: #0b7cbd; }
+        .crm-badge.stage-Contacted { background: #edf1ff; color: #3157c4; }
+        .crm-badge.stage-Qualified { background: #e9f9f1; color: #12855a; }
+        .crm-badge.stage-Proposal { background: #fff5e5; color: #b06f00; }
+        .crm-badge.stage-Negotiation { background: #eef0ff; color: #163e8e; }
+        .crm-badge.stage-Won { background: #e5f8ee; color: #0f7a4f; }
+        .crm-badge.stage-Lost { background: #fdeeee; color: #c93d3d; }
+        .crm-follow { border-radius: 999px; font-size: 11px; }
+        .crm-tag { border-radius: 999px; background: #f4f9fe; border-color: #e2ebf6; }
+        .crm-stage-select {
+            padding: 5px 25px 5px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 650;
+        }
+        .crm-stage-select.stage-New { border-color: #b9e2f7; background-color: #eefaff; color: #0b7cbd; }
+        .crm-stage-select.stage-Contacted { border-color: #c5cffa; background-color: #f2f4ff; color: #3157c4; }
+        .crm-stage-select.stage-Qualified { border-color: #b7e8d2; background-color: #eefbf5; color: #12855a; }
+        .crm-stage-select.stage-Proposal { border-color: #f3d6a4; background-color: #fff9ee; color: #b06f00; }
+        .crm-stage-select.stage-Negotiation { border-color: #c3cdf5; background-color: #f0f2ff; color: #163e8e; }
+        .crm-stage-select.stage-Won { border-color: #a9e5c8; background-color: #eafbf2; color: #0f7a4f; }
+        .crm-stage-select.stage-Lost { border-color: #f3c2c2; background-color: #fdf1f1; color: #c93d3d; }
+        :root[data-theme="dark"] .crm-stage-select.stage-New { background-color: #12344d; color: #7dd3fc; border-color: #1d5a7a; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Contacted { background-color: #1b2450; color: #b6c1ff; border-color: #33418a; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Qualified { background-color: #12392f; color: #6ee7b7; border-color: #1c6e54; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Proposal { background-color: #3a2c12; color: #fcd34d; border-color: #8a5a00; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Negotiation { background-color: #1c2450; color: #b6c1ff; border-color: #33418a; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Won { background-color: #12392f; color: #6ee7b7; border-color: #1c6e54; }
+        :root[data-theme="dark"] .crm-stage-select.stage-Lost { background-color: #3a1c22; color: #fca5a5; border-color: #7a3333; }
+        .crm-score { background: conic-gradient(#0d9ce0 calc(var(--score, 0) * 1%), #e9f0f8 0); }
+        .crm-score.hot { background: conic-gradient(#f0a03c calc(var(--score, 0) * 1%), #e9f0f8 0); }
+        .crm-score::after { background: var(--pd-card); }
+        :root[data-theme="dark"] .crm-score { background: conic-gradient(#38bdf8 calc(var(--score, 0) * 1%), #223449 0); }
+        :root[data-theme="dark"] .crm-score.hot { background: conic-gradient(#fbbf24 calc(var(--score, 0) * 1%), #223449 0); }
+        .crm-progress { background: #e9f0f8; }
+        .crm-progress span { background: linear-gradient(90deg, #0d9ce0, #16a36a); }
+
+        /* Pipeline board */
+        .crm-board { padding: 18px; gap: 12px; grid-auto-columns: minmax(248px, 1fr); }
+        .crm-col {
+            border: 1px solid #e4edf7;
+            border-radius: 14px;
+            background: #f6faff;
+            overflow: hidden;
+        }
+        .crm-col-head {
+            padding: 12px 13px 10px;
+            border-bottom: 1px solid #e4edf7;
+            background: #fff;
+        }
+        .crm-col-head strong {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #243b53;
+            font-size: 10.5px;
+            font-weight: 750;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .crm-col-head .count {
+            min-width: 22px;
+            border: 0;
+            border-radius: 999px;
+            background: #eef4fb;
+            color: #5b6b82;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+        .crm-col-value {
+            padding: 0 13px 11px;
+            border-bottom: 1px solid #e4edf7;
+            background: #fff;
+            color: #7c8da4;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+        .crm-col-body { padding: 10px; gap: 9px; }
+        .crm-lead-card {
+            padding: 11px 12px;
+            border: 1px solid #e4edf7;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 6px 16px -16px rgba(22, 62, 142, .5);
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+        .crm-lead-card:hover {
+            transform: translateY(-1px);
+            border-color: #b9ddf5;
+            box-shadow: 0 14px 26px -18px rgba(22, 62, 142, .55);
+        }
+        .crm-stage-dot { width: 7px; height: 7px; box-shadow: none; background: #0d9ce0; }
+        .crm-col[data-stage="Contacted"] .crm-stage-dot { background: #4f7fe0; box-shadow: none; }
+        .crm-col[data-stage="Qualified"] .crm-stage-dot { background: #0d9488; box-shadow: none; }
+        .crm-col[data-stage="Proposal"] .crm-stage-dot { background: #d97706; box-shadow: none; }
+        .crm-col[data-stage="Negotiation"] .crm-stage-dot { background: #163e8e; box-shadow: none; }
+        .crm-col[data-stage="Won"] .crm-stage-dot { background: #16a36a; box-shadow: none; }
+        .crm-col[data-stage="Lost"] .crm-stage-dot { background: #dc4c4c; box-shadow: none; }
+        .crm-empty-col {
+            border: 1px dashed #cfe0f0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .6);
+            padding: 20px 10px;
+        }
+        .crm-empty-col i { color: #7dc3e8; }
+        :root[data-theme="dark"] .crm-col { background: #0d1c2e; border-color: #1e324b; }
+        :root[data-theme="dark"] .crm-col-head,
+        :root[data-theme="dark"] .crm-col-value { background: #13263a; border-color: #1e324b; }
+        :root[data-theme="dark"] .crm-col-head .count { background: #1c3049; color: #9fb3cc; }
+        :root[data-theme="dark"] .crm-col-value { color: #8ba0b8; }
+        :root[data-theme="dark"] .crm-lead-card { background: #16283d; border-color: #22374f; }
+        :root[data-theme="dark"] .crm-empty-col { border-color: #24405c; background: rgba(15, 29, 46, .6); }
+
+        /* Table */
+        .crm-pro-table .ad-scroll { background: var(--pd-card); }
+        .crm-pro-table .ad-table thead th {
+            background: #f8fbff;
+            border-bottom: 1px solid #e4edf7;
+            color: #6b7c93;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .crm-pro-table .ad-table tbody tr { transition: background .14s; }
+        .crm-pro-table .ad-table tbody tr:hover { background: #f5faff; }
+        .crm-pro-table .crm-score { box-shadow: none; }
+        :root[data-theme="dark"] .crm-pro-table .ad-table thead th { background: #13263a; border-color: #1e324b; color: #8ba0b8; }
+        :root[data-theme="dark"] .crm-pro-table .ad-table tbody tr:hover { background: #14283d; }
+
+        /* Lead detail sheet */
+        .modal-dialog.crm-wide { max-width: 1160px; }
+        .crm-modal-summary {
+            border: 1px solid #dbeaf8;
+            border-left: 1px solid #dbeaf8;
+            border-radius: 18px;
+            background:
+                radial-gradient(520px 200px at 100% -30%, rgba(13, 156, 224, .12), transparent 70%),
+                linear-gradient(135deg, #f6fbff, #ffffff 65%);
+        }
+        .crm-modal-summary .who strong { font-size: 21px; font-weight: 780; letter-spacing: -.025em; }
+        .crm-quick a { border-radius: 10px; color: #0b7cbd; border-color: #dbe7f4; background: #fff; }
+        .crm-quick a:hover { border-color: #7dc9ee; color: #0b7cbd; background: #f3faff; }
+        .crm-tabs { padding: 4px; border-radius: 12px; background: #f2f7fc; border-color: #e2ebf6; }
+        .crm-tab { border-radius: 9px; }
+        .crm-tab.active { background: #fff; color: #163e8e; box-shadow: 0 2px 6px rgba(22, 62, 142, .12); }
+        .crm-tab.active .pill { background: #e8f6fe; color: #0b7cbd; }
+        .crm-panel { border-radius: 14px; border-color: #e2ebf6; }
+        .crm-panel-head { border-bottom: 1px solid #e8f0f9; background: #fbfdff; }
+        .modal-dialog.crm-wide .ad-btn.primary {
+            border-color: #0d9ce0;
+            background: linear-gradient(180deg, #16a8e8, #0d8fce);
+            color: #fff;
+            box-shadow: 0 10px 22px -14px rgba(13, 156, 224, .8);
+        }
+        .modal-dialog.crm-wide .ad-btn.primary:hover { border-color: #0b82bd; background: linear-gradient(180deg, #13a0dd, #0b82bd); }
+        .crm-lead-brief {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin: -2px 0 16px;
+            padding: 14px 16px;
+            border: 1px solid #d8ecfa;
+            border-left: 3px solid #0d9ce0;
+            border-radius: 12px;
+            background: #f3fbff;
+        }
+        .crm-lead-brief-ico {
+            display: grid;
+            place-items: center;
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #eaf7ff, #dff3ff);
+            color: #0b82bd;
+            font-size: 13px;
+        }
+        .crm-lead-brief-copy { flex: 1; min-width: 220px; }
+        .crm-lead-brief-copy strong {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #5b6b82;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: .11em;
+            text-transform: uppercase;
+        }
+        .crm-lead-brief-copy p { margin: 5px 0 0; color: #33475f; font-size: 12.8px; line-height: 1.55; }
+        .crm-lead-brief-score { min-width: 132px; padding-left: 14px; border-left: 1px solid #cfe6f5; }
+        .crm-lead-brief-score small {
+            display: block;
+            color: #7c8da4;
+            font-size: 9.5px;
+            font-weight: 750;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .crm-lead-brief-score b {
+            display: block;
+            margin: 2px 0 5px;
+            color: #163e8e;
+            font-size: 19px;
+            font-weight: 780;
+            letter-spacing: -.03em;
+        }
+        .crm-lead-brief-score .k-meter { margin-top: 0; background: #dcecf7; }
+        .crm-lead-brief-score .k-meter i { background: linear-gradient(90deg, #0d9ce0, #163e8e); }
+        :root[data-theme="dark"] .crm-modal-summary {
+            border-color: #1e324b;
+            background: linear-gradient(135deg, #102338, #0f1d30 65%);
+        }
+        :root[data-theme="dark"] .crm-tabs { background: #101f33; border-color: #1e324b; }
+        :root[data-theme="dark"] .crm-tab.active { background: #1a2c42; color: #bfe0f7; }
+        :root[data-theme="dark"] .crm-panel-head { background: #13263a; border-color: #1e324b; }
+        :root[data-theme="dark"] .crm-lead-brief { background: #10283d; border-color: #1e3d58; border-left-color: #0d9ce0; }
+        :root[data-theme="dark"] .crm-lead-brief-copy p { color: #b8d7ec; }
+        :root[data-theme="dark"] .crm-lead-brief-score { border-color: #1e3d58; }
+        :root[data-theme="dark"] .crm-lead-brief-score b { color: #7dd3fc; }
+
+        /* CRM-side navigation accent */
+        .ad-shell:has(.crm-pro-hero) .ad-link.active {
+            background: #e8f6fe;
+            color: #0b6fa6;
+            box-shadow: inset 3px 0 #0d9ce0;
+        }
+        .ad-shell:has(.crm-pro-hero) .ad-link.active i {
+            border-color: #0d9ce0;
+            background: #0d9ce0;
+            color: #fff;
+        }
+        :root[data-theme="dark"] .ad-shell:has(.crm-pro-hero) .ad-link.active {
+            background: #12344d;
+            color: #7dd3fc;
+        }
+        :root[data-theme="dark"] .ad-shell:has(.crm-pro-hero) .ad-link.active i {
+            border-color: #0d9ce0;
+            background: #0d9ce0;
+            color: #04121f;
+        }
+
+        /* Dark-mode surfaces */
+        :root[data-theme="dark"] .crm-hero.crm-pro-hero {
+            border-color: #1e324b;
+            background:
+                radial-gradient(720px 320px at 90% -20%, rgba(13, 156, 224, .18), transparent 66%),
+                linear-gradient(135deg, #0f1d30 0%, #10233a 58%, #0d1b2c 100%);
+            box-shadow: 0 28px 56px -46px #000;
+        }
+        :root[data-theme="dark"] .crm-pro-hero::before { opacity: .3; }
+        :root[data-theme="dark"] .crm-pro-hero h1 { color: #eaf3ff; }
+        :root[data-theme="dark"] .crm-pro-hero p { color: #9db2ca; }
+        :root[data-theme="dark"] .crm-pro-hero .crm-eyebrow {
+            border-color: #1e4a6a;
+            background: #102f45;
+            color: #7dd3fc;
+        }
+        :root[data-theme="dark"] .crm-pro-hero .crm-hero-actions .ad-btn {
+            border-color: #24405c;
+            background: #12253a;
+            color: #bfe0f7;
+        }
+        :root[data-theme="dark"] .crm-pro-hero .crm-hero-actions .ad-btn:hover { border-color: #2f6f96; background: #17324b; }
+        :root[data-theme="dark"] .crm-brief-cell,
+        :root[data-theme="dark"] .crm-kpi { border-color: #1e324b; box-shadow: 0 14px 30px -28px #000; }
+        :root[data-theme="dark"] .crm-brief-label i { background: #12344d; color: #7dd3fc; }
+        :root[data-theme="dark"] .crm-brief-cell:nth-child(2) .crm-brief-label i { background: #1b2450; color: #b6c1ff; }
+        :root[data-theme="dark"] .crm-brief-cell:nth-child(3) .crm-brief-label i { background: #3a1c22; color: #fca5a5; }
+        :root[data-theme="dark"] .crm-brief-cell:nth-child(4) .crm-brief-label i { background: #12392f; color: #6ee7b7; }
+        :root[data-theme="dark"] .crm-badge.stage-New { background: #12344d; color: #7dd3fc; }
+        :root[data-theme="dark"] .crm-badge.stage-Contacted { background: #1b2450; color: #b6c1ff; }
+        :root[data-theme="dark"] .crm-badge.stage-Qualified { background: #12392f; color: #6ee7b7; }
+        :root[data-theme="dark"] .crm-badge.stage-Proposal { background: #3a2c12; color: #fcd34d; }
+        :root[data-theme="dark"] .crm-badge.stage-Negotiation { background: #1c2450; color: #b6c1ff; }
+        :root[data-theme="dark"] .crm-badge.stage-Won { background: #12392f; color: #6ee7b7; }
+        :root[data-theme="dark"] .crm-badge.stage-Lost { background: #3a1c22; color: #fca5a5; }
+
+        @media (max-width: 1280px) {
+            .crm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .crm-briefing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1100px) {
+            .crm-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
         @media (max-width: 900px) {
-            .crm-hero { align-items: flex-start; }
-            .crm-hero-side { width: auto; min-width: 180px; }
+            .crm-hero.crm-pro-hero { flex-direction: column; padding: 22px; }
+            .crm-pro-hero .crm-hero-side { max-width: none; min-width: 0; }
+            .crm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 700px) {
+            .crm-pro-hero .crm-hero-main { padding: 0; }
+            .crm-briefing { grid-template-columns: minmax(0, 1fr); }
+            .crm-lead-brief-score { min-width: 0; padding-left: 0; border-left: 0; }
         }
         @media (max-width: 560px) {
-            .crm-hero { display: grid; }
-            .crm-hero-side { width: 100%; min-width: 0; padding: 12px 0 0; border-top: 1px solid var(--pd-line); border-left: 0; }
-            .crm-hero-actions { width: auto; }
-            .crm-hero-actions .ad-btn { flex: initial; }
+            .crm-hero.crm-pro-hero { padding: 18px; border-radius: 18px; }
+            .crm-card-grid { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+            .crm-toolbar .ad-search { max-width: none; }
             .crm-viewtoggle { margin-left: 0; }
+            .crm-kpis { grid-template-columns: minmax(0, 1fr); }
+            .crm-pro-hero .crm-hero-actions .ad-btn { flex: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .crm-kpi,
+            .crm-brief-cell,
+            .crm-lead-card,
+            .crm-library-card,
+            .crm-quick a { transition: none; }
+        }
+        /* ============================================================
+           CRM — flat professional finish
+           No gradients. No left-border accents. Flat brand blue.
+           ============================================================ */
+
+        /* Hero: flat light panel, no decoration */
+        .crm-hero.crm-pro-hero {
+            background: #f2f8fd;
+            box-shadow: none;
+        }
+        .crm-hero.crm-pro-hero::before,
+        .crm-hero.crm-pro-hero::after { display: none; }
+        .crm-pro-hero .crm-hero-side {
+            border-left: 0;
+            background: #163e8e;
+            box-shadow: none;
+        }
+        .crm-pro-hero .crm-hero-side::before,
+        .crm-pro-hero .crm-hero-side::after { display: none; }
+        .crm-pro-hero .crm-hero-side .bar i { background: #7dd3fc; }
+        .crm-pro-hero .crm-hero-actions .ad-btn {
+            background: #fff;
+            box-shadow: none;
+        }
+        .crm-pro-hero .crm-hero-actions .ad-btn.primary {
+            border-color: #0d9ce0;
+            background: #0d9ce0;
+            color: #fff;
+            box-shadow: none;
+        }
+        .crm-pro-hero .crm-hero-actions .ad-btn.primary:hover {
+            border-color: #0b82bd;
+            background: #0b82bd;
+            color: #fff;
+        }
+        :root[data-theme="dark"] .crm-hero.crm-pro-hero { background: #10233a; }
+
+        /* KPI + briefing cards: flat, border only */
+        .crm-kpi,
+        .crm-brief-cell {
+            background: #fff;
+            box-shadow: none;
+        }
+        .crm-kpi:hover,
+        .crm-brief-cell:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #b9d9f2;
+        }
+        .crm-brief-cell:first-child { border-left: 0; }
+        .k-meter { background: #e9f0f8; }
+        .k-meter i,
+        .crm-kpi .k-meter i { background: #0d9ce0; }
+        .crm-kpi.ok .k-meter i { background: #16a36a; }
+        .crm-kpi.warn .k-meter i { background: #d99a1f; }
+        .crm-kpi.hot .k-meter i { background: #d64545; }
+        :root[data-theme="dark"] .crm-kpi,
+        :root[data-theme="dark"] .crm-brief-cell { background: #141f2e; box-shadow: none; }
+        :root[data-theme="dark"] .k-meter { background: #223449; }
+
+        /* Stage tabs: flat active state */
+        .crm-library-tabs { box-shadow: none; }
+        .crm-library-tabs button.active {
+            background: #163e8e;
+            box-shadow: none;
+        }
+
+        /* Workspace + toolbar: flat */
+        .crm-workspace-card { box-shadow: none; }
+        .crm-library-card {
+            box-shadow: none;
+        }
+        .crm-library-card:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #b9d9f2;
+        }
+        .crm-library-card.crm-smart::before { display: none; }
+        .crm-library-card.crm-smart.hot { border-color: #f3cb9b; }
+
+        /* Next step: full hairline box, no side accent */
+        .crm-next-step {
+            border: 1px solid #d8ecfa;
+            background: #f3fbff;
+            color: #23506f;
+        }
+        :root[data-theme="dark"] .crm-next-step {
+            border: 1px solid #1d3b55;
+            border-left: 1px solid #1d3b55;
+            background: #10283d;
+        }
+
+        /* Score: flat badge, no ring gradient */
+        .crm-score,
+        .crm-score.hot,
+        :root[data-theme="dark"] .crm-score,
+        :root[data-theme="dark"] .crm-score.hot {
+            background: #eaf7ff;
+            border: 1px solid #cfe9fa;
+            color: #0b6fa6;
+            box-shadow: none;
+        }
+        .crm-score.hot {
+            background: #fff6e8;
+            border-color: #f3dcb8;
+            color: #b06f00;
+        }
+        .crm-score::after { display: none; }
+        :root[data-theme="dark"] .crm-score {
+            background: #12344d;
+            border-color: #1d5a7a;
+            color: #7dd3fc;
+        }
+        :root[data-theme="dark"] .crm-score.hot {
+            background: #3a2c12;
+            border-color: #8a5a00;
+            color: #fcd34d;
+        }
+        .crm-progress { background: #e9f0f8; }
+        .crm-progress span { background: #0d9ce0; }
+
+        /* Pipeline board: flat */
+        .crm-lead-card { box-shadow: none; }
+        .crm-lead-card:hover { transform: none; box-shadow: none; }
+
+        /* Lead modal: flat surfaces, no side accents */
+        .crm-modal-summary {
+            border: 1px solid #dbeaf8;
+            background: #f2f8fd;
+        }
+        :root[data-theme="dark"] .crm-modal-summary {
+            border: 1px solid #1e324b;
+            background: #102338;
+        }
+        .crm-lead-brief {
+            border: 1px solid #d8ecfa;
+            background: #f3fbff;
+        }
+        :root[data-theme="dark"] .crm-lead-brief {
+            border: 1px solid #1e3d58;
+            border-left: 1px solid #1e3d58;
+            background: #10283d;
+        }
+        .crm-lead-brief-ico {
+            background: #eaf7ff;
+            border: 1px solid #d8ecfa;
+            box-shadow: none;
+        }
+        .crm-lead-brief-score {
+            border-left: 0;
+            padding-left: 0;
+        }
+        .crm-lead-brief-score .k-meter i { background: #0d9ce0; }
+        .modal-dialog.crm-wide .ad-btn.primary {
+            background: #0d9ce0;
+            border-color: #0d9ce0;
+            box-shadow: none;
+        }
+        .modal-dialog.crm-wide .ad-btn.primary:hover {
+            background: #0b82bd;
+            border-color: #0b82bd;
+        }
+
+        /* Sidebar active state inside CRM: no inset left bar */
+        .ad-shell:has(.crm-pro-hero) .ad-link.active {
+            box-shadow: none;
+        }
+        .ad-shell:has(.crm-pro-hero) .ad-link.active i {
+            box-shadow: none;
+        }
+
+        /* Gentle flat depth only (no heavy shadows) */
+        .crm-kpis .crm-kpi,
+        .crm-briefing .crm-brief-cell,
+        .crm-library-card,
+        .crm-lead-card,
+        .crm-workspace-card {
+            box-shadow: 0 1px 2px rgba(22, 62, 142, .05);
+        }
+        /* ============================================================
+           Whole admin — flat professional system
+           Dashboard, Projects, Blogs, Inbox, Services,
+           Testimonials, Settings, modals: one calm blue system.
+           No gradients. No left-border accents. Flat surfaces.
+           ============================================================ */
+        :root {
+            --pd-shadow: 0 1px 2px rgba(22, 62, 142, .06);
+            --pd-line: #e2ebf6;
+            --pd-table-head: #f8fbff;
+            --pd-row-hover: #f5faff;
+            --pd-icon-bg: #eaf7ff;
+            --pd-icon-color: #0b82bd;
+        }
+        :root[data-theme="dark"] {
+            --pd-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+            --pd-line: #22374f;
+            --pd-table-head: #13263a;
+            --pd-row-hover: #14283d;
+            --pd-icon-bg: #12344d;
+            --pd-icon-color: #7dd3fc;
+        }
+
+        /* Top bar + shell */
+        .ad-topbar { box-shadow: none; border-bottom: 1px solid var(--pd-line); }
+        .ad-sidebar { box-shadow: none; }
+        .ad-content { padding-top: 30px; }
+        .theme-toggle { border-radius: 9px; box-shadow: none; }
+        .theme-toggle:hover { border-color: #9ccfee; color: #0b82bd; background: #f3faff; }
+
+        /* Sidebar navigation: flat, no side bar */
+        .ad-link { border-radius: 9px; transition: background-color .15s, color .15s; }
+        .ad-link:hover { transform: none; background: #f3f9ff; color: #163e8e; }
+        .ad-link i { border-radius: 9px; box-shadow: none; }
+        .ad-link.active {
+            background: #eaf7ff;
+            color: #0b6fa6;
+            font-weight: 650;
+            box-shadow: none;
+        }
+        .ad-link.active i {
+            border-color: #0d9ce0;
+            background: #0d9ce0;
+            color: #fff;
+        }
+        :root[data-theme="dark"] .ad-link.active { background: #12344d; color: #7dd3fc; box-shadow: none; }
+        :root[data-theme="dark"] .ad-link.active i { border-color: #0d9ce0; background: #0d9ce0; color: #fff; }
+        :root[data-theme="dark"] .ad-link:hover { background: #13263a; color: #bfe0f7; }
+        .ad-shell:has(.crm-pro-hero) .ad-link.active { box-shadow: none; }
+
+        /* Page headers (Dashboard / Projects / Blogs / Inbox / Services…) */
+        .ad-head { margin-bottom: 20px; align-items: center; }
+        .ad-head h1 { font-size: clamp(24px, 2vw, 30px); font-weight: 780; letter-spacing: -.035em; color: var(--pd-ink); }
+        .ad-head p { margin-top: 5px; font-size: 13.5px; color: var(--pd-muted); }
+
+        /* Buttons: flat site blue */
+        .ad-btn {
+            border-radius: 9px;
+            border-color: #dbe7f4;
+            background: #fff;
+            color: #163e8e;
+            font-weight: 600;
+            box-shadow: none;
+        }
+        .ad-btn:hover { border-color: #9ccfee; background: #f6fbff; color: #0b7cbd; }
+        .ad-btn.primary {
+            border-color: #0d9ce0;
+            background: #0d9ce0;
+            color: #fff;
+            box-shadow: none;
+        }
+        .ad-btn.primary:hover { border-color: #0b82bd; background: #0b82bd; color: #fff; }
+        .ad-btn.sm { border-radius: 8px; }
+        .ad-btn:active { transform: none; }
+        :root[data-theme="dark"] .ad-btn { background: #16283d; border-color: #24405c; color: #bfe0f7; }
+        :root[data-theme="dark"] .ad-btn:hover { background: #1a3049; border-color: #2f6f96; color: #7dd3fc; }
+        :root[data-theme="dark"] .ad-btn.primary { background: #0d9ce0; border-color: #0d9ce0; color: #fff; }
+        :root[data-theme="dark"] .ad-btn.primary:hover { background: #0b82bd; border-color: #0b82bd; }
+        .modal-dialog .ad-btn.primary,
+        .modal-dialog.crm-wide .ad-btn.primary { background: #0d9ce0; border-color: #0d9ce0; box-shadow: none; }
+        .modal-dialog .ad-btn.primary:hover,
+        .modal-dialog.crm-wide .ad-btn.primary:hover { background: #0b82bd; border-color: #0b82bd; }
+
+        /* Cards */
+        .ad-card {
+            border: 1px solid var(--pd-line);
+            border-radius: 14px;
+            background: var(--pd-card);
+            box-shadow: 0 1px 2px rgba(22, 62, 142, .05);
+        }
+        .ad-card-pad { padding: 20px 22px; }
+        .ad-card h2 { font-size: 16px; font-weight: 720; letter-spacing: -.015em; }
+
+        /* Dashboard stat cards */
+        .ad-stats { gap: 12px; }
+        .ad-stat { padding: 18px 20px; border-radius: 14px; }
+        .ad-stat small {
+            margin-bottom: 6px;
+            color: var(--pd-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+        .ad-stat b { font-size: 30px; font-weight: 780; letter-spacing: -.04em; color: var(--pd-ink); }
+        .ad-stat i {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 11px;
+            background: #eaf7ff;
+            color: #0b82bd;
+            font-size: 16px;
+        }
+        .ad-stat.ok i { background: #e9f9f1; color: #12855a; }
+        .ad-stat.warn i { background: #fff5e5; color: #b06f00; }
+        :root[data-theme="dark"] .ad-stat i { background: #12344d; color: #7dd3fc; }
+        :root[data-theme="dark"] .ad-stat.ok i { background: #12392f; color: #6ee7b7; }
+        :root[data-theme="dark"] .ad-stat.warn i { background: #3a2c12; color: #fcd34d; }
+
+        /* Dashboard lists + quick actions */
+        .ad-list li { padding: 11px 2px; }
+        .ad-list li:hover { background: transparent; }
+        .ad-actions { gap: 8px; }
+        .ad-actions .ad-btn { justify-content: flex-start; padding: 11px 14px; font-size: 13.5px; }
+        .ad-actions .ad-btn.primary { justify-content: center; }
+        .ad-thumb { border-radius: 8px; border-color: var(--pd-line); }
+
+        /* Toolbars, search, tables (Projects / Blogs / Services / Inbox) */
+        .ad-toolbar { padding: 14px 18px; border-bottom: 1px solid var(--pd-line); }
+        .ad-search input {
+            border-radius: 9px;
+            border-color: #dbe7f4;
+            background: #f8fbff;
+        }
+        .ad-search input:focus {
+            border-color: #7dc9ee;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(13, 156, 224, .12);
+            outline: none;
+        }
+        :root[data-theme="dark"] .ad-search input { background: #101a28; border-color: #24405c; }
+        .ad-table th {
+            background: #f8fbff;
+            border-bottom: 1px solid var(--pd-line);
+            color: #6b7c93;
+            font-size: 10.5px;
+            font-weight: 750;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+        .ad-table td { padding: 13px 18px; color: var(--pd-body); }
+        .ad-table tbody tr:hover { background: #f5faff; }
+        :root[data-theme="dark"] .ad-table th { background: #13263a; color: #8ba0b8; }
+        :root[data-theme="dark"] .ad-table tbody tr:hover { background: #14283d; }
+        .table { --bs-table-border-color: var(--pd-line); --bs-table-hover-bg: #f5faff; }
+        .table thead th {
+            background: #f8fbff;
+            border-bottom: 1px solid var(--pd-line);
+            color: #6b7c93;
+            font-size: 10.5px;
+            font-weight: 750;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+        :root[data-theme="dark"] .table thead th { background: #13263a; color: #8ba0b8; }
+        .ad-status { background: #e9f9f1; color: #12855a; font-size: 11.5px; font-weight: 650; }
+        .ad-status.pending { background: #fff5e5; color: #b06f00; }
+        :root[data-theme="dark"] .ad-status { background: #12392f; color: #6ee7b7; }
+        :root[data-theme="dark"] .ad-status.pending { background: #3a2c12; color: #fcd34d; }
+        .ad-empty i { border-radius: 12px; background: #eaf7ff; color: #0b82bd; }
+
+        /* Switches */
+        .ad-switch span { background: #cbd9e8; }
+        .ad-switch input:checked + span { background: #0d9ce0; }
+        :root[data-theme="dark"] .ad-switch span { background: #2a4059; }
+
+        /* Modal + forms */
+        .modal-content {
+            border: 1px solid var(--pd-line);
+            border-radius: 14px;
+            box-shadow: 0 24px 48px -32px rgba(15, 27, 45, .45);
+        }
+        .modal-header { padding: 16px 22px; background: var(--pd-card); border-bottom: 1px solid var(--pd-line); border-radius: 14px 14px 0 0; }
+        .modal-title { font-size: 17px; font-weight: 720; letter-spacing: -.015em; }
+        .modal-body { padding: 20px 22px; background: #f7fbfe; }
+        :root[data-theme="dark"] .modal-body { background: #0d1421; }
+        .ad-group {
+            border: 1px solid var(--pd-line);
+            border-radius: 12px;
+            background: var(--pd-raised);
+            padding: 18px;
+        }
+        .ad-group h3 { font-size: 14.5px; font-weight: 720; }
+        .form-control,
+        .form-select,
+        .ad-group .form-control,
+        .ad-group .form-select {
+            border-radius: 9px;
+            border-color: #dbe7f4;
+            background-color: #fff;
+            color: var(--pd-ink);
+        }
+        :root[data-theme="dark"] .form-control,
+        :root[data-theme="dark"] .form-select,
+        :root[data-theme="dark"] .ad-group .form-control,
+        :root[data-theme="dark"] .ad-group .form-select { background-color: #101a28; border-color: #24405c; }
+        .form-control:focus,
+        .form-select:focus,
+        .ad-group .form-control:focus,
+        .ad-group .form-select:focus {
+            border-color: #7dc9ee;
+            box-shadow: 0 0 0 3px rgba(13, 156, 224, .12);
+            outline: none;
+        }
+        .ad-form-foot {
+            background: var(--pd-card);
+            border-top: 1px solid var(--pd-line);
+            border-radius: 0 0 14px 14px;
+        }
+        .tag-container { border-radius: 9px; border-color: #dbe7f4; background: #fff; }
+        :root[data-theme="dark"] .tag-container { background: #101a28; border-color: #24405c; }
+        .tag-container:focus-within { border-color: #7dc9ee; box-shadow: 0 0 0 3px rgba(13, 156, 224, .12); }
+        .tag-item { background: #eaf7ff; color: #0b6fa6; border-radius: 999px; }
+        .tag-item .remove-tag:hover { background: #0d9ce0; }
+        .form-check-input:checked { background-color: #0d9ce0; border-color: #0d9ce0; }
+        .loading-spinner .spinner-border { color: #0d9ce0 !important; }
+
+        /* Toast */
+        .toast-notification {
+            border-radius: 10px;
+            background: #12855a;
+            box-shadow: 0 12px 28px -18px rgba(15, 27, 45, .5);
+        }
+        .toast-notification.error { background: #c0392b; }
+
+        /* Mobile section tabs */
+        .ad-tabs .ad-link.active { box-shadow: none; background: #eaf7ff; color: #0b6fa6; }
+        :root[data-theme="dark"] .ad-tabs .ad-link.active { background: #12344d; color: #7dd3fc; }
+
+        @media (max-width: 767px) {
+            .ad-content { padding: 22px 16px; }
+            .ad-head h1 { font-size: 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ad-link, .ad-btn, .ad-card, .ad-stat { transition: none; }
+        }
+
+        /* Enterprise CRM system: shared surfaces, navigation, forms, and data density. */
+        :root {
+            --pd-ink: #182230;
+            --pd-body: #475467;
+            --pd-muted: #667085;
+            --pd-line: #e4e7ec;
+            --pd-page: #f7f8fa;
+            --pd-card: #fff;
+            --pd-raised: #fff;
+            --pd-table-head: #f9fafb;
+            --pd-row-hover: #f7f9fc;
+            --pd-input: #fff;
+            --pd-accent: #3659d9;
+            --pd-accent-dark: #2948bd;
+            --pd-accent-soft: #eef2ff;
+            --pd-shadow: 0 1px 2px rgb(16 24 40 / 4%);
+            --ad-topbar: 60px;
+            --ad-sidebar: 248px;
+        }
+        :root[data-theme="dark"] {
+            --pd-ink: #edf1f7;
+            --pd-body: #c3cbd7;
+            --pd-muted: #929daf;
+            --pd-line: #293343;
+            --pd-page: #111722;
+            --pd-card: #171f2b;
+            --pd-raised: #1b2533;
+            --pd-table-head: #1b2533;
+            --pd-row-hover: #1c2838;
+            --pd-input: #111a26;
+            --pd-accent: #8298ff;
+            --pd-accent-dark: #a9b7ff;
+            --pd-accent-soft: #252d49;
+            --pd-shadow: 0 1px 2px rgb(0 0 0 / 16%);
+        }
+        body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        .ad-topbar { height: var(--ad-topbar); padding: 0 22px; box-shadow: 0 1px 2px rgb(16 24 40 / 3%); }
+        .ad-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .ad-brand > a { display: inline-flex; align-items: center; }
+        .ad-topbar img { height: 36px; }
+        .sidebar-toggle { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--pd-muted); cursor: pointer; }
+        .sidebar-toggle:hover { border-color: var(--pd-line); background: var(--pd-page); color: var(--pd-ink); }
+        .ad-user { gap: 10px; font-size: 13px; }
+        .ad-sidebar { z-index: 20; padding: 16px 12px; background: var(--pd-card); }
+        .ad-nav { gap: 2px; }
+        .ad-nav-label { margin: 18px 10px 6px; color: var(--pd-muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .ad-nav li:first-child.ad-nav-label { margin-top: 6px; }
+        .ad-link { min-height: 38px; gap: 11px; padding: 6px 10px; border-radius: 7px; color: var(--pd-body); font-size: 13px; font-weight: 550; }
+        .ad-link i { flex-basis: 20px; width: 20px; height: 20px; border: 0; border-radius: 0; background: transparent; color: var(--pd-muted); font-size: 14px; }
+        .ad-link:hover { transform: none; background: var(--pd-page); color: var(--pd-ink); }
+        .ad-link.active { background: var(--pd-accent-soft); color: var(--pd-accent-dark); font-weight: 650; box-shadow: inset 2px 0 var(--pd-accent); }
+        .ad-link.active i { border: 0; background: transparent; color: var(--pd-accent); }
+        .ad-nav-sep { margin: 12px 8px; }
+        .ad-shell.sidebar-collapsed { --ad-sidebar: 72px; }
+        .sidebar-collapsed .ad-sidebar { padding-inline: 9px; }
+        .sidebar-collapsed .ad-nav-label { height: 1px; margin: 8px 5px; overflow: hidden; font-size: 0; background: var(--pd-line); }
+        .sidebar-collapsed .ad-link { justify-content: center; padding-inline: 6px; font-size: 0; }
+        .sidebar-collapsed .ad-link i { flex-basis: 22px; width: 22px; font-size: 15px; }
+        .sidebar-collapsed .ad-nav-sep { margin: 10px 4px; }
+        .ad-content { padding: 28px clamp(20px, 3vw, 38px); }
+        #content-area { max-width: 1440px; }
+        .ad-head { align-items: center; margin-bottom: 20px; }
+        .ad-head h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 680; letter-spacing: -.025em; }
+        .ad-head p { margin-top: 5px; font-size: 13px; }
+        .ad-eyebrow { display: block; margin-bottom: 5px; color: var(--pd-muted); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+        .ad-btn { min-height: 36px; padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; box-shadow: none !important; }
+        .ad-btn.primary { background: #3659d9; border-color: #3659d9; }
+        .ad-btn.primary:hover { background: #2948bd; border-color: #2948bd; }
+        :root[data-theme="dark"] .ad-btn.primary { background: #536fef; border-color: #536fef; }
+        .ad-card { border-radius: 9px; box-shadow: 0 1px 2px rgb(16 24 40 / 4%); }
+        .ad-card-pad { padding: 18px; }
+        .ad-card h2 { margin-bottom: 10px; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+        .ad-stats { gap: 10px; }
+        .ad-stat { gap: 10px; padding: 14px 15px; border-radius: 9px; box-shadow: none; }
+        .ad-stat small { margin-bottom: 6px; font-size: 11px; font-weight: 600; }
+        .ad-stat b { font-size: 23px; letter-spacing: -.025em; }
+        .ad-stat i { width: 34px; height: 34px; border-radius: 8px; font-size: 14px; }
+        .ad-dash-grid { gap: 12px; margin-top: 12px; }
+        .ad-search input, .crm-select, .form-control, .form-select { min-height: 36px; border-radius: 7px; border-color: var(--pd-line); font-size: 13px; }
+        .ad-search input { padding-block: 8px; }
+        .ad-toolbar, .crm-toolbar { gap: 8px; padding: 12px 14px; }
+        .ad-count { font-size: 12px; }
+        .ad-table { font-size: 13px; }
+        .ad-table th { padding: 10px 14px; font-size: 10px; letter-spacing: .06em; }
+        .ad-table td { padding: 11px 14px; }
+        .ad-table tbody tr { transition: background-color .12s; }
+        .ad-list li { padding: 10px 0; }
+        .ad-status, .crm-badge { border-radius: 5px; }
+        .crm-badge { padding: 3px 7px; font-size: 10px; letter-spacing: .025em; }
+        .crm-hero.crm-pro-hero {
+            gap: 18px; margin-bottom: 14px; padding: 20px 22px;
+            border: 1px solid var(--pd-line); border-radius: 10px;
+            background: var(--pd-card) !important; box-shadow: none;
+        }
+        .crm-hero.crm-pro-hero::before, .crm-pro-hero .crm-hero-side::before, .crm-pro-hero .crm-hero-side::after { display: none; }
+        .crm-pro-hero .crm-hero-main { padding: 0; }
+        .crm-pro-hero .crm-eyebrow { margin-bottom: 8px; padding: 0; border: 0; background: transparent; color: var(--pd-muted); font-size: 10px; letter-spacing: .08em; }
+        .crm-eyebrow-dot { width: 6px; height: 6px; box-shadow: none; background: #12a36d; }
+        .crm-pro-hero h1 { color: var(--pd-ink); font-size: 25px; font-weight: 680; line-height: 1.2; letter-spacing: -.03em; }
+        .crm-pro-hero h1 .crm-title-accent { color: var(--pd-ink); }
+        .crm-pro-hero p { margin-top: 5px; color: var(--pd-muted); font-size: 12.5px; }
+        .crm-pro-hero .crm-hero-actions { margin-top: 12px; }
+        .crm-pro-hero .crm-hero-actions .ad-btn { min-height: 34px; border-radius: 7px; box-shadow: none; }
+        .crm-pro-hero .crm-hero-actions .ad-btn.primary { background: #3659d9; border-color: #3659d9; }
+        .crm-pro-hero .crm-hero-actions .ad-btn.primary:hover { background: #2948bd; border-color: #2948bd; }
+        .crm-pro-hero .crm-hero-side { min-width: 205px; max-width: 245px; padding: 14px 16px; border: 1px solid var(--pd-line); border-radius: 8px; background: #f9fafb; box-shadow: none; }
+        .crm-pro-hero .crm-hero-side small { color: var(--pd-muted); font-size: 9px; letter-spacing: .08em; }
+        .crm-pro-hero .crm-hero-side small i { color: #667085; }
+        .crm-pro-hero .crm-hero-side b { margin: 6px 0 3px; color: var(--pd-ink); font-size: 23px; font-weight: 680; letter-spacing: -.025em; }
+        .crm-pro-hero .crm-hero-side span { color: var(--pd-muted); font-size: 10.5px; }
+        .crm-pro-hero .crm-hero-side .bar { margin-top: 9px; background: #e4e7ec; }
+        .crm-pro-hero .crm-hero-side .bar i { background: #3659d9; }
+        .crm-briefing { gap: 0; border: 1px solid var(--pd-line); border-radius: 9px; background: var(--pd-card); }
+        .crm-brief-cell, .crm-brief-cell:first-child { padding: 12px 14px; border: 0; border-right: 1px solid var(--pd-line); border-radius: 0; background: transparent; box-shadow: none; }
+        .crm-brief-cell:last-child { border-right: 0; }
+        .crm-brief-cell:hover { transform: none; border-color: var(--pd-line); box-shadow: none; }
+        .crm-brief-label { gap: 7px; font-size: 9px; letter-spacing: .07em; }
+        .crm-brief-label i { width: 22px; height: 22px; border-radius: 6px; background: var(--pd-page) !important; color: var(--pd-muted) !important; }
+        .crm-brief-value { margin-top: 7px; font-size: 17px; font-weight: 650; }
+        .crm-brief-sub { font-size: 10.5px; }
+        .crm-brief-link { color: var(--pd-accent); font-size: 10.5px; }
+        .crm-kpis { gap: 10px; margin-bottom: 12px; }
+        .crm-kpi { padding: 13px 14px 12px; border: 1px solid var(--pd-line); border-radius: 9px; box-shadow: none; }
+        .crm-kpi:hover { transform: none; border-color: #c7d2fe; box-shadow: var(--pd-shadow); }
+        .crm-kpi .k-icon { width: 28px; height: 28px; border-radius: 7px; background: var(--pd-page) !important; color: var(--pd-muted) !important; }
+        .crm-kpi .k-label { font-size: 9px; letter-spacing: .07em; }
+        .crm-kpi .k-value { font-size: 23px; font-weight: 680; }
+        .crm-kpi .k-sub { font-size: 10.5px; }
+        .crm-kpi .k-meter { height: 2px; margin-top: 9px; background: var(--pd-line); }
+        .crm-kpi .k-meter i { background: #3659d9 !important; }
+        .crm-library-tabs { gap: 2px; margin-top: 8px; border-color: var(--pd-line); }
+        .crm-library-tabs button { padding: 9px 10px; border-bottom-width: 2px; font-size: 12px; }
+        .crm-library-tabs button.active { color: var(--pd-accent-dark); border-bottom-color: var(--pd-accent); }
+        .crm-library-tabs button span { background: var(--pd-page); font-size: 10px; }
+        .crm-workspace-card { margin-top: 12px !important; border-radius: 9px; box-shadow: none; }
+        .crm-toolbar { min-height: 54px; }
+        .crm-viewtoggle { padding: 2px; border-radius: 7px; background: var(--pd-page); }
+        .crm-viewtoggle button { padding: 6px 8px; border-radius: 5px; font-size: 11.5px; }
+        .crm-viewtoggle button.active { color: var(--pd-ink); box-shadow: 0 1px 2px rgb(16 24 40 / 10%); }
+        .crm-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+        .crm-library-card { padding: 13px; border-radius: 8px; box-shadow: none; }
+        .crm-library-card:hover { transform: none; border-color: #b8c5f6; box-shadow: 0 2px 8px rgb(16 24 40 / 6%); }
+        .crm-library-name { margin-top: 11px; font-size: 13px; font-weight: 650; }
+        .crm-library-company, .crm-library-contact { font-size: 11.5px; }
+        .crm-next-step { border-radius: 6px; background: #f8faff; color: #475467; }
+        :root[data-theme="dark"] .crm-next-step { background: #1a2534; }
+        .crm-library-footer { margin-top: 8px; padding-top: 8px; }
+        .crm-library-footer strong { font-size: 13px; font-weight: 650; }
+        .crm-library-updated { font-size: 10px; }
+        .crm-score { box-shadow: none; }
+        .crm-board { gap: 9px; padding: 12px; }
+        .crm-col { border: 1px solid var(--pd-line); border-radius: 8px; background: var(--pd-page); }
+        .crm-col-head, .crm-col-value { border-color: var(--pd-line); background: transparent; }
+        .crm-col-head strong { color: var(--pd-body); font-size: 10px; }
+        .crm-lead-card { border-radius: 7px; box-shadow: none; }
+        .crm-lead-card:hover { transform: none; box-shadow: 0 2px 8px rgb(16 24 40 / 6%); }
+        .crm-detail-grid { gap: 12px; }
+        .crm-modal-summary { margin-bottom: 12px; padding: 13px 15px; border-radius: 8px; background: var(--pd-page); }
+        .crm-modal-summary .who strong { font-size: 17px; font-weight: 650; }
+        .crm-tabs { gap: 2px; padding: 2px; border-radius: 7px; background: var(--pd-page); }
+        .crm-tab { padding: 7px 9px; border-radius: 5px; font-size: 11.5px; }
+        .crm-tab.active { box-shadow: 0 1px 2px rgb(16 24 40 / 10%); }
+        .crm-panel { border-radius: 8px; }
+        .crm-panel-head { padding: 10px 12px; }
+        .crm-panel-head h3 { font-size: 13px; }
+        .crm-panel-body { padding: 13px; }
+        .crm-note { border-radius: 7px; }
+        .modal-content { border-radius: 10px; box-shadow: 0 12px 34px rgb(16 24 40 / 18%); }
+        .modal-header { padding: 14px 18px; border-radius: 10px 10px 0 0; }
+        .modal-body { padding: 16px 18px; background: var(--pd-card); }
+        .ad-group { padding: 14px; border-radius: 8px; }
+        .ad-group h3 { font-size: 13px; }
+        .toast-notification { border-radius: 8px; box-shadow: 0 4px 14px rgb(16 24 40 / 16%); }
+        .crm-dashboard-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .crm-dashboard-kpis .ad-stat { min-height: 88px; }
+        .crm-kpi-note { display: block; margin-top: 4px; color: var(--pd-muted); font-size: 10px; }
+        .crm-dashboard-kpis .crm-kpi-currency { font-size: 17px; }
+        .crm-dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+        .crm-dashboard-panel { min-width: 0; }
+        .crm-dashboard-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .crm-dashboard-panel-head h2 { margin: 0; font-size: 14px; font-weight: 650; }
+        .crm-dashboard-panel-head p { margin: 3px 0 0; color: var(--pd-muted); font-size: 11px; }
+        .crm-live-label { display: inline-flex; align-items: center; gap: 6px; color: var(--pd-muted); font-size: 10px; }
+        .crm-live-label i { width: 6px; height: 6px; border-radius: 50%; background: #12a36d; }
+        .crm-dashboard-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+        .crm-dashboard-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 0; border-top: 1px solid var(--pd-line); }
+        .crm-dashboard-row-icon { display: grid; flex: 0 0 28px; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--pd-page); color: var(--pd-muted); font-size: 11px; }
+        .crm-dashboard-row-icon.overdue { background: var(--pd-danger-soft); color: var(--pd-danger); }
+        .crm-dashboard-row-copy { flex: 1; min-width: 0; }
+        .crm-dashboard-row-copy strong, .crm-dashboard-row-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .crm-dashboard-row-copy strong { color: var(--pd-ink); font-size: 11.5px; font-weight: 600; }
+        .crm-dashboard-row-copy small { margin-top: 2px; color: var(--pd-muted); font-size: 10px; }
+        .crm-dashboard-row .ad-btn { min-height: 28px; padding: 4px 8px; }
+        .crm-dashboard-empty { padding: 24px 8px; color: var(--pd-muted); font-size: 11.5px; text-align: center; }
+        .crm-dashboard-leads, .crm-website-overview { margin-top: 12px; }
+        .crm-website-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 22px; }
+        .crm-website-subhead { display: flex; justify-content: space-between; gap: 8px; margin: 4px 0; color: var(--pd-muted); font-size: 10px; }
+        .crm-website-subhead strong { color: var(--pd-ink); font-size: 11px; font-weight: 650; }
+        .crm-website-overview .crm-content-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px; }
+        .crm-website-overview .crm-content-links .ad-btn { justify-content: flex-start; padding: 8px 9px; background: var(--pd-page); font-size: 11px; }
+        .crm-website-overview .crm-content-links .ad-btn strong { margin-left: auto; color: var(--pd-muted); font-weight: 600; }
+        :root[data-theme="dark"] .crm-pro-hero .crm-hero-side { background: var(--pd-raised); }
+        @media (max-width: 1000px) {
+            .crm-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .crm-pro-hero { flex-wrap: wrap; }
+            .crm-pro-hero .crm-hero-side { flex: 1 1 180px; }
+        }
+        @media (max-width: 767px) {
+            .sidebar-toggle { display: none; }
+            .ad-topbar { height: 56px; }
+            .ad-shell { --ad-sidebar: 0px; }
+            .ad-content { padding: 18px 14px; }
+            .ad-tabs { gap: 4px; padding: 7px 12px; }
+            .ad-tabs .ad-link { min-height: 34px; padding: 6px 10px; border-radius: 6px; font-size: 12px; }
+            .ad-tabs .ad-link i { flex-basis: auto; width: auto; height: auto; }
+            .crm-dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .crm-dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+            .crm-website-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+            .crm-briefing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .crm-brief-cell:nth-child(2) { border-right: 0; }
+            .crm-brief-cell:nth-child(n+3) { border-top: 1px solid var(--pd-line); }
+            .crm-library-tabs { margin-inline: -2px; }
+        }
+        @media (max-width: 480px) {
+            .crm-card-grid { grid-template-columns: minmax(0, 1fr); }
+            .crm-dashboard-kpis { gap: 7px; }
+            .crm-dashboard-kpis .ad-stat { padding: 11px; }
+            .crm-dashboard-kpis .ad-stat b { font-size: 20px; }
+            .crm-pro-hero { padding: 15px; }
+            .crm-pro-hero .crm-hero-side { min-width: 100%; max-width: none; }
+            .crm-toolbar .ad-search { max-width: none; flex-basis: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+
+        /* Leads CRM, styled to match the compact reference workspace. */
+        .crm-page-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 2px 0 12px; }
+        .crm-page-head h1 { margin: 0; color: var(--pd-ink); font-size: 22px; font-weight: 650; letter-spacing: -.025em; }
+        .crm-page-head p { margin: 4px 0 0; color: var(--pd-muted); font-size: 12px; }
+        .crm-page-actions { display: flex; align-items: center; gap: 7px; }
+        .crm-page-actions .ad-btn { min-height: 33px; padding: 7px 11px; font-size: 11.5px; }
+        .crm-page-actions .ad-btn.primary { background: #182230; border-color: #182230; }
+        .crm-library-tabs { display: flex; align-items: center; gap: 3px; margin: 0; padding: 0; border-bottom: 1px solid var(--pd-line); }
+        .crm-library-tabs button { position: relative; padding: 9px 12px; border-bottom: 2px solid transparent; color: var(--pd-muted); font-size: 11.5px; }
+        .crm-library-tabs button.active { border-bottom-color: var(--pd-ink); color: var(--pd-ink); font-weight: 650; }
+        .crm-library-tabs button span { display: none; }
+        .crm-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0 0 12px; overflow: hidden; border: 1px solid var(--pd-line); border-top: 0; border-radius: 0 0 8px 8px; background: var(--pd-card); }
+        .crm-kpi { min-width: 0; padding: 12px 14px 10px; border: 0; border-right: 1px solid var(--pd-line); border-radius: 0; background: transparent; box-shadow: none; }
+        .crm-kpi:last-child { border-right: 0; }
+        .crm-kpi:hover { transform: none; border-color: var(--pd-line); box-shadow: none; }
+        .crm-kpi .k-top { margin-bottom: 6px; }
+        .crm-kpi .k-icon { display: none; }
+        .crm-kpi .k-label { font-size: 9.5px; font-weight: 600; letter-spacing: .015em; text-transform: none; }
+        .crm-kpi .k-value, .crm-kpi .k-value.small { display: block; overflow: hidden; font-size: 21px; font-weight: 620; line-height: 1.2; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
+        .crm-kpi .k-sub { min-height: 14px; margin-top: 3px; font-size: 9.5px; }
+        .crm-kpi .k-meter { height: 2px; margin-top: 8px; background: var(--pd-line); }
+        .crm-kpi .k-meter i { background: #3659d9 !important; }
+        .crm-insights-disclosure { margin: 0 0 11px; }
+        .crm-insights-disclosure summary { display: flex; align-items: center; gap: 7px; width: fit-content; padding: 4px 0; color: var(--pd-muted); font-size: 10.5px; font-weight: 550; cursor: pointer; list-style: none; }
+        .crm-insights-disclosure summary::-webkit-details-marker { display: none; }
+        .crm-insights-disclosure summary > i:first-child { color: var(--pd-muted); }
+        .crm-insights-disclosure .disclosure-chevron { margin-left: 2px; font-size: 9px; transition: transform .15s; }
+        .crm-insights-disclosure[open] .disclosure-chevron { transform: rotate(180deg); }
+        .crm-insights-disclosure .crm-briefing { margin-top: 7px; }
+        .crm-workspace-card { margin-top: 0 !important; border: 1px solid var(--pd-line); border-radius: 8px; box-shadow: none; }
+        .crm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--pd-line); }
+        .crm-filter-label { order: 0; display: inline-flex; align-items: center; gap: 6px; margin-right: 2px; color: var(--pd-body); font-size: 11px; font-weight: 600; }
+        .crm-toolbar .ad-search { order: 1; flex: 1 1 220px; max-width: 310px; }
+        .crm-toolbar .crm-select { order: 2; min-height: 32px; padding-block: 6px; font-size: 11px; }
+        .crm-toolbar .crm-viewtoggle { order: 4; margin-left: auto; }
+        .crm-toolbar .ad-count { order: 5; font-size: 10.5px; }
+        .crm-toolbar > [data-crm-action="clear-filters"] { order: 3; min-height: 30px; padding: 5px 8px; font-size: 10px; }
+        .crm-viewtoggle { border: 0; background: transparent; }
+        .crm-viewtoggle button { padding: 6px 8px; border-radius: 5px; color: var(--pd-muted); font-size: 10.5px; }
+        .crm-viewtoggle button.active { background: var(--pd-page); color: var(--pd-ink); box-shadow: none; }
+        .crm-pro-table { overflow-x: auto; }
+        .crm-pro-table .ad-table { width: 100%; min-width: 900px !important; font-size: 11.5px; }
+        .crm-pro-table .ad-table th { padding: 9px 12px; background: var(--pd-card); color: var(--pd-muted); font-size: 9px; font-weight: 600; letter-spacing: .055em; }
+        .crm-pro-table .ad-table td { padding: 8px 12px; }
+        .crm-pro-table .ad-table tr { height: 48px; }
+        .crm-pro-table .crm-avatar { flex-basis: 28px; width: 28px; height: 28px; font-size: 10px; }
+        .crm-pro-table .crm-name { font-size: 11.5px; font-weight: 600; }
+        .crm-pro-table .crm-sub { font-size: 10px; }
+        .crm-pro-table .crm-contact-line { font-size: 10.5px; }
+        .crm-pro-table .crm-stage-select { padding: 4px 22px 4px 8px; font-size: 9.5px; }
+        .crm-pro-table .crm-prio { font-size: 10px; }
+        .crm-pro-table .crm-score { width: 29px; height: 29px; font-size: 9px; }
+        .crm-pro-table .crm-score::after { inset: 3px; }
+        .crm-pro-table .actions { gap: 4px; }
+        .crm-pro-table .actions .ad-btn { min-height: 28px; width: 28px; padding: 4px; border-color: transparent; background: transparent; color: var(--pd-muted); }
+        .crm-pro-table .actions .ad-btn:hover { border-color: var(--pd-line); background: var(--pd-page); color: var(--pd-ink); }
+        .crm-pro-table .actions .ad-btn.danger:hover { color: var(--pd-danger); }
+        .crm-card-grid { gap: 9px; padding: 10px; }
+        .crm-library-card { border-radius: 7px; box-shadow: none; }
+        .crm-library-card:hover { transform: none; box-shadow: 0 2px 8px rgb(16 24 40 / 6%); }
+        .crm-col { border-radius: 7px; box-shadow: none; }
+        .crm-lead-card { border-radius: 6px; box-shadow: none; }
+        .crm-modal-summary { border-radius: 8px; box-shadow: none; }
+        .crm-panel { border-radius: 7px; box-shadow: none; }
+        @media (max-width: 1100px) {
+            .crm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .crm-kpi:nth-child(3) { border-right: 0; }
+            .crm-kpi:nth-child(n+4) { border-top: 1px solid var(--pd-line); }
+        }
+        @media (max-width: 767px) {
+            .crm-page-head { align-items: flex-start; }
+            .crm-page-head h1 { font-size: 20px; }
+            .crm-page-actions { flex-shrink: 0; }
+            .crm-page-actions .ad-btn { padding-inline: 8px; }
+            .crm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .crm-kpi { border-top: 1px solid var(--pd-line); }
+            .crm-kpi:nth-child(odd) { border-right: 1px solid var(--pd-line); }
+            .crm-kpi:nth-child(even) { border-right: 0; }
+            .crm-kpi:last-child { grid-column: 1 / -1; border-right: 0; }
+            .crm-toolbar .ad-search { flex-basis: 100%; max-width: none; }
+            .crm-toolbar .crm-viewtoggle { margin-left: 0; }
+            .crm-toolbar .ad-count { margin-left: auto; }
+        }
+        @media (max-width: 440px) {
+            .crm-page-head { flex-wrap: wrap; }
+            .crm-page-actions { width: 100%; }
+            .crm-page-actions .ad-btn { flex: 1; }
+            .crm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
     </style>
+    <!-- Modern CRM design system (loaded last: wins over legacy inline layers) -->
+    <link rel="stylesheet" href="css/crm-modern.css">
 </head>
 <body>
     <header class="ad-topbar">
-        <a href="#" aria-label="PS Web Studio admin"><img src="../assets/img/logo/psweb-logo.png" alt="PS Web Studio logo"></a>
+        <div class="ad-brand">
+            <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><i class="fa-solid fa-angles-left"></i></button>
+            <a href="#" aria-label="PS Web Studio admin"><img src="../assets/img/logo/psweb-logo.png" alt="PS Web Studio logo"></a>
+        </div>
+        <button class="global-search-btn" id="globalSearchBtn" type="button" aria-label="Search or jump to (Control K)" title="Search or jump to (Ctrl+K)">
+            <span class="gs-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <span class="gs-label">Search leads, sections, actions…</span>
+            <kbd class="cmd-k">Ctrl K</kbd>
+        </button>
         <div class="ad-user">
-            <span class="ad-email" id="adminUser"><i class="fa-solid fa-circle-user"></i> Loading...</span>
+            <span class="ad-email" id="adminUser"><span class="u-avatar" aria-hidden="true">PS</span><span class="ad-user-meta"><strong>Administrator</strong><small>Checking session…</small></span></span>
             <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                 <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark mode</span>
             </button>
-            <button id="logoutBtn" class="logout-btn" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</button>
+            <button id="logoutBtn" class="logout-btn" type="button" title="Log out"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span></button>
         </div>
     </header>
 
@@ -587,7 +2209,7 @@
         <a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a>
         <a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs</a>
         <a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox</a>
-        <a class="ad-link" data-section="leads" href="#"><i class="fa-solid fa-bullseye"></i> Leads CRM</a>
+        <a class="ad-link" data-section="leads" href="#"><i class="fa-solid fa-bullseye"></i> Leads</a>
         <a class="ad-link" data-section="services" href="#"><i class="fa-solid fa-gears"></i> Services</a>
         <a class="ad-link" data-section="testimonials" href="#"><i class="fa-regular fa-comment"></i> Testimonials</a>
         <a class="ad-link" data-section="settings" href="#"><i class="fa-solid fa-gear"></i> Site settings</a>
@@ -596,17 +2218,36 @@
     <div class="ad-shell">
         <aside class="ad-sidebar">
             <ul class="ad-nav" aria-label="Sections">
+                <li class="ad-nav-label">Workspace</li>
                 <li><a class="ad-link active" data-section="dashboard" href="#"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a></li>
-                <li><a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a></li>
-                <li><a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs</a></li>
-                <li><a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox</a></li>
-                <li><a class="ad-link" data-section="leads" href="#"><i class="fa-solid fa-bullseye"></i> Leads CRM</a></li>
+                <li class="ad-nav-label">CRM</li>
+                <li><a class="ad-link" data-section="leads" href="#"><i class="fa-solid fa-bullseye"></i> Leads <span class="nav-badge" id="badgeLeads" hidden></span></a></li>
+                <li><a class="ad-link" data-section="inbox" href="#"><i class="fa-regular fa-comments"></i> Chat inbox <span class="nav-badge" id="badgeInbox" hidden></span></a></li>
+                <li class="ad-nav-label">Website</li>
+                <li><a class="ad-link" data-section="projects" href="#"><i class="fa-solid fa-diagram-project"></i> Projects <span class="nav-badge" id="badgeProjects" hidden></span></a></li>
+                <li><a class="ad-link" data-section="blogs" href="#"><i class="fa-solid fa-blog"></i> Blogs <span class="nav-badge" id="badgeBlogs" hidden></span></a></li>
                 <li><a class="ad-link" data-section="services" href="#"><i class="fa-solid fa-gears"></i> Services</a></li>
                 <li><a class="ad-link" data-section="testimonials" href="#"><i class="fa-regular fa-comment"></i> Testimonials</a></li>
+                <li class="ad-nav-label">Account</li>
                 <li><a class="ad-link" data-section="settings" href="#"><i class="fa-solid fa-gear"></i> Site settings</a></li>
                 <li class="ad-nav-sep" aria-hidden="true"></li>
                 <li><a class="ad-link" id="viewSiteLink" href="../" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View site</a></li>
             </ul>
+            <div class="ad-side-foot">
+                <div class="ad-side-help">
+                    <span class="ad-side-help-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+                    <div class="ad-side-help-body">
+                        <strong>Pro tip</strong>
+                        <p>Press <kbd class="cmd-k">Ctrl K</kbd> anywhere to search leads and jump to any action.</p>
+                        <button type="button" id="sidePaletteBtn" class="ad-side-help-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Quick search <kbd class="cmd-k">Ctrl K</kbd></button>
+                    </div>
+                </div>
+                <div class="ad-side-user">
+                    <span class="su-avatar" id="sideUserAvatar">PS</span>
+                    <span class="su-meta"><strong id="sideUserName">Administrator</strong><span id="sideUserEmail">Signed in</span></span>
+                    <span class="su-dot" title="Online" aria-hidden="true"></span>
+                </div>
+            </div>
         </aside>
 
         <main class="ad-content">
@@ -630,6 +2271,24 @@
     </div>
 
     <div class="toast-notification" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check me-2"></i><span id="toastMessage">Saved</span></div>
+
+    <!-- Command palette (Ctrl+K) -->
+    <div class="cmdk-overlay" id="cmdkOverlay" hidden role="dialog" aria-modal="true" aria-label="Quick search">
+        <div class="cmdk-panel">
+            <div class="cmdk-input-row">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="cmdkInput" placeholder="Search leads, go to a section, run an action…" aria-label="Search leads, sections and actions" autocomplete="off">
+                <kbd class="cmd-k">ESC</kbd>
+            </div>
+            <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+            <div class="cmdk-foot">
+                <span><kbd class="cmd-k">↑</kbd><kbd class="cmd-k">↓</kbd> navigate</span>
+                <span><kbd class="cmd-k">↵</kbd> select</span>
+                <span><kbd class="cmd-k">Ctrl K</kbd> toggle</span>
+                <span><kbd class="cmd-k">/</kbd> focus lead search</span>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module">
@@ -675,8 +2334,8 @@
         let servicesCache = [];
         let testimonialsCache = [];
         let leadsCache = [];
-        let crmView = 'cards';
-        let crmFilters = { q: '', status: '', priority: '', source: '' };
+        let crmView = 'table';
+        let crmFilters = { q: '', status: '', priority: '', source: '', risk: false };
         let currentLeadId = null;
         let currentLead = null;
 
@@ -750,6 +2409,24 @@
                 e.preventDefault();
                 goto(link.dataset.section);
             });
+        });
+        const appShell = document.querySelector('.ad-shell');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        try {
+            if (localStorage.getItem('ps-admin-sidebar-collapsed') === 'true') appShell?.classList.add('sidebar-collapsed');
+        } catch (error) { /* Continue with the expanded sidebar when storage is unavailable. */ }
+        function syncSidebarToggle() {
+            const collapsed = appShell?.classList.contains('sidebar-collapsed');
+            sidebarToggle?.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle?.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+            sidebarToggle?.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+            if (sidebarToggle) sidebarToggle.innerHTML = `<i class="fa-solid ${collapsed ? 'fa-angles-right' : 'fa-angles-left'}"></i>`;
+        }
+        syncSidebarToggle();
+        sidebarToggle?.addEventListener('click', () => {
+            appShell?.classList.toggle('sidebar-collapsed');
+            try { localStorage.setItem('ps-admin-sidebar-collapsed', String(appShell?.classList.contains('sidebar-collapsed'))); } catch (error) { /* The layout still works for this session. */ }
+            syncSidebarToggle();
         });
         function goto(section) {
             document.querySelectorAll('[data-section]').forEach(l => l.classList.toggle('active', l.dataset.section === section));
@@ -861,14 +2538,16 @@
                     return { count: 0, missing: true };
                 }
             };
-            const [total, visible, blogs, recent, allLeads, servicesCount, testimonialsCount] = await Promise.all([
+            const [total, visible, blogs, recent, allLeads, servicesCount, testimonialsCount, taskResult, activityResult] = await Promise.all([
                 count('projects'),
                 count('projects', ['is_enabled', true]),
                 count('blogs'),
                 supabase.from('projects').select('id,title,industry,status,is_enabled,images').order('display_order', { ascending: true }).limit(5),
                 supabase.from('chatbot_leads').select('*').order('created_at', { ascending: false }),
                 count('services'),
-                count('testimonials')
+                count('testimonials'),
+                supabase.from('crm_tasks').select('id,lead_id,title,due_at,assigned_to,done').eq('done', false).order('due_at', { ascending: true, nullsFirst: false }).limit(6),
+                supabase.from('crm_activities').select('id,lead_id,author,kind,body,created_at').order('created_at', { ascending: false }).limit(6)
             ]);
             const nTotal = total.count || 0, nVisible = visible.count || 0;
             const leads = allLeads.error ? [] : (allLeads.data || []);
@@ -876,6 +2555,17 @@
             const openLeads = leads.filter(l => !CRM_CLOSED.includes(l.status));
             const followUps = openLeads.filter(l => l.next_follow_up && new Date(l.next_follow_up) <= new Date()).length;
             const hotLeads = openLeads.filter(l => crmScore(l) >= 70).length;
+            const wonLeads = leads.filter(l => l.status === 'Won');
+            const conversionRate = leads.length ? Math.round((wonLeads.length / leads.length) * 100) : 0;
+            const leadById = new Map(leads.map(l => [String(l.id), l]));
+            const revenueByCurrency = (items) => {
+                const totals = new Map();
+                items.forEach(l => {
+                    const currency = String(l.currency || 'INR').toUpperCase();
+                    totals.set(currency, (totals.get(currency) || 0) + (Number(l.deal_value) || 0));
+                });
+                return totals.size ? [...totals].map(([currency, value]) => crmMoney(value, currency)).join(' · ') : crmMoney(0);
+            };
 
             const leadRows = leads.slice(0, 5).map(l => `
                 <li>
@@ -894,48 +2584,72 @@
                     </div>
                     <button class="ad-btn sm" data-action="edit-project" data-id="${escapeHtml(p.id)}">Edit</button>
                 </li>`).join('');
+            const taskRows = (taskResult.error ? [] : taskResult.data || []).map(task => {
+                const lead = leadById.get(String(task.lead_id));
+                const due = task.due_at ? new Date(`${task.due_at}T00:00:00`) : null;
+                const overdue = due && due < new Date(new Date().toDateString());
+                return `<li class="crm-dashboard-row">
+                    <span class="crm-dashboard-row-icon ${overdue ? 'overdue' : ''}"><i class="fa-regular fa-square-check"></i></span>
+                    <div class="crm-dashboard-row-copy"><strong>${escapeHtml(task.title)}</strong><small>${escapeHtml(lead?.name || 'Lead removed')} · ${due ? (overdue ? 'Overdue · ' : '') + due.toLocaleDateString() : 'No due date'}</small></div>
+                    ${lead ? `<button type="button" class="ad-btn sm" data-crm-action="open-lead" data-id="${escapeHtml(lead.id)}" aria-label="Open ${escapeHtml(lead.name)}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>` : ''}
+                </li>`;
+            }).join('');
+            const activityRows = (activityResult.error ? [] : activityResult.data || []).map(item => {
+                const lead = leadById.get(String(item.lead_id));
+                const kind = CRM_KINDS[item.kind] || 'Activity';
+                return `<li class="crm-dashboard-row">
+                    <span class="crm-dashboard-row-icon"><i class="fa-solid ${CRM_KIND_ICONS[item.kind] || 'fa-note-sticky'}"></i></span>
+                    <div class="crm-dashboard-row-copy"><strong>${escapeHtml(kind)} · ${escapeHtml(lead?.name || 'Lead')}</strong><small>${escapeHtml((item.body || '').slice(0, 100))} · ${escapeHtml(crmFmtDateTime(item.created_at))}</small></div>
+                    ${lead ? `<button type="button" class="ad-btn sm" data-crm-action="open-lead" data-id="${escapeHtml(lead.id)}" aria-label="Open ${escapeHtml(lead.name)}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>` : ''}
+                </li>`;
+            }).join('');
 
             return `
-                <div class="ad-head"><div><h1>Dashboard</h1><p>What's on the site and in the pipeline right now.</p></div></div>
-                <div class="ad-stats">
-                    <div class="ad-card ad-stat"><div><small>Total projects</small><b>${nTotal}</b></div><i class="fa-solid fa-diagram-project"></i></div>
-                    <div class="ad-card ad-stat ok"><div><small>Leads in CRM</small><b>${leads.length}</b></div><i class="fa-solid fa-bullseye"></i></div>
-                    <div class="ad-card ad-stat warn"><div><small>Follow-ups due</small><b>${followUps}</b></div><i class="fa-regular fa-clock"></i></div>
-                    <div class="ad-card ad-stat"><div><small>Blog posts</small><b>${blogs.count || 0}</b></div><i class="fa-solid fa-blog"></i></div>
+                <div class="ad-head"><div><span class="ad-eyebrow">PS Web Studio · CRM</span><h1>Dashboard</h1><p>Your sales pipeline, follow-ups, and latest customer activity.</p></div><button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button></div>
+                <div class="crm-dashboard-kpis">
+                    <div class="ad-card ad-stat"><div><small>Total leads</small><b>${leads.length}</b><span class="crm-kpi-note">${leads.filter(l => l.created_at && new Date(l.created_at) >= new Date(Date.now() - 7 * 86400000)).length} added this week</span></div><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="ad-card ad-stat"><div><small>Active opportunities</small><b>${openLeads.length}</b><span class="crm-kpi-note">Open in your pipeline</span></div><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="ad-card ad-stat"><div><small>Pipeline value</small><b class="crm-kpi-currency">${revenueByCurrency(openLeads)}</b><span class="crm-kpi-note">Across active leads</span></div><i class="fa-solid fa-coins"></i></div>
+                    <div class="ad-card ad-stat ok"><div><small>Won revenue</small><b class="crm-kpi-currency">${revenueByCurrency(wonLeads)}</b><span class="crm-kpi-note">${wonLeads.length} closed won</span></div><i class="fa-solid fa-trophy"></i></div>
+                    <div class="ad-card ad-stat"><div><small>Conversion rate</small><b>${conversionRate}%</b><span class="crm-kpi-note">Won leads · all time</span></div><i class="fa-solid fa-chart-simple"></i></div>
+                    <div class="ad-card ad-stat warn"><div><small>Follow-ups due</small><b>${followUps}</b><span class="crm-kpi-note">${hotLeads} high-priority leads</span></div><i class="fa-regular fa-clock"></i></div>
                 </div>
-                <div class="ad-dash-grid">
-                    <section class="ad-card ad-card-pad">
-                        <h2>Projects</h2>
-                        ${recentRows ? `<ul class="ad-list">${recentRows}</ul>` : `<div class="ad-empty">No projects yet.</div>`}
+                ${crmStageProgressHTML(leads)}
+                <div class="crm-dashboard-grid">
+                    <section class="ad-card ad-card-pad crm-dashboard-panel">
+                        <div class="crm-dashboard-panel-head"><div><h2>Upcoming tasks</h2><p>Open follow-ups across your leads</p></div><button class="ad-btn sm" data-action="goto" data-section="leads">View leads</button></div>
+                        ${taskRows ? `<ul class="crm-dashboard-list">${taskRows}</ul>` : `<div class="crm-dashboard-empty">No upcoming tasks. Add a task from any lead record.</div>`}
                     </section>
-                    <section class="ad-card ad-card-pad">
-                        <h2>Quick actions</h2>
-                        <div class="ad-actions">
-                            <button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button>
-                            <button class="ad-btn" data-action="new-project"><i class="fa-solid fa-plus"></i> Add project</button>
-                            <button class="ad-btn" data-action="new-blog"><i class="fa-solid fa-plus"></i> Add blog post</button>
-                            <button class="ad-btn" data-action="goto" data-section="leads"><i class="fa-solid fa-bullseye"></i> Open Leads CRM</button>
-                        </div>
+                    <section class="ad-card ad-card-pad crm-dashboard-panel">
+                        <div class="crm-dashboard-panel-head"><div><h2>Recent activity</h2><p>Latest updates from your CRM</p></div><span class="crm-live-label"><i></i> Live</span></div>
+                        ${activityRows ? `<ul class="crm-dashboard-list">${activityRows}</ul>` : `<div class="crm-dashboard-empty">Activity added to lead records will appear here.</div>`}
                     </section>
                 </div>
-                <section class="ad-card ad-card-pad" style="margin-top:16px">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px">
-                        <h2 style="margin:0">Latest leads</h2>
-                        <button class="ad-btn sm" data-action="goto" data-section="leads">View pipeline</button>
-                    </div>
+                <section class="ad-card ad-card-pad crm-dashboard-panel crm-dashboard-leads">
+                    <div class="crm-dashboard-panel-head"><div><h2>Recent leads</h2><p>Most recently captured enquiries</p></div><button class="ad-btn sm" data-action="goto" data-section="leads">View all</button></div>
                     ${hotLeads ? `<p class="ad-hint" style="margin:0 0 4px">${hotLeads} hot lead${hotLeads === 1 ? '' : 's'} scored 70+ — prioritise these today.</p>` : ''}
                     ${leadRows ? `<ul class="ad-list">${leadRows}</ul>` : `<div class="ad-empty">No leads yet. They will appear here as soon as PS Buddy captures one.</div>`}
                 </section>
-                <section class="ad-card ad-card-pad" style="margin-top:16px">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
-                        <h2 style="margin:0">Website content</h2>
+                <section class="ad-card ad-card-pad crm-dashboard-panel crm-website-overview">
+                    <div class="crm-dashboard-panel-head"><div><h2>Website content</h2><p>Quick access to your managed site content</p></div>
                         <button class="ad-btn sm" data-action="goto" data-section="settings"><i class="fa-solid fa-gear"></i> Site settings</button>
                     </div>
-                    <div class="ad-actions" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
-                        <button class="ad-btn" data-action="goto" data-section="projects"><i class="fa-solid fa-diagram-project"></i> Projects <strong style="margin-left:auto">${nTotal}</strong></button>
-                        <button class="ad-btn" data-action="goto" data-section="blogs"><i class="fa-solid fa-blog"></i> Blogs <strong style="margin-left:auto">${blogs.count || 0}</strong></button>
-                        <button class="ad-btn" data-action="goto" data-section="services"><i class="fa-solid fa-gears"></i> Services <strong style="margin-left:auto">${servicesCount.count || 0}</strong></button>
-                        <button class="ad-btn" data-action="goto" data-section="testimonials"><i class="fa-regular fa-comment"></i> Testimonials <strong style="margin-left:auto">${testimonialsCount.count || 0}</strong></button>
+                    <div class="crm-website-grid">
+                        <div>
+                            <div class="crm-website-subhead"><strong>Recent projects</strong><span>${nVisible} published of ${nTotal}</span></div>
+                            ${recentRows ? `<ul class="ad-list">${recentRows}</ul>` : `<div class="crm-dashboard-empty">No projects yet.</div>`}
+                        </div>
+                        <div>
+                            <div class="crm-website-subhead"><strong>Quick actions</strong><span>Site management</span></div>
+                            <div class="ad-actions crm-content-links">
+                                <button class="ad-btn" data-action="new-project"><i class="fa-solid fa-plus"></i> Add project</button>
+                                <button class="ad-btn" data-action="new-blog"><i class="fa-solid fa-plus"></i> Add blog post</button>
+                                <button class="ad-btn" data-action="goto" data-section="projects"><i class="fa-solid fa-diagram-project"></i> Projects <strong>${nTotal}</strong></button>
+                                <button class="ad-btn" data-action="goto" data-section="blogs"><i class="fa-solid fa-blog"></i> Blogs <strong>${blogs.count || 0}</strong></button>
+                                <button class="ad-btn" data-action="goto" data-section="services"><i class="fa-solid fa-gears"></i> Services <strong>${servicesCount.count || 0}</strong></button>
+                                <button class="ad-btn" data-action="goto" data-section="testimonials"><i class="fa-regular fa-comment"></i> Testimonials <strong>${testimonialsCount.count || 0}</strong></button>
+                            </div>
+                        </div>
                     </div>
                 </section>`;
         }
@@ -1735,34 +3449,158 @@
             return { open, won, pipeline, revenue, due: due.length, overdue, hot, newWeek };
         }
 
+        function crmInsights() {
+            const s = crmSummary();
+            const total = leadsCache.length || 1;
+            const scored = s.open.map(l => ({ l, score: crmScore(l), value: Number(l.deal_value) || 0 }));
+            const top = scored.slice().sort((a, b) => (b.score * b.value) - (a.score * a.value) || b.score - a.score)[0];
+            const weighted = scored.reduce((sum, x) => sum + x.value * (x.score / 100), 0);
+            const avg = s.open.length ? Math.round(scored.reduce((a, x) => a + x.score, 0) / s.open.length) : 0;
+            const stale = s.open.filter(l => {
+                const last = l.last_contacted_at || l.updated_at || l.created_at;
+                return last && (Date.now() - new Date(last).getTime()) > 7 * 86400000;
+            }).length;
+            const winRate = Math.round((s.won.length / total) * 100);
+            return { ...s, top: top?.l, topScore: top?.score || 0, weighted, avg, stale, winRate, risk: s.overdue + stale };
+        }
+
+        function crmNextStep(lead, score) {
+            if (lead.status === 'Won') return 'Closed won — request a testimonial and referral';
+            if (lead.status === 'Lost') return 'Review the lost reason and archive learnings';
+            if (!lead.next_follow_up) return 'No follow-up scheduled — set one to keep momentum';
+            const due = crmDueClass(lead.next_follow_up);
+            if (due === 'overdue') return 'Follow-up overdue — call or WhatsApp today';
+            if (due === 'today') return 'Follow-up due today — send a short check-in';
+            if (!lead.email || !lead.phone) return 'Complete the contact details before outreach';
+            if (score >= 70) return 'High intent — send a tailored proposal next';
+            if (lead.status === 'New') return 'Qualify the budget and book an intro call';
+            return 'Nurture with a relevant case study or update';
+        }
+
+        function crmLeadBrief(lead, score) {
+            const parts = [];
+            const label = score >= 70 ? 'high-intent' : score >= 45 ? 'warm' : 'early-stage';
+            parts.push(`${lead.name || 'This lead'} is a ${label} lead from ${lead.source || 'PS Buddy'}${lead.service_category ? ` interested in ${lead.service_category}` : ''}.`);
+            if (Number(lead.deal_value)) parts.push(`Estimated value is ${crmMoney(lead.deal_value, lead.currency)}.`);
+            if (lead.status === 'Won') {
+                parts.push('The deal is closed won — capture a testimonial while the result is fresh.');
+            } else if (lead.status === 'Lost') {
+                parts.push(`The deal is closed lost${lead.lost_reason ? ` (${lead.lost_reason})` : ''}.`);
+            } else if (!lead.next_follow_up) {
+                parts.push('No follow-up is scheduled, so set a date before this lead goes cold.');
+            } else {
+                const due = crmDueClass(lead.next_follow_up);
+                if (due === 'overdue') parts.push(`The follow-up was due ${crmFmtDate(lead.next_follow_up)} and is overdue — reach out today.`);
+                else if (due === 'today') parts.push('The follow-up is due today.');
+                else parts.push(`The next follow-up is ${crmFmtDate(lead.next_follow_up)}.`);
+            }
+            return parts.join(' ');
+        }
+
+        function crmBriefingHTML() {
+            const a = crmInsights();
+            const top = a.top;
+            return `
+                <div class="crm-brief-cell">
+                    <span class="crm-brief-label"><i class="fa-solid fa-crosshairs"></i> Focus now</span>
+                    <span class="crm-brief-value sm">${top ? escapeHtml(top.name) : 'No open leads'}</span>
+                    <span class="crm-brief-sub">${top ? `${escapeHtml(top.status)} · score ${a.topScore}/100 · ${crmMoney(top.deal_value, top.currency)}` : 'Add a lead to activate scoring'}</span>
+                    ${top ? `<button type="button" class="crm-brief-link" data-crm-action="open-lead" data-id="${escapeHtml(top.id)}">Open lead <i class="fa-solid fa-arrow-right"></i></button>` : ''}
+                </div>
+                <div class="crm-brief-cell">
+                    <span class="crm-brief-label"><i class="fa-solid fa-chart-pie"></i> Weighted forecast</span>
+                    <span class="crm-brief-value">${crmMoney(a.weighted)}</span>
+                    <span class="crm-brief-sub">${a.avg}% average confidence · ${a.open.length} open lead${a.open.length === 1 ? '' : 's'}</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(3, a.avg))}%"></i></span>
+                </div>
+                <div class="crm-brief-cell risk">
+                    <span class="crm-brief-label"><i class="fa-solid fa-triangle-exclamation"></i> At risk</span>
+                    <span class="crm-brief-value">${a.risk}</span>
+                    <span class="crm-brief-sub">${a.overdue} overdue · ${a.stale} idle 7+ days</span>
+                    <button type="button" class="crm-brief-link" data-crm-action="focus-risk">${crmFilters.risk ? 'Showing at-risk only' : 'Show at-risk leads'} <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="crm-brief-cell">
+                    <span class="crm-brief-label"><i class="fa-solid fa-arrow-trend-up"></i> Momentum</span>
+                    <span class="crm-brief-value">${a.winRate}%</span>
+                    <span class="crm-brief-sub">${a.newWeek} new this week · ${a.won.length} won</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(3, a.winRate))}%"></i></span>
+                </div>`;
+        }
+
         function crmStatsHTML() {
             const s = crmSummary();
+            const total = leadsCache.length || 1;
+            const newPct = Math.round((s.newWeek / total) * 100);
+            const openPct = Math.round((s.open.length / total) * 100);
+            const winPct = Math.round((s.won.length / total) * 100);
+            const duePct = s.open.length ? Math.round((s.due / s.open.length) * 100) : 0;
             return `
                 <div class="crm-kpi">
                     <div class="k-top"><span class="k-icon"><i class="fa-solid fa-bullseye"></i></span><span class="k-label">Total leads</span></div>
                     <b class="k-value">${leadsCache.length}</b>
                     <span class="k-sub">${s.newWeek} new this week</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(2, newPct))}%"></i></span>
                 </div>
                 <div class="crm-kpi">
                     <div class="k-top"><span class="k-icon"><i class="fa-solid fa-diagram-project"></i></span><span class="k-label">Open pipeline</span></div>
                     <b class="k-value small">${crmMoney(s.pipeline)}</b>
                     <span class="k-sub">${s.open.length} active lead${s.open.length === 1 ? '' : 's'}</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(2, openPct))}%"></i></span>
                 </div>
                 <div class="crm-kpi ok">
                     <div class="k-top"><span class="k-icon"><i class="fa-solid fa-trophy"></i></span><span class="k-label">Won revenue</span></div>
                     <b class="k-value small">${crmMoney(s.revenue)}</b>
-                    <span class="k-sub">${s.won.length} deal${s.won.length === 1 ? '' : 's'} closed</span>
+                    <span class="k-sub">${s.won.length} deal${s.won.length === 1 ? '' : 's'} closed · ${winPct}% win rate</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(2, winPct))}%"></i></span>
                 </div>
                 <div class="crm-kpi warn">
                     <div class="k-top"><span class="k-icon"><i class="fa-regular fa-clock"></i></span><span class="k-label">Follow-ups due</span></div>
                     <b class="k-value">${s.due}</b>
                     <span class="k-sub">${s.overdue ? `${s.overdue} overdue — act now` : 'Nothing overdue'}</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(2, duePct))}%"></i></span>
                 </div>
-                <div class="crm-kpi hot">
-                    <div class="k-top"><span class="k-icon"><i class="fa-solid fa-fire"></i></span><span class="k-label">Hot leads</span></div>
-                    <b class="k-value">${s.hot}</b>
-                    <span class="k-sub">Scored 70 or higher</span>
+                <div class="crm-kpi">
+                    <div class="k-top"><span class="k-icon"><i class="fa-solid fa-chart-line"></i></span><span class="k-label">Conversion rate</span></div>
+                    <b class="k-value">${winPct}%</b>
+                    <span class="k-sub">${s.won.length} won from ${leadsCache.length} leads</span>
+                    <span class="k-meter"><i style="width:${Math.min(100, Math.max(2, winPct))}%"></i></span>
                 </div>`;
+        }
+
+        /* Pipeline progress graph: stage bars + stacked distribution (flat brand) */
+        function crmStageProgressHTML(list) {
+            const rows = CRM_STAGES.map(stage => {
+                const items = list.filter(l => crmNormalizeStage(l.status) === stage);
+                const value = items.reduce((sum, l) => sum + (Number(l.deal_value) || 0), 0);
+                return { stage, count: items.length, value };
+            });
+            const total = rows.reduce((sum, r) => sum + r.count, 0);
+            const max = Math.max(1, ...rows.map(r => r.count));
+            const won = rows.find(r => r.stage === 'Won')?.count || 0;
+            const conversion = total ? Math.round((won / total) * 100) : 0;
+            const pct = (n) => total ? Math.round((n / total) * 100) : 0;
+            return `
+            <section class="ad-card crm-progress-card" aria-label="Pipeline progress graph">
+                <div class="crm-progress-head">
+                    <div>
+                        <h2><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Pipeline progress</h2>
+                        <p>How leads move through each stage${total ? ` · ${total} lead${total === 1 ? '' : 's'} total` : ''}</p>
+                    </div>
+                    <span class="crm-progress-chip"><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${conversion}% converted to Won</span>
+                </div>
+                <div class="pg-stack" role="img" aria-label="${total ? rows.map(r => `${r.stage} ${pct(r.count)}%`).join(', ') : 'No leads yet'}">
+                    ${total ? rows.filter(r => r.count).map(r => `<span class="pg-seg is-${escapeHtml(r.stage)}" style="width:${pct(r.count)}%" title="${escapeHtml(r.stage)}: ${r.count} (${pct(r.count)}%)"></span>`).join('') : '<span class="pg-seg is-empty" style="width:100%"></span>'}
+                </div>
+                <div class="pg-rows">
+                    ${rows.map(r => `
+                    <div class="pg-row">
+                        <span class="pg-label"><span class="pg-dot is-${escapeHtml(r.stage)}"></span>${escapeHtml(r.stage)}</span>
+                        <span class="pg-track"><span class="pg-fill is-${escapeHtml(r.stage)}" style="--w:${Math.round((r.count / max) * 100)}%"></span></span>
+                        <span class="pg-meta"><strong>${r.count}</strong> · ${pct(r.count)}% · ${crmMoney(r.value)}</span>
+                    </div>`).join('')}
+                </div>
+                ${total ? '' : '<p class="pg-empty">No leads yet — stage progress will appear here as enquiries are captured.</p>'}
+            </section>`;
         }
 
         function filteredLeads() {
@@ -1771,6 +3609,13 @@
                 if (crmFilters.status && l.status !== crmFilters.status) return false;
                 if (crmFilters.priority && l.priority !== crmFilters.priority) return false;
                 if (crmFilters.source && l.source !== crmFilters.source) return false;
+                if (crmFilters.risk) {
+                    const last = l.last_contacted_at || l.updated_at || l.created_at;
+                    const open = !CRM_CLOSED.includes(l.status);
+                    const overdue = open && l.next_follow_up && crmDueClass(l.next_follow_up) === 'overdue';
+                    const stale = open && last && (Date.now() - new Date(last).getTime()) > 7 * 86400000;
+                    if (!overdue && !stale) return false;
+                }
                 if (q && ![l.name, l.email, l.phone, l.business_name, l.service_category, l.notes, l.assigned_to, ...(l.tags || [])]
                     .some(v => String(v || '').toLowerCase().includes(q))) return false;
                 return true;
@@ -1783,35 +3628,28 @@
             leadsCache = data || [];
             leadsCache.forEach(l => { l.status = crmNormalizeStage(l.status); });
             const sources = [...new Set([...CRM_SOURCES, ...leadsCache.map(l => l.source).filter(Boolean)])];
-            const s = crmSummary();
-            const conversion = leadsCache.length ? Math.round((s.won.length / leadsCache.length) * 100) : 0;
-            const filtersActive = crmFilters.q || crmFilters.status || crmFilters.priority || crmFilters.source;
+            const filtersActive = crmFilters.q || crmFilters.status || crmFilters.priority || crmFilters.source || crmFilters.risk;
             return `
-                <section class="crm-hero">
-                    <div class="crm-hero-main">
-                        <span class="crm-eyebrow"><i class="fa-solid fa-bolt"></i> Revenue workspace</span>
-                        <h1>Leads CRM</h1>
-                        <p>Every enquiry from PS Buddy, the contact form and manual outreach — scored, prioritised and moving through one pipeline.</p>
-                        <div class="crm-hero-actions">
-                            <button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button>
-                            <button class="ad-btn" data-crm-action="export"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
-                        </div>
+                <header class="crm-page-head">
+                    <div><span class="ad-eyebrow">Workspace / CRM</span><h1>Leads</h1><p>Manage enquiries, track opportunities, and stay on top of follow-ups.</p></div>
+                    <div class="crm-page-actions">
+                        <button class="ad-btn" data-crm-action="export"><i class="fa-solid fa-arrow-down-to-line"></i> Export</button>
+                        <button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> New lead</button>
                     </div>
-                    <div class="crm-hero-side">
-                        <small><i class="fa-solid fa-arrow-trend-up"></i> Open pipeline</small>
-                        <b id="crmHeroPipeline">${crmMoney(s.pipeline)}</b>
-                        <span id="crmHeroMeta">${s.open.length} open · ${s.hot} hot · ${conversion}% win rate</span>
-                        <div class="bar"><i id="crmHeroBar" style="width:${Math.min(100, Math.max(3, conversion))}%"></i></div>
-                    </div>
-                </section>
-                <div class="crm-kpis" id="crmStats">${crmStatsHTML()}</div>
-                <nav class="crm-library-tabs" aria-label="Lead stages">
-                    <button type="button" data-crm-action="status-tab" data-status="" class="${crmFilters.status ? '' : 'active'}">All leads <span>${leadsCache.length}</span></button>
-                    ${CRM_STAGES.map(stage => `<button type="button" data-crm-action="status-tab" data-status="${stage}" class="${crmFilters.status === stage ? 'active' : ''}">${stage} <span>${leadsCache.filter(l => l.status === stage).length}</span></button>`).join('')}
+                </header>
+                <nav class="crm-library-tabs" aria-label="Lead views">
+                    <button type="button" data-crm-action="status-tab" data-status="" class="${crmFilters.status || crmFilters.risk ? '' : 'active'}">All leads</button>
+                    <button type="button" data-crm-action="important-tab" class="${crmFilters.risk ? 'active' : ''}">At risk</button>
                 </nav>
-                <div class="ad-card" style="margin-top:16px">
+                <div class="crm-kpis" id="crmStats">${crmStatsHTML()}</div>
+                <div id="crmStageGraph">${crmStageProgressHTML(leadsCache)}</div>
+                <details class="crm-insights-disclosure">
+                    <summary><i class="fa-solid fa-chart-line"></i> Sales insights <i class="fa-solid fa-chevron-down disclosure-chevron"></i></summary>
+                    <div class="crm-briefing" id="crmBriefing">${crmBriefingHTML()}</div>
+                </details>
+                <div class="ad-card crm-workspace-card" style="margin-top:16px">
                     <div class="crm-toolbar">
-                        <div class="ad-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="crmSearch" value="${escapeHtml(crmFilters.q)}" placeholder="Search name, company, email or tag" aria-label="Search leads"></div>
+                        <div class="ad-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="crmSearch" value="${escapeHtml(crmFilters.q)}" placeholder="Search leads" aria-label="Search leads"></div>
                         <select class="crm-select" id="crmStatusFilter" aria-label="Filter by stage">
                             <option value="">All stages</option>${crmOptions(CRM_STAGES, crmFilters.status)}
                         </select>
@@ -1821,6 +3659,7 @@
                         <select class="crm-select" id="crmSourceFilter" aria-label="Filter by source">
                             <option value="">All sources</option>${crmOptions(sources, crmFilters.source)}
                         </select>
+                        <span class="crm-filter-label"><i class="fa-solid fa-sliders"></i> Filters</span>
                         ${filtersActive ? `<button class="ad-btn sm" data-crm-action="clear-filters" title="Clear filters"><i class="fa-solid fa-filter-circle-xmark"></i> Clear</button>` : ''}
                         <div class="crm-viewtoggle" role="group" aria-label="View">
                             <button type="button" data-crm-view="cards" class="${crmView === 'cards' ? 'active' : ''}"><i class="fa-solid fa-grip"></i> Cards</button>
@@ -1860,9 +3699,14 @@
             if (count) count.textContent = `${list.length} lead${list.length === 1 ? '' : 's'}`;
             const stats = document.getElementById('crmStats');
             if (stats) stats.innerHTML = crmStatsHTML();
+            const briefing = document.getElementById('crmBriefing');
+            if (briefing) briefing.innerHTML = crmBriefingHTML();
+            const stageGraph = document.getElementById('crmStageGraph');
+            if (stageGraph) stageGraph.innerHTML = crmStageProgressHTML(list);
             updateCrmHero();
             document.querySelectorAll('[data-crm-view]').forEach(b => b.classList.toggle('active', b.dataset.crmView === crmView));
-            document.querySelectorAll('[data-crm-action="status-tab"]').forEach(b => b.classList.toggle('active', b.dataset.status === crmFilters.status));
+            document.querySelectorAll('[data-crm-action="status-tab"]').forEach(b => b.classList.toggle('active', !crmFilters.risk && b.dataset.status === crmFilters.status));
+            document.querySelectorAll('[data-crm-action="important-tab"]').forEach(b => b.classList.toggle('active', crmFilters.risk));
         }
 
         function crmCardsHTML(list) {
@@ -1872,7 +3716,7 @@
                 const hue = crmHue(l.name);
                 const score = crmScore(l);
                 const dueClass = crmDueClass(l.next_follow_up);
-                return `<article class="crm-library-card">
+                return `<article class="crm-library-card crm-smart ${score >= 70 ? 'hot' : ''}">
                     <div class="crm-library-card-head">
                         <span class="crm-avatar" style="--h:${hue}">${escapeHtml(crmInitials(l.name))}</span>
                         <span class="crm-badge stage-${escapeHtml(stage)}">${escapeHtml(stage)}</span>
@@ -1886,6 +3730,7 @@
                         ${!l.email && !l.phone ? '<span>No contact details</span>' : ''}
                     </div>
                     <div class="crm-library-tags">${(l.tags || []).slice(0, 3).map(t => `<span class="crm-tag">${escapeHtml(t)}</span>`).join('')}</div>
+                    <div class="crm-next-step"><i class="fa-solid fa-arrow-right-long"></i><span>${escapeHtml(crmNextStep(l, score))}</span></div>
                     <div class="crm-library-footer">
                         <div><small>Deal value</small><strong>${crmMoney(l.deal_value, l.currency)}</strong></div>
                         <span class="crm-score mini ${score >= 70 ? 'hot' : ''}" style="--score:${score}" title="Lead score ${score}/100"><span>${score}</span></span>
@@ -1949,7 +3794,7 @@
                     </div></td>
                 </tr>`;
             }).join('');
-            return `<div class="ad-scroll"><table class="ad-table" style="min-width:1060px">
+            return `<div class="ad-scroll crm-pro-table"><table class="ad-table" style="min-width:1060px">
                 <thead><tr><th>Lead</th><th>Contact</th><th>Stage</th><th>Priority</th><th>Value</th><th>Follow-up</th><th>Score</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
                 <tbody>${rows}</tbody></table></div>`;
         }
@@ -2064,6 +3909,18 @@
                             ${lead.email ? `<a href="mailto:${escapeHtml(lead.email)}" title="Email ${escapeHtml(lead.email)}" aria-label="Email lead"><i class="fa-regular fa-envelope"></i></a>` : ''}
                             ${lead.phone ? `<a href="tel:${escapeHtml(lead.phone.replace(/[^\d+]/g, ''))}" title="Call ${escapeHtml(lead.phone)}" aria-label="Call lead"><i class="fa-solid fa-phone"></i></a>` : ''}
                             ${lead.phone ? `<a href="https://wa.me/${escapeHtml(lead.phone.replace(/[^\d]/g, ''))}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp lead"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+                        </div>
+                    </div>
+                    <div class="crm-lead-brief">
+                        <span class="crm-lead-brief-ico"><i class="fa-solid fa-compass"></i></span>
+                        <div class="crm-lead-brief-copy">
+                            <strong>Lead briefing</strong>
+                            <p>${escapeHtml(crmLeadBrief(lead, score))}</p>
+                        </div>
+                        <div class="crm-lead-brief-score">
+                            <small>Confidence</small>
+                            <b>${score}%</b>
+                            <span class="k-meter"><i style="width:${score}%"></i></span>
                         </div>
                     </div>
                     <div class="crm-detail-grid">
@@ -2376,12 +4233,24 @@
             if (action === 'tab') switchCrmTab(tab);
             if (action === 'status-tab') {
                 crmFilters.status = el.dataset.status || '';
+                crmFilters.risk = false;
                 const filter = document.getElementById('crmStatusFilter');
                 if (filter) filter.value = crmFilters.status;
+                renderCrmView();
+            }
+            if (action === 'important-tab') {
+                crmFilters.status = '';
+                crmFilters.risk = true;
+                const filter = document.getElementById('crmStatusFilter');
+                if (filter) filter.value = '';
+                renderCrmView();
+            }
+            if (action === 'focus-risk') {
+                crmFilters.risk = !crmFilters.risk;
                 loadSection('leads');
             }
             if (action === 'clear-filters') {
-                crmFilters = { q: '', status: '', priority: '', source: '' };
+                crmFilters = { q: '', status: '', priority: '', source: '', risk: false };
                 loadSection('leads');
             }
         });
@@ -2434,9 +4303,243 @@
             if (id) updateLeadStage(id, body.dataset.crmDrop);
         });
 
+        /* ============================================================
+           Modern shell: nav badges, user sync, count-up stats,
+           command palette (Ctrl+K) and keyboard shortcuts.
+           Pure enhancement layer — uses the module's own helpers.
+           ============================================================ */
+        const initialsOf = (text) => {
+            const words = String(text || '').trim().replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean);
+            return (words.length >= 2 ? words[0][0] + words[1][0] : (words[0] || 'PS').slice(0, 2)).toUpperCase();
+        };
+
+        /* Live counts on sidebar badges (silent on any error) */
+        async function refreshNavBadges() {
+            const setBadge = (id, value) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = value > 99 ? '99+' : String(value || '');
+                el.hidden = !value;
+            };
+            const countOf = async (table) => {
+                try {
+                    const { count, error } = await supabase.from(table).select('*', { count: 'exact', head: true });
+                    return error ? 0 : (count || 0);
+                } catch { return 0; }
+            };
+            const [leads, inbox, projects, blogs] = await Promise.all([
+                countOf('chatbot_leads'), countOf('chatbot_sessions'), countOf('projects'), countOf('blogs')
+            ]);
+            setBadge('badgeLeads', leads);
+            setBadge('badgeInbox', inbox);
+            setBadge('badgeProjects', projects);
+            setBadge('badgeBlogs', blogs);
+        }
+
+        /* Sync sidebar/topbar user identity once auth populates #adminUser */
+        function syncUserIdentity() {
+            const label = document.getElementById('adminUser');
+            if (!label) return;
+            const meta = label.querySelector('.ad-user-meta');
+            const email = (meta?.querySelector('small')?.textContent || label.textContent || '').trim();
+            if (!email || /^(Loading|Checking|Signed in)/.test(email)) return;
+            const initials = initialsOf(email);
+            const displayName = email.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Administrator';
+            const sideAvatar = document.getElementById('sideUserAvatar');
+            const sideEmail = document.getElementById('sideUserEmail');
+            const sideName = document.getElementById('sideUserName');
+            if (sideAvatar) sideAvatar.textContent = initials;
+            if (sideEmail) sideEmail.textContent = email;
+            if (sideName) sideName.textContent = displayName;
+            const avatar = label.querySelector('.u-avatar');
+            if (meta) {
+                if (avatar) avatar.textContent = initials;
+                const nameEl = meta.querySelector('strong');
+                const emailEl = meta.querySelector('small');
+                if (nameEl) nameEl.textContent = displayName;
+                if (emailEl) emailEl.textContent = email;
+            } else {
+                label.innerHTML = `<span class="u-avatar" aria-hidden="true">${escapeHtml(initials)}</span><span class="ad-user-meta"><strong>${escapeHtml(displayName)}</strong><small>${escapeHtml(email)}</small></span>`;
+            }
+        }
+        new MutationObserver(syncUserIdentity).observe(document.getElementById('adminUser'), { childList: true, characterData: true, subtree: true });
+
+        /* Animated count-up for plain numeric KPI values */
+        function animateCounters(root) {
+            root.querySelectorAll('.ad-stat b, .crm-kpi .k-value').forEach(el => {
+                if (el.dataset.counted) return;
+                const raw = el.textContent.trim();
+                const match = raw.match(/^(\d+)([%+])?$/);
+                if (!match) return;
+                el.dataset.counted = '1';
+                const target = Number(match[1]);
+                const suffix = match[2] || '';
+                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduce || target === 0) { el.textContent = `${target}${suffix}`; return; }
+                const started = performance.now();
+                const tick = (now) => {
+                    const p = Math.min(1, (now - started) / 750);
+                    el.textContent = `${Math.round(target * (1 - Math.pow(1 - p, 3)))}${suffix}`;
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            });
+        }
+        /* Round progress ring for every .crm-score (flat SVG stroke, no gradient) */
+        function enhanceScores(root) {
+            root.querySelectorAll('.crm-score:not([data-ring])').forEach(el => {
+                const label = el.querySelector('span');
+                const fromVar = parseInt(el.style.getPropertyValue('--score'), 10);
+                const fromText = parseInt(label?.textContent, 10);
+                const score = Math.max(0, Math.min(100, Number.isFinite(fromText) ? fromText : (Number.isFinite(fromVar) ? fromVar : 0)));
+                el.dataset.ring = '1';
+                el.setAttribute('role', 'img');
+                el.setAttribute('aria-label', `Lead score ${score} of 100`);
+                el.insertAdjacentHTML('afterbegin', `<svg class="crm-score-svg" viewBox="0 0 36 36" aria-hidden="true"><circle class="crm-score-track" cx="18" cy="18" r="15.915" pathLength="100"></circle><circle class="crm-score-fill" cx="18" cy="18" r="15.915" pathLength="100" style="--off:${100 - score}"></circle></svg>`);
+            });
+        }
+
+        const contentAreaEl = document.getElementById('content-area');
+        new MutationObserver(() => { animateCounters(contentAreaEl); enhanceScores(contentAreaEl); }).observe(contentAreaEl, { childList: true, subtree: true });
+
+        /* ---------- Command palette ---------- */
+        const cmdkOverlay = document.getElementById('cmdkOverlay');
+        const cmdkInput = document.getElementById('cmdkInput');
+        const cmdkList = document.getElementById('cmdkList');
+        let cmdkItems = [];
+        let cmdkActive = 0;
+        let cmdkLeadTimer = null;
+        let lastFocused = null;
+
+        const CMDK_STATIC = [
+            { group: 'Go to', icon: 'fa-table-cells-large', title: 'Dashboard', sub: 'Pipeline, tasks and recent activity', run: () => goto('dashboard') },
+            { group: 'Go to', icon: 'fa-bullseye', title: 'Leads (CRM)', sub: 'Cards, table and pipeline board', run: () => goto('leads') },
+            { group: 'Go to', icon: 'fa-regular fa-comments', title: 'Chat inbox', sub: 'PS Buddy conversations', run: () => goto('inbox') },
+            { group: 'Go to', icon: 'fa-diagram-project', title: 'Projects', sub: 'Portfolio content', run: () => goto('projects') },
+            { group: 'Go to', icon: 'fa-blog', title: 'Blogs', sub: 'Articles and posts', run: () => goto('blogs') },
+            { group: 'Go to', icon: 'fa-gears', title: 'Services', sub: 'Service listings', run: () => goto('services') },
+            { group: 'Go to', icon: 'fa-regular fa-comment', title: 'Testimonials', sub: 'Client reviews', run: () => goto('testimonials') },
+            { group: 'Go to', icon: 'fa-gear', title: 'Site settings', sub: 'Global site configuration', run: () => goto('settings') },
+            { group: 'Actions', icon: 'fa-plus', title: 'Add new lead', sub: 'Open the new-lead form', run: () => openLeadForm() },
+            { group: 'Actions', icon: 'fa-arrow-down-to-line', title: 'Export leads (CSV)', sub: 'Download the filtered lead list', run: async () => { await loadSection('leads'); crmExportCsv(); } },
+            { group: 'Actions', icon: 'fa-moon', title: 'Toggle dark / light theme', sub: 'Switch the workspace theme', run: () => themeToggle?.click() },
+            { group: 'Actions', icon: 'fa-table-columns', title: 'Toggle sidebar', sub: 'Collapse or expand navigation', run: () => sidebarToggle?.click() },
+            { group: 'Actions', icon: 'fa-arrow-up-right-from-square', title: 'View live website', sub: 'Open the public site in a new tab', run: () => window.open(getSiteUrl(), '_blank', 'noopener') },
+        ];
+
+        function cmdkRender(leadsFound = []) {
+            const q = cmdkInput.value.trim().toLowerCase();
+            const matches = CMDK_STATIC.filter(item =>
+                !q || `${item.title} ${item.sub} ${item.group}`.toLowerCase().includes(q));
+            cmdkItems = [
+                ...matches.map(item => ({ ...item })),
+                ...leadsFound.map(lead => ({
+                    group: 'Leads',
+                    icon: 'fa-bullseye',
+                    title: lead.name || 'Unnamed lead',
+                    sub: [lead.business_name, lead.status, lead.priority].filter(Boolean).join(' · ') || 'Open lead record',
+                    run: async () => { await loadSection('leads'); openLeadDetail(lead.id); },
+                })),
+            ];
+            cmdkActive = 0;
+            if (!cmdkItems.length) {
+                cmdkList.innerHTML = `<div class="cmdk-empty"><i class="fa-regular fa-compass" aria-hidden="true"></i> No matches for “${escapeHtml(cmdkInput.value.trim())}”. Try a lead name or “leads”.</div>`;
+                return;
+            }
+            let lastGroup = '';
+            cmdkList.innerHTML = cmdkItems.map((item, index) => {
+                const head = item.group !== lastGroup ? `<div class="cmdk-group">${escapeHtml(item.group)}</div>` : '';
+                lastGroup = item.group;
+                return `${head}<button type="button" class="cmdk-item ${index === cmdkActive ? 'active' : ''}" role="option" data-cmdk-index="${index}">
+                    <span class="cmdk-icon"><i class="fa-solid ${item.icon}" aria-hidden="true"></i></span>
+                    <span class="cmdk-text"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.sub)}</span></span>
+                    <i class="fa-solid fa-arrow-turn-up cmdk-enter" aria-hidden="true"></i>
+                </button>`;
+            }).join('');
+        }
+
+        async function cmdkSearchLeads(query) {
+            const q = query.trim();
+            if (q.length < 2) { cmdkRender([]); return; }
+            try {
+                const term = `%${q.replace(/[%_,()]/g, ' ').trim()}%`;
+                const { data, error } = await supabase.from('chatbot_leads')
+                    .select('id,name,business_name,status,priority')
+                    .or(`name.ilike.${term},business_name.ilike.${term},email.ilike.${term}`)
+                    .order('created_at', { ascending: false }).limit(6);
+                if (!error) cmdkRender(data || []);
+            } catch { /* keep static results */ }
+        }
+
+        function cmdkOpen() {
+            lastFocused = document.activeElement;
+            cmdkOverlay.hidden = false;
+            cmdkInput.value = '';
+            cmdkRender([]);
+            requestAnimationFrame(() => cmdkInput.focus());
+        }
+        function cmdkClose() {
+            cmdkOverlay.hidden = true;
+            if (lastFocused?.focus) lastFocused.focus();
+        }
+        async function cmdkRun(index) {
+            const item = cmdkItems[index];
+            if (!item) return;
+            cmdkClose();
+            try { await item.run(); } catch (error) { showToast(`Could not run “${item.title}”: ${error.message}`, 'error'); }
+            refreshNavBadges();
+        }
+        function cmdkMove(delta) {
+            if (!cmdkItems.length) return;
+            cmdkActive = (cmdkActive + delta + cmdkItems.length) % cmdkItems.length;
+            cmdkList.querySelectorAll('.cmdk-item').forEach((el, i) => {
+                el.classList.toggle('active', i === cmdkActive);
+                if (i === cmdkActive) el.scrollIntoView({ block: 'nearest' });
+            });
+        }
+
+        document.getElementById('globalSearchBtn')?.addEventListener('click', cmdkOpen);
+        document.getElementById('sidePaletteBtn')?.addEventListener('click', cmdkOpen);
+        cmdkOverlay?.addEventListener('click', (e) => { if (e.target === cmdkOverlay) cmdkClose(); });
+        cmdkList?.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-cmdk-index]');
+            if (btn) cmdkRun(Number(btn.dataset.cmdkIndex));
+        });
+        cmdkList?.addEventListener('mousemove', (e) => {
+            const btn = e.target.closest('[data-cmdk-index]');
+            if (!btn) return;
+            const index = Number(btn.dataset.cmdkIndex);
+            if (index !== cmdkActive) {
+                cmdkActive = index;
+                cmdkList.querySelectorAll('.cmdk-item').forEach((el, i) => el.classList.toggle('active', i === index));
+            }
+        });
+        cmdkInput?.addEventListener('input', () => {
+            clearTimeout(cmdkLeadTimer);
+            cmdkRender([]);
+            cmdkLeadTimer = setTimeout(() => cmdkSearchLeads(cmdkInput.value), 180);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const modK = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+            if (modK) { e.preventDefault(); cmdkOverlay.hidden ? cmdkOpen() : cmdkClose(); return; }
+            if (!cmdkOverlay.hidden) {
+                if (e.key === 'Escape') { e.preventDefault(); cmdkClose(); }
+                if (e.key === 'ArrowDown') { e.preventDefault(); cmdkMove(1); }
+                if (e.key === 'ArrowUp') { e.preventDefault(); cmdkMove(-1); }
+                if (e.key === 'Enter') { e.preventDefault(); cmdkRun(cmdkActive); }
+                return;
+            }
+            const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+            if (e.key === '/' && !typing) {
+                const leadSearch = document.getElementById('crmSearch');
+                if (leadSearch) { e.preventDefault(); leadSearch.focus(); leadSearch.select(); }
+            }
+        });
+
         /* ---------- start ---------- */
         const isAuth = await checkAuth();
-        if (isAuth) loadSection('dashboard');
+        if (isAuth) { loadSection('dashboard'); refreshNavBadges(); setInterval(refreshNavBadges, 60000); }
     </script>
 </body>
 </html>

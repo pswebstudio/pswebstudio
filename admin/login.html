@@ -4,280 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PSWeb Studio - Admin Login</title>
+    <meta name="theme-color" content="#0d2a52">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
    <style>
-
-/* =========================================
-   LOGIN PAGE
-========================================= */
-
+/* ===== PS Web Studio Admin Login — Modern 2026 ===== */
+* { box-sizing: border-box; }
 body {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 30px 15px;
-    background:
-        radial-gradient(ellipse at 15% 15%, rgba(13, 156, 224, 0.20), transparent 40%),
-        radial-gradient(ellipse at 85% 85%, rgba(22, 62, 142, 0.35), transparent 40%),
-        linear-gradient(135deg, #101b2d 0%, #142b48 50%, #101b2d 100%);
+    min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 28px 15px; color: #0f172a;
     font-family: "Inter Tight", "Segoe UI", system-ui, sans-serif;
-    color: #151515;
+    background: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
 }
-
-/* Login Card */
+body::before {
+    content: none;
+}
 .login-card {
-    position: relative;
-    width: 100%;
-    max-width: 430px;
-    margin: 20px;
-    padding: 42px 38px;
-    overflow: hidden;
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.22),
-        0 5px 20px rgba(0, 0, 0, 0.06);
-    animation: loginCardIn 0.55s ease both;
+    position: relative; width: 100%; max-width: 440px; margin: 20px; padding: 40px 38px 30px; overflow: hidden;
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px;
+    box-shadow: 0 24px 60px -28px rgb(15 23 42 / .25), 0 2px 8px rgb(15 23 42 / .06);
+    animation: loginCardIn .55s cubic-bezier(.22,.9,.36,1) both;
 }
-.header-logo img{
-  height: 70px;
-  object-fit: cover;}
-
-.logo{
-  text-align: center;
+.login-card::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 5px;
+    background: #2563eb;
 }
-
-/* Heading */
+.login-card .logo { text-align: center; margin-bottom: 6px; }
+.header-logo img { height: 64px; width: auto; object-fit: contain; filter: none; }
 .login-card h2 {
-    margin: 0 0 8px;
-    color: #151515;
-    font-size: 29px;
-    font-weight: 800;
-    line-height: 1.2;
-    text-align: center;
-    letter-spacing: -0.5px;
+    margin: 10px 0 6px; font-family: "Inter Tight", "Inter", sans-serif; font-size: 28px; font-weight: 800;
+    letter-spacing: -.03em; line-height: 1.15; text-align: center; color: #0f172a;
 }
-
-.login-card .brand {
-    color: #0d9ce0;
-}
-
-.login-card .subtitle {
-    margin: 0 0 32px;
-    color: #696969;
-    font-size: 14px;
-    line-height: 1.6;
-    text-align: center;
-}
-
-/* Form Labels */
-.login-card .form-label {
-    display: block;
-    margin-bottom: 8px;
-    color: #303b49;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* Input Fields */
+.login-card .brand { color: #2563eb; }
+.login-card .subtitle { margin: 0 0 26px; color: #64748b; font-size: 13.5px; line-height: 1.6; text-align: center; }
+.login-card .form-label { display: block; margin-bottom: 7px; color: #334155; font-size: 12.5px; font-weight: 700; letter-spacing: .01em; }
 .login-card .form-control {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 15px;
-    border: 1px solid #dce2e9;
-    border-radius: 10px;
-    background: #f9fafc;
-    color: #151515;
-    font-family: inherit;
-    font-size: 14px;
-    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    width: 100%; min-height: 48px; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 11px;
+    background: #ffffff; color: #0f172a; font-family: inherit; font-size: 14.5px;
+    transition: border-color .15s ease;
 }
-
-.login-card .form-control:hover {
-    border-color: #b8c9d8;
-    background: #ffffff;
+.login-card .form-control:hover { border-color: #cbd5e1; }
+.login-card .form-control:focus { border-color: #2563eb; background: #ffffff; outline: none; box-shadow: none; }
+.login-card .form-control::placeholder { color: #94a3b8; font-size: 13.5px; }
+.pw-wrap { position: relative; }
+.pw-wrap .form-control { padding-right: 46px; }
+.pw-toggle {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px;
+    display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent;
+    color: #71829b; cursor: pointer; font-size: 15px; transition: all .16s ease;
 }
-
-.login-card .form-control:focus {
-    border-color: #0d9ce0;
-    background: #ffffff;
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(13, 156, 224, 0.11);
-}
-
-.login-card .form-control::placeholder {
-    color: #a0a9b4;
-    font-size: 13px;
-}
-
-/* Login Button */
+.pw-toggle:hover { background: #eff6ff; color: #1d4ed8; }
 .login-card .btn-primary {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 49px;
-    padding: 12px 20px;
-    margin-top: 8px;
-    overflow: hidden;
-    border: 0;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #0d9ce0, #163e8e);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    box-shadow: 0 6px 16px rgba(13, 156, 224, 0.20);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.login-card .btn-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(13, 156, 224, 0.30);
-    filter: brightness(1.05);
-}
-
-.login-card .btn-primary:active:not(:disabled) {
-    transform: translateY(0);
-}
-
-.login-card .btn-primary:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    min-height: 52px; padding: 13px 20px; margin-top: 6px; overflow: hidden; border: 0; border-radius: 13px;
+    background: #2563eb; color: #ffffff; font-family: inherit;
+    font-size: 15px; font-weight: 700; letter-spacing: .01em; cursor: pointer;
     box-shadow: none;
+    transition: background .15s ease, opacity .15s ease;
 }
-
-/* Alerts */
-.login-card .alert {
-    display: none;
-    padding: 12px 15px;
-    margin-bottom: 18px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.login-card .alert-danger {
-    background: #fff1f0;
-    border-color: #ffd6d2;
-    color: #b42318;
-}
-
-.login-card .alert-success {
-    background: #ecfdf3;
-    border-color: #b7ebc6;
-    color: #187443;
-}
-
-.login-card .alert-warning {
-    background: #fff8e6;
-    border-color: #ffe2a8;
-    color: #946200;
-}
-
-/* Back Link */
-.login-card .back-link {
-    display: block;
-    margin-top: 22px;
-    color: #696969;
-    font-size: 13px;
-    font-weight: 500;
-    text-align: center;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.login-card .back-link:hover {
-    color: #0d9ce0;
-}
-
-.login-card .back-link i {
-    margin-right: 5px;
-}
-
-/* Footer */
-.login-card .login-footer {
-    margin-top: 25px;
-    padding-top: 18px;
-    border-top: 1px solid #edf0f3;
-    color: #8a96a3;
-    font-size: 12px;
-    line-height: 1.6;
-    text-align: center;
-}
-
-/* Animation */
-@keyframes loginCardIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Accessibility */
-.login-card a:focus-visible,
-.login-card button:focus-visible,
-.login-card input:focus-visible {
-    outline: 2px solid #0d9ce0;
-    outline-offset: 3px;
-}
-
-/* Responsive */
+.login-card .btn-primary:hover:not(:disabled) { transform: none; background: #1d4ed8; box-shadow: none; }
+.login-card .btn-primary:active:not(:disabled) { transform: translateY(0); }
+.login-card .btn-primary:disabled { opacity: .65; cursor: not-allowed; }
+.login-card .alert { display: none; padding: 12px 15px; margin-bottom: 16px; border: 1px solid transparent; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+.login-card .alert-danger { background: #fff1f0; border-color: #ffd6d2; color: #b42318; }
+.login-card .alert-success { background: #ecfdf3; border-color: #b7ebc6; color: #187443; }
+.login-card .alert-warning { background: #fff8e6; border-color: #ffe2a8; color: #946200; }
+.login-card .back-link { display: block; margin-top: 20px; color: #71829b; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; transition: color .2s ease; }
+.login-card .back-link:hover { color: #2563eb; }
+.login-card .login-footer { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eef2f7; color: #64748b; font-size: 12px; line-height: 1.6; text-align: center; }
+.secure-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; color: #64748b; font-size: 11.5px; font-weight: 600; }
+.secure-note i { color: #2563eb; }
+@keyframes loginCardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.login-card a:focus-visible, .login-card button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.login-card input:focus-visible { outline: none; }
 @media (max-width: 576px) {
-    body {
-        padding: 18px 12px;
-    }
-
-    .login-card {
-        max-width: 100%;
-        margin: 0;
-        padding: 34px 24px;
-        border-radius: 16px;
-    }
-
-    .login-card h2 {
-        font-size: 25px;
-    }
-
-    .login-card .subtitle {
-        margin-bottom: 26px;
-    }
+    body { padding: 16px 12px; }
+    .login-card { max-width: 100%; margin: 0; padding: 32px 22px 24px; border-radius: 20px; }
+    .login-card h2 { font-size: 24px; }
+    .header-logo img { height: 54px; }
 }
-
-@media (max-width: 360px) {
-    .login-card {
-        padding: 30px 19px;
-    }
-
-    .login-card h2 {
-        font-size: 23px;
-    }
-}
-
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-    .login-card,
-    .login-card *,
-    .login-card *::before,
-    .login-card *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
-    .login-card .btn-primary:hover {
-        transform: none;
-    }
+    .login-card, .login-card *, .login-card *::before, .login-card *::after { animation: none !important; transition: none !important; }
 }
 
    </style>
@@ -289,6 +100,9 @@ body {
                 <img src="../assets/img/logo/psweb-logo.png" alt="PS Web Studio logo">
             </a>
         </div>
+
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to manage your PS Web Studio workspace.</p>
 
         <div id="errorAlert" class="alert alert-danger">
             <i class="fas fa-exclamation-circle"></i> <span id="errorMessage">Invalid credentials. Please try again.</span>
@@ -307,9 +121,12 @@ body {
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password"
-                       placeholder="Enter your password"
-                       autocomplete="current-password" required>
+                <div class="pw-wrap">
+                    <input type="password" class="form-control" id="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" required>
+                    <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+                </div>
             </div>
             <button type="submit" class="btn btn-primary" id="loginBtn">
                 <i class="fas fa-sign-in-alt me-2"></i> Sign In
@@ -321,6 +138,7 @@ body {
         <a href="../" class="back-link" id="backToSiteLink">
             <i class="fas fa-arrow-left me-2"></i> Back to Website
         </a>
+        <div class="secure-note"><i class="fas fa-lock" aria-hidden="true"></i> Secured workspace · Authorized administrators only</div>
         <div class="login-footer">© 2026 PS Web Studio. All rights reserved.</div>
     </div>
 
@@ -435,6 +253,18 @@ body {
                 loginBtn.disabled = false;
                 loginBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Sign In';
             }
+        });
+    
+        // Show / hide password
+        const pwToggle = document.getElementById('pwToggle');
+        pwToggle?.addEventListener('click', () => {
+            const pw = document.getElementById('password');
+            const show = pw.type === 'password';
+            pw.type = show ? 'text' : 'password';
+            pwToggle.setAttribute('aria-pressed', String(show));
+            pwToggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            pwToggle.innerHTML = `<i class="fas ${show ? 'fa-eye-slash' : 'fa-eye'}" aria-hidden="true"></i>`;
+            pw.focus();
         });
     </script>
 </body>

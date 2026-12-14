@@ -32,10 +32,6 @@
     styles.href = new URL("../css/ps-buddy.css", script.src).href;
     document.head.appendChild(styles);
 
-    ["pswsWhatsappPopup", "pswsWhatsappLauncher"].forEach((id) => {
-        const oldWidget = document.getElementById(id);
-        if (oldWidget) oldWidget.remove();
-    });
 
     const widget = document.createElement("section");
     widget.id = "ps-buddy-widget";
@@ -62,13 +58,13 @@
             <div class="ps-buddy-messages" id="ps-buddy-messages" aria-live="polite" aria-relevant="additions text"></div>
             <form class="ps-buddy-form" id="ps-buddy-form">
                 <label class="ps-buddy-sr-only" for="ps-buddy-input">Message PS Buddy</label>
-                <input id="ps-buddy-input" name="message" type="text" maxlength="500" placeholder="Ask me anything..." autocomplete="off" required>
-                <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4l2 7 9 1-9 1-2 7Z" fill="currentColor"/></svg></button>
+                <input id="ps-buddy-input" name="message" type="text" maxlength="500" placeholder="Ask PS Buddy anything…" autocomplete="off" required>
+                <button type="submit" class="ps-buddy-send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4l2 7 9 1-9 1-2 7Z" fill="currentColor"/></svg></button>
             </form>
             <footer class="ps-buddy-footer">Chats may be stored so our team can follow up. <a href="${whatsappUrl}?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">Chat with our team</a></footer>
         </section>
         <button type="button" class="ps-buddy-launcher" id="ps-buddy-launcher" aria-label="Open chat with PS Buddy" aria-expanded="false" aria-controls="ps-buddy-panel">
-            ${mascot}<span class="ps-buddy-launcher-label">Chat with PS Buddy</span>
+            ${mascot}<span class="ps-buddy-launcher-text"><span class="ps-buddy-launcher-label">Chat with PS Buddy</span><span class="ps-buddy-launcher-sub">Replies instantly</span></span>
         </button>
     `;
     document.body.appendChild(widget);
@@ -297,6 +293,11 @@
         const row = document.createElement("div");
         row.className = "ps-buddy-message ps-buddy-message-bot";
         row.setAttribute("aria-label", "PS Buddy is typing");
+        const avatar = document.createElement("span");
+        avatar.className = "ps-buddy-msg-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.innerHTML = mascot;
+        row.appendChild(avatar);
         const dots = document.createElement("div");
         dots.className = "ps-buddy-typing";
         dots.setAttribute("aria-hidden", "true");
@@ -313,10 +314,20 @@
 
         const row = document.createElement("div");
         row.className = "ps-buddy-message ps-buddy-message-" + sender;
+        if (sender === "bot") {
+            const avatar = document.createElement("span");
+            avatar.className = "ps-buddy-msg-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.innerHTML = mascot;
+            row.appendChild(avatar);
+        }
+        const body = document.createElement("div");
+        body.className = "ps-buddy-msg-body";
+        row.appendChild(body);
         const bubble = document.createElement("div");
         bubble.className = "ps-buddy-bubble";
         appendSafeMarkdown(bubble, text);
-        row.appendChild(bubble);
+        body.appendChild(bubble);
 
         if (Array.isArray(choices) && choices.length) {
             const options = document.createElement("div");
@@ -328,7 +339,7 @@
                 button.textContent = choice;
                 options.appendChild(button);
             });
-            row.appendChild(options);
+            body.appendChild(options);
         }
 
         if (Array.isArray(actions) && actions.length) {
@@ -345,7 +356,7 @@
                 }
                 actionList.appendChild(link);
             });
-            row.appendChild(actionList);
+            body.appendChild(actionList);
         }
 
         messages.appendChild(row);
@@ -368,6 +379,7 @@
         const formWrap = document.createElement("form");
         formWrap.className = "ps-buddy-brief-form";
         formWrap.innerHTML = `
+            <p class="ps-buddy-brief-title">Your project enquiry</p>
             <label class="ps-buddy-sr-only" for="ps-buddy-lead-name">Full name</label>
             <input id="ps-buddy-lead-name" type="text" name="name" placeholder="Your full name *" required maxlength="120" autocomplete="name">
             <label class="ps-buddy-sr-only" for="ps-buddy-lead-email">Email address</label>
@@ -574,6 +586,7 @@
         }
 
         pending = true;
+        widget.classList.add("is-pending");
         input.disabled = true;
         setMascotState("listening");
         const typing = addTypingIndicator();
@@ -590,7 +603,7 @@
                 { label: "Chat with the team", href: whatsappUrl + "?text=" + encodeURIComponent(text), primary: true, external: true },
                 { label: "Contact page", href: pageUrl("contact.html") }
             ]);
-        }).finally(() => { typing.remove(); pending = false; input.disabled = false; input.focus(); });
+        }).finally(() => { typing.remove(); widget.classList.remove("is-pending"); pending = false; input.disabled = false; });
     }
 
     function openChat() {
@@ -615,7 +628,6 @@
                 }
             } catch (_) {}
         }
-        window.requestAnimationFrame(() => input.focus());
     }
 
     function closeChat() {

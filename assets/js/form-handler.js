@@ -595,8 +595,8 @@
             handleQuoteModal(quoteForm);
         }
 
-        // 4. Newsletter forms
-        document.querySelectorAll('.newsletter-content form').forEach(function (form) {
+        // 4. Newsletter forms (legacy + current footer subscribe form)
+        document.querySelectorAll('.newsletter-content form, .psws-image-sub-form').forEach(function (form) {
             handleNewsletter(form);
         });
 

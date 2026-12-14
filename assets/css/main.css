@@ -1,4 +1,4 @@
-/*
+﻿/*
 Theme Name: Roavio
 Author:
 Author URI: https://themeforest.net/user/webtend/portfolio
@@ -8578,11 +8578,11 @@ gap: 15px;
   }
 }
 /* ============================================
-   HERO SECTION 1 — POLISHED & FIXED
+   HERO SECTION 1 â€” POLISHED & FIXED
    PS Web Studio / ROAVIO
    ============================================ */
 
-/* ─── SECTION WRAPPER ─── */
+/* â”€â”€â”€ SECTION WRAPPER â”€â”€â”€ */
 .hero-section-1 {
   position: relative;
   margin: 135px 20px 0;
@@ -8595,7 +8595,7 @@ gap: 15px;
   }
 }
 
-/* ─── SWIPER DOT NAVIGATION ─── */
+/* â”€â”€â”€ SWIPER DOT NAVIGATION â”€â”€â”€ */
 .hero-section-1 .swiper-dot-3 {
   position: absolute;
   right: 130px;
@@ -8614,13 +8614,13 @@ gap: 15px;
   }
 }
 
-/* ─── INDIVIDUAL SLIDE WRAPPER ─── */
+/* â”€â”€â”€ INDIVIDUAL SLIDE WRAPPER â”€â”€â”€ */
 .hero-1 {
   position: relative;
   padding: 250px 0 70px;
   border-radius: 10px;
   overflow: hidden; /* required: clips .hero-bg Ken Burns without bleeding */
-  z-index: 0;       /* establishes stacking context — do NOT remove */
+  z-index: 0;       /* establishes stacking context â€” do NOT remove */
   transition: padding 0.4s ease-in-out;
 }
 @media (max-width: 1399px) {
@@ -8634,7 +8634,7 @@ gap: 15px;
   }
 }
 
-/* ─── BACKGROUND IMAGE ─── */
+/* â”€â”€â”€ BACKGROUND IMAGE â”€â”€â”€ */
 /* z-index: 0 so overlay sits above it, content sits above overlay */
 .hero-1 .hero-bg {
   position: absolute;
@@ -8645,12 +8645,12 @@ gap: 15px;
   border-radius: 10px;
   transform: scale(1);
   transition: transform 8s ease-out;
-  z-index: 0; /* FIX: was 9 — caused content to lose stacking battle */
+  z-index: 0; /* FIX: was 9 â€” caused content to lose stacking battle */
   will-change: transform;
 }
 
-/* ─── DARK GRADIENT OVERLAY ─── */
-/* Moved out of ::before on .hero-bg — now a direct pseudo on .hero-1
+/* â”€â”€â”€ DARK GRADIENT OVERLAY â”€â”€â”€ */
+/* Moved out of ::before on .hero-bg â€” now a direct pseudo on .hero-1
    so z-index stacking is clean and predictable */
 .hero-1::before {
   content: "";
@@ -8666,12 +8666,12 @@ gap: 15px;
   pointer-events: none;
 }
 
-/* ─── KEN BURNS on active slide ─── */
+/* â”€â”€â”€ KEN BURNS on active slide â”€â”€â”€ */
 .hero-section-1 .swiper-slide.swiper-slide-active .hero-bg {
   transform: scale(1.19);
 }
 
-/* ─── CONTAINER PADDING ─── */
+/* â”€â”€â”€ CONTAINER PADDING â”€â”€â”€ */
 .hero-1 .container-fluid {
   position: relative;
   z-index: 9; /* above overlay (1) and bg (0) */
@@ -8693,7 +8693,7 @@ gap: 15px;
   }
 }
 
-/* ─── HERO CONTENT ─── */
+/* â”€â”€â”€ HERO CONTENT â”€â”€â”€ */
 .hero-1 .hero-content {
   position: relative;
   z-index: 9;
@@ -8779,7 +8779,7 @@ gap: 15px;
   transform: translateX(5px);
 }
 
-/* ─── COUNTER STATS ─── */
+/* â”€â”€â”€ COUNTER STATS â”€â”€â”€ */
 .hero-1 .counter-item {
   display: flex;
   align-items: flex-end;
@@ -15972,7 +15972,7 @@ gap: 15px;
     transform: translateY(0px);
   }
 }
-/* ===== Hero Banner (Bootstrap grid handles layout — no flex needed) ===== */
+/* ===== Hero Banner (Bootstrap grid handles layout â€” no flex needed) ===== */
 .hero_banner {
     padding: 40px 0;
 }
@@ -16499,420 +16499,6 @@ gap: 15px;
         max-width: none;
     }
 }
-/* =========================================
-   PSWEB STUDIO WHATSAPP LAUNCHER & WIDGET
-========================================= */
-
-@font-face {
-    font-family: "Font Awesome 6 Brands";
-    font-style: normal;
-    font-weight: 400;
-    font-display: block;
-    src: url(../webfonts/fa-brands-400.woff2) format("woff2"), url(../webfonts/fa-brands-400.ttf) format("truetype");
-}
-
-.psws-whatsapp-launcher {
-    position: fixed !important;
-    right: 25px !important;
-    bottom: 25px !important;
-
-    width: 60px;
-    height: 60px;
-
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-
-    background: #25D366 !important;
-    color: #ffffff !important;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    z-index: 2147483646;
-
-    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45), 0 2px 8px rgba(0, 0, 0, 0.15);
-
-    transition:
-        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 0.25s ease,
-        background-color 0.25s ease;
-}
-
-.psws-whatsapp-launcher:hover {
-    transform: scale(1.1);
-    background: #20bd5a !important;
-    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.55), 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.psws-whatsapp-launcher i {
-    font-size: 34px;
-    color: #ffffff !important;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.psws-whatsapp-launcher svg {
-    width: 50px;
-    height: 50px;
-    display: block;
-}
-
-
-/* =========================================
-   WHATSAPP POPUP
-========================================= */
-
-.psws-whatsapp-popup {
-    position: fixed !important;
-
-    right: 25px !important;
-    bottom: 95px !important;
-
-    width: 360px;
-    max-width: calc(100vw - 30px);
-
-    margin: 0;
-    padding: 0;
-
-    background: #fff;
-
-    border-radius: 12px;
-    overflow: hidden;
-
-    z-index: 2147483647;
-
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.20);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translate3d(0, 15px, 0) scale(0.97);
-
-    transform-origin: bottom right;
-
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0.25s ease;
-}
-
-.psws-whatsapp-popup.active {
-    opacity: 1;
-    visibility: visible;
-
-    transform: translate3d(0, 0, 0) scale(1);
-}
-
-
-/* =========================================
-   HEADER
-========================================= */
-
-.psws-whatsapp-header {
-    height: 70px;
-    padding: 0 18px;
-
-    background: #4AA485;
-
-    display: flex;
-    align-items: center;
-
-    color: #fff;
-}
-
-.psws-whatsapp-header-icon {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-right: 12px;
-
-    flex-shrink: 0;
-
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-}
-
-.psws-whatsapp-header-icon i {
-    font-size: 24px;
-    color: #ffffff !important;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.psws-whatsapp-header-icon svg {
-    width: 38px;
-    height: 38px;
-    display: block;
-}
-
-.psws-whatsapp-header-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.psws-whatsapp-title {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.psws-whatsapp-status {
-    font-size: 12px;
-    margin-top: 3px;
-    opacity: 0.9;
-}
-
-.psws-whatsapp-close {
-    width: 32px;
-    height: 32px;
-
-    margin: 0;
-    padding: 0;
-
-    border: 0;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 50%;
-
-    color: #fff;
-
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.psws-whatsapp-close:hover {
-    background: rgba(255, 255, 255, 0.3);
-    color: #fff;
-}
-
-.psws-whatsapp-close i {
-    font-size: 14px;
-    color: #ffffff !important;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.psws-whatsapp-close svg {
-    width: 16px;
-    height: 16px;
-    display: block;
-}
-
-
-/* =========================================
-   BODY
-========================================= */
-
-.psws-whatsapp-body {
-    min-height: 220px;
-
-    padding: 18px;
-
-    background: linear-gradient(
-        rgba(239, 248, 244, 0.92),
-        rgba(239, 248, 244, 0.92)
-    );
-
-    display: flex;
-    align-items: flex-start;
-}
-
-.psws-whatsapp-message {
-    max-width: 85%;
-
-    background: #fff;
-
-    padding: 12px 14px 8px;
-
-    border-radius: 3px 12px 12px 12px;
-
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.psws-whatsapp-message p {
-    margin: 0;
-
-    color: #333 !important;
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.psws-whatsapp-time {
-    text-align: right;
-
-    margin-top: 5px;
-
-    color: #999;
-
-    font-size: 10px;
-}
-
-
-/* =========================================
-   FOOTER
-========================================= */
-
-.psws-whatsapp-footer {
-    padding: 12px;
-
-    background: #fff;
-
-    border-top: 1px solid #eee;
-}
-
-.psws-whatsapp-form {
-    width: 100%;
-    margin: 0;
-}
-
-.psws-whatsapp-input-wrapper {
-    height: 48px;
-
-    border: 1px solid #e1e7eb;
-    border-radius: 25px;
-
-    display: flex;
-    align-items: center;
-
-    padding: 0 5px 0 14px;
-
-    background: #fff;
-
-    box-sizing: border-box;
-}
-
-.psws-whatsapp-input {
-    flex: 1;
-
-    min-width: 0;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    border: 0;
-    outline: none;
-
-    background: transparent;
-
-    color: #333 !important;
-
-    font-size: 14px;
-
-    box-shadow: none !important;
-}
-
-.psws-whatsapp-input::placeholder {
-    color: #9ca7af;
-}
-
-.psws-whatsapp-send {
-    width: 38px;
-    height: 38px;
-
-    margin: 0;
-    padding: 0;
-
-    flex-shrink: 0;
-
-    border: 0;
-    border-radius: 50%;
-
-    background: #25D366;
-    color: #ffffff;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-}
-
-.psws-whatsapp-send:hover {
-    background: #20bd5a;
-
-    transform: scale(1.05);
-}
-
-.psws-whatsapp-send i {
-    font-size: 15px;
-    color: #ffffff !important;
-    line-height: 1;
-    margin-left: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.psws-whatsapp-send svg {
-    width: 19px;
-    height: 19px;
-    display: block;
-}
-
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 480px) {
-
-    .psws-whatsapp-launcher {
-        right: 16px !important;
-        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
-
-        width: 55px;
-        height: 55px;
-    }
-
-    .psws-whatsapp-launcher i {
-        font-size: 30px;
-    }
-
-    .psws-whatsapp-popup {
-        right: 15px !important;
-
-        bottom: calc(
-            82px + env(safe-area-inset-bottom)
-        ) !important;
-
-        width: calc(100vw - 30px);
-
-        max-width: none;
-    }
-
-    .psws-whatsapp-body {
-        min-height: 200px;
-    }
-}
-
-
 .psm-overlay.active {
     opacity: 1 !important;
     visibility: visible !important;
@@ -17277,18 +16863,7 @@ gap: 15px;
 
     .bottom-nav-item:hover {
         color: var(--theme-2);
-    }
-
-    /* Elevate WhatsApp launcher on mobile so it doesn't overlap the bottom nav */
-    .psws-whatsapp-launcher {
-        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-
-    .psws-whatsapp-popup {
-        bottom: calc(148px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-
-    /* Add clearance at the bottom of pages on mobile so footer content isn't hidden */
+    }`r`n/* Add clearance at the bottom of pages on mobile so footer content isn't hidden */
     footer.footer-section {
         padding-bottom: 75px !important;
     }
@@ -17303,14 +16878,14 @@ gap: 15px;
 
 
 /* ============================================================
-   UPGRADED FOOTER — additional styles
+   UPGRADED FOOTER â€” additional styles
    ============================================================ */
 
 /* Brand column logo + tagline */
 .footer-logo img { display: block; }
 .footer-desc { font-size: 14px; line-height: 1.75; color: var(--text, #aaa); max-width: 260px; }
 
-/* Social icons in footer — align & spacing */
+/* Social icons in footer â€” align & spacing */
 .single-footer-widget .social-icon a {
     display: inline-flex;
     align-items: center;
@@ -17329,7 +16904,7 @@ gap: 15px;
     color: #fff;
 }
 
-/* Footer bottom bar — flex between copyright and links */
+/* Footer bottom bar â€” flex between copyright and links */
 .footer-bottom .footer-wrapper .text-item {
     display: flex;
     align-items: center;
@@ -17361,7 +16936,7 @@ gap: 15px;
 
 
 /* ============================================================
-   UPGRADED FOOTER — IMAGE LAYOUT (PSWEB STUDIO PRO)
+   UPGRADED FOOTER â€” IMAGE LAYOUT (PSWEB STUDIO PRO)
    Matches reference image:
    - Left brand hero card with dark skyline banner, logo & address
    - 4-column structured text navigation with blue top underline
@@ -17973,29 +17548,7 @@ background: var(--theme);
         background: rgba(13, 156, 224, 0.14);
         color: var(--theme-2, #163e8e) !important;
         transform: translateY(-1px) !important;
-    }
-
-    /* Compact WhatsApp FAB clear of bottom tab bar */
-    .psws-whatsapp-launcher {
-        width: 48px !important;
-        height: 48px !important;
-        right: 14px !important;
-        bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
-        font-size: 24px !important;
-        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38) !important;
-    }
-
-    .psws-whatsapp-popup {
-        right: 12px !important;
-        left: 12px !important;
-        width: auto !important;
-        max-width: 360px;
-        margin-left: auto;
-        bottom: calc(138px + env(safe-area-inset-bottom, 0px)) !important;
-        border-radius: 20px !important;
-    }
-
-    /* Footer clearance for bottom tab bar */
+    }`r`n/* Footer clearance for bottom tab bar */
     footer.footer-section,
     footer.psws-pro-footer {
         padding-top: 38px !important;
