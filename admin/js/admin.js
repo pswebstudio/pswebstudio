@@ -22,18 +22,18 @@ function escapeHtml(value) {
 
 // ============ Auth Check ============
 async function checkAuth() {
-    const isAuth = await api.isAuthenticated();
-    if (!isAuth) {
-        window.location.href = 'login.html';
-        return false;
-    }
-    
     try {
+        const isAuth = await api.isAuthenticated();
+        if (!isAuth) {
+            window.location.href = 'login.html';
+            return false;
+        }
         const user = await api.getCurrentUser();
         $('#adminUser').textContent = user.email;
         return true;
     } catch (error) {
-        console.error('Error getting user:', error);
+        console.error('Error checking session:', error);
+        window.location.href = 'login.html';
         return false;
     }
 }
