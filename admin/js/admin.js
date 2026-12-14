@@ -22,13 +22,14 @@ function escapeHtml(value) {
 
 // ============ Auth Check ============
 async function checkAuth() {
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Session check timed out')), 8000));
     try {
-        const isAuth = await api.isAuthenticated();
+        const isAuth = await Promise.race([api.isAuthenticated(), timeout]);
         if (!isAuth) {
             window.location.href = 'login.html';
             return false;
         }
-        const user = await api.getCurrentUser();
+        const user = await Promise.race([api.getCurrentUser(), timeout]);
         $('#adminUser').textContent = user.email;
         return true;
     } catch (error) {
