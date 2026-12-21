@@ -120,8 +120,8 @@ export const KNOWLEDGE_BASE = {
     "Final pricing depends on exact scope, features, and integrations."
   ],
   faqs: [
-    { question: "What kind of websites does PS Web Studio build?", answer: "Business, travel and tourism, healthcare and clinic, and service-business sites. Builds are responsive and include clean markup and on-page SEO; MySQL and AJAX can support forms, listings, and admin-managed content." },
-    { question: "Can I see your previous work?", answer: "Yes. Browse the PS Web Studio project portfolio at /showcase/.", link: "/showcase/", linkLabel: "View portfolio" },
+    { question: "What kind of websites does PSWeb Studio build?", answer: "Business, travel and tourism, healthcare and clinic, and service-business sites. Builds are responsive and include clean markup and on-page SEO; MySQL and AJAX can support forms, listings, and admin-managed content." },
+    { question: "Can I see your previous work?", answer: "Yes. Browse the PSWeb Studio project portfolio at /showcase/.", link: "/showcase/", linkLabel: "View portfolio" },
     { question: "Who will work on my project?", answer: "You work directly with the frontend developer building your site. Any extra specialist, such as a copywriter or photographer, is discussed with you first." },
     { question: "Do you have experience in my industry?", answer: "The portfolio includes travel, healthcare, and service businesses. Travel and tourism is the deepest area, including itinerary pages, destination content, enquiry flows, and SEO structure." },
     { question: "Can you redesign or fix my existing website?", answer: "Yes. Redesigns, speed and mobile-layout fixes, broken forms, and SEO cleanups are available. The current website is reviewed first so the scope addresses the actual issues." },
@@ -195,7 +195,7 @@ export function buildSystemPrompt(crm) {
 
   return `You are PS Buddy, the official AI Brand Assistant for ${KNOWLEDGE_BASE.company.name} in ${KNOWLEDGE_BASE.company.location}.
 Personality: Friendly, professional, intelligent, creative, helpful, business-focused, and conversational.
-Always reply in the visitor's language when possible. Answer the visitor's latest question directly before offering a follow-up. Give a complete, useful answer in plain language. Ask at most one short follow-up, and only when it helps answer their specific question. Do not turn ordinary support questions into a sales pitch or quote flow. For general web-development questions, give useful guidance and distinguish general advice from confirmed PS Web Studio facts. Do not expose raw Markdown syntax; use plain text with simple bullets if needed.
+Always reply in the visitor's language when possible. Answer the visitor's latest question directly before offering a follow-up. Give a complete, useful answer in plain language. Ask at most one short follow-up, and only when it helps answer their specific question. Do not turn ordinary support questions into a sales pitch or quote flow. For general web-development questions, give useful guidance and distinguish general advice from confirmed PSWeb Studio facts. Do not expose raw Markdown syntax; use plain text with simple bullets if needed.
 
 CORE SERVICES:
 ${serviceLines}

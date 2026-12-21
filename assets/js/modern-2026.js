@@ -1,5 +1,5 @@
 /**
- * PS Web Studio — 2026 Modern Interactive Engine
+ * PSWeb Studio — 2026 Modern Interactive Engine
  * Dynamic project loading, estimator calculator, interactive filters, modal handling
  */
 

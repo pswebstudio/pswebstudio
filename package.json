@@ -1,7 +1,7 @@
 {
   "name": "pswebstudio",
   "version": "1.0.0",
-  "description": "PS Web Studio - Custom Website Development & CMS",
+  "description": "PSWeb Studio - Custom Website Development & CMS",
   "type": "module",
   "main": "index.html",
   "scripts": {
@@ -19,7 +19,7 @@
     "portfolio",
     "pswebstudio"
   ],
-  "author": "PS Web Studio",
+  "author": "PSWeb Studio",
   "license": "MIT",
   "dependencies": {
     "@supabase/supabase-js": "^2.39.0",

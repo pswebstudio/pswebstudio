@@ -78,7 +78,7 @@ async function saveCrmLead(args, meta) {
     if (!res.ok) {
       return { ok: false, error: "Failed to save lead to CRM." };
     }
-    return { ok: true, message: "Lead saved to PS Web Studio CRM." };
+    return { ok: true, message: "Lead saved to PSWeb Studio CRM." };
   } catch (_) {
     return { ok: false, error: "CRM connection error." };
   }
@@ -95,7 +95,7 @@ function buildInstructions(crm) {
     ? crm.blogs.map((b) => `- ${b.title}${b.category ? ` (${b.category})` : ""}`).join("\n")
     : "";
 
-  return `You are PS Buddy, the advanced AI assistant for PS Web Studio in India.
+  return `You are PS Buddy, the advanced AI assistant for PSWeb Studio in India.
 Answer every visitor question clearly, warmly, and concisely. Use the live CRM/portfolio data below so your answers are accurate and grounded.
 
 Business Facts:
@@ -119,7 +119,7 @@ const TOOLS = [
   {
     type: "function",
     name: "save_crm_lead",
-    description: "Save a qualified visitor lead into the PS Web Studio CRM when the user provides their name and at least a phone number or email.",
+    description: "Save a qualified visitor lead into the PSWeb Studio CRM when the user provides their name and at least a phone number or email.",
     parameters: {
       type: "object",
       properties: {

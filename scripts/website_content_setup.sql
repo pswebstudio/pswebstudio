@@ -1,4 +1,4 @@
--- Website content setup for the PS Web Studio CRM
+-- Website content setup for the PSWeb Studio CRM
 -- Run once in the Supabase SQL editor. Safe to re-run; nothing is dropped.
 
 -- ---------------------------------------------------------------------------
@@ -95,14 +95,14 @@ GRANT ALL ON public.site_settings TO authenticated, service_role;
 INSERT INTO public.site_settings (id, site_name, meta_title, meta_description, contact_email, phone_number, address, footer_content, copyright_text)
 VALUES (
     1,
-    'PS Web Studio',
-    'PS Web Studio — Web Design & Development',
-    'PS Web Studio builds fast, responsive, SEO-friendly websites for businesses across travel, healthcare and services.',
+    'PSWeb Studio',
+    'PSWeb Studio — Web Design & Development',
+    'PSWeb Studio builds fast, responsive, SEO-friendly websites for businesses across travel, healthcare and services.',
     'pswebstudio.dev@gmail.com',
     '+91 87934 00545',
     'India',
-    'PS Web Studio builds fast, responsive, SEO-friendly websites for growing businesses.',
-    '© 2026 PS Web Studio. All rights reserved.'
+    'PSWeb Studio builds fast, responsive, SEO-friendly websites for growing businesses.',
+    '© 2026 PSWeb Studio. All rights reserved.'
 )
 ON CONFLICT (id) DO NOTHING;
 

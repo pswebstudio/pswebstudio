@@ -1,5 +1,5 @@
 /**
- * form-handler.js — Centralized Form & Quote Modal Handler for PS Web Studio
+ * form-handler.js — Centralized Form & Quote Modal Handler for PSWeb Studio
  * 
  * Handles all website forms:
  * 1. Offcanvas Contact Form / Triggers
@@ -44,7 +44,7 @@
         });
     }
 
-    // Mirrors every website enquiry into the PS Web Studio CRM (chatbot_leads)
+    // Mirrors every website enquiry into the PSWeb Studio CRM (chatbot_leads)
     // through the Netlify function that holds the service-role key.
     function sendToCrm(payload) {
         try {
@@ -600,7 +600,7 @@
             handleNewsletter(form);
         });
 
-        console.log('✅ PS Web Studio — Central Form Handler Active (Supabase DB + EmailJS: ' + RECIPIENT_EMAIL + ')');
+        console.log('✅ PSWeb Studio — Central Form Handler Active (Supabase DB + EmailJS: ' + RECIPIENT_EMAIL + ')');
     }
 
     if (document.readyState === 'loading') {

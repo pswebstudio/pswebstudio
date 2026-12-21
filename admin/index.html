@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>PS Web Studio CMS · Admin</title>
+    <title>PSWeb Studio CMS · Admin</title>
     <link rel="icon" type="image/x-icon" href="../assets/img/favico/favicon.ico">
     <meta name="theme-color" content="#0d2a52">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -490,7 +490,7 @@
         }
 
         /* ============================================================
-           CRM — brand workspace (PS Web Studio blues)
+           CRM — brand workspace (PSWeb Studio blues)
            ============================================================ */
         .crm-hero.crm-pro-hero {
             position: relative;
@@ -2187,7 +2187,7 @@
     <header class="ad-topbar">
         <div class="ad-brand">
             <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><i class="fa-solid fa-angles-left"></i></button>
-            <a href="#" aria-label="PS Web Studio admin"><img src="../assets/img/logo/psweb-logo.png" alt="PS Web Studio logo"></a>
+            <a href="#" aria-label="PSWeb Studio admin"><img src="../assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
         </div>
         <button class="global-search-btn" id="globalSearchBtn" type="button" aria-label="Search or jump to (Control K)" title="Search or jump to (Ctrl+K)">
             <span class="gs-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
@@ -2233,21 +2233,6 @@
                 <li class="ad-nav-sep" aria-hidden="true"></li>
                 <li><a class="ad-link" id="viewSiteLink" href="../" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View site</a></li>
             </ul>
-            <div class="ad-side-foot">
-                <div class="ad-side-help">
-                    <span class="ad-side-help-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
-                    <div class="ad-side-help-body">
-                        <strong>Pro tip</strong>
-                        <p>Press <kbd class="cmd-k">Ctrl K</kbd> anywhere to search leads and jump to any action.</p>
-                        <button type="button" id="sidePaletteBtn" class="ad-side-help-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Quick search <kbd class="cmd-k">Ctrl K</kbd></button>
-                    </div>
-                </div>
-                <div class="ad-side-user">
-                    <span class="su-avatar" id="sideUserAvatar">PS</span>
-                    <span class="su-meta"><strong id="sideUserName">Administrator</strong><span id="sideUserEmail">Signed in</span></span>
-                    <span class="su-dot" title="Online" aria-hidden="true"></span>
-                </div>
-            </div>
         </aside>
 
         <main class="ad-content">
@@ -2605,7 +2590,7 @@
             }).join('');
 
             return `
-                <div class="ad-head"><div><span class="ad-eyebrow">PS Web Studio · CRM</span><h1>Dashboard</h1><p>Your sales pipeline, follow-ups, and latest customer activity.</p></div><button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button></div>
+                <div class="ad-head"><div><span class="ad-eyebrow">PSWeb Studio · CRM</span><h1>Dashboard</h1><p>Your sales pipeline, follow-ups, and latest customer activity.</p></div><button class="ad-btn primary" data-crm-action="new-lead"><i class="fa-solid fa-plus"></i> Add lead</button></div>
                 <div class="crm-dashboard-kpis">
                     <div class="ad-card ad-stat"><div><small>Total leads</small><b>${leads.length}</b><span class="crm-kpi-note">${leads.filter(l => l.created_at && new Date(l.created_at) >= new Date(Date.now() - 7 * 86400000)).length} added this week</span></div><i class="fa-solid fa-bullseye"></i></div>
                     <div class="ad-card ad-stat"><div><small>Active opportunities</small><b>${openLeads.length}</b><span class="crm-kpi-note">Open in your pipeline</span></div><i class="fa-solid fa-arrow-trend-up"></i></div>
@@ -2977,7 +2962,7 @@
             const title = document.getElementById('modalTitle');
             const body = document.getElementById('modalBody');
 
-            let blog = { title: '', slug: '', category: '', author: 'PS Web Studio', date: '', comments: 0, excerpt: '', content: '', tags: [], image: '' };
+            let blog = { title: '', slug: '', category: '', author: 'PSWeb Studio', date: '', comments: 0, excerpt: '', content: '', tags: [], image: '' };
 
             if (id) {
                 const { data, error } = await supabase.from('blogs').select('*').eq('id', id).single();
@@ -2999,7 +2984,7 @@
                                 <div class="mb-3"><label class="form-label" for="b_slug">URL slug</label><input type="text" class="form-control" id="b_slug" value="${val(blog.slug)}">
                                     <div class="ad-hint">${id ? 'Changing this breaks existing links to the post.' : 'Filled in from the title. Edit if needed.'}</div></div>
                                 <div class="mb-3"><label class="form-label" for="b_category">Category</label><input type="text" class="form-control" id="b_category" value="${val(blog.category)}"></div>
-                                <div class="mb-3"><label class="form-label" for="b_author">Author</label><input type="text" class="form-control" id="b_author" value="${val(blog.author || 'PS Web Studio')}"></div>
+                                <div class="mb-3"><label class="form-label" for="b_author">Author</label><input type="text" class="form-control" id="b_author" value="${val(blog.author || 'PSWeb Studio')}"></div>
                                 <div class="row g-3">
                                     <div class="col-8"><label class="form-label" for="b_date">Date</label><input type="text" class="form-control" id="b_date" value="${val(blog.date)}" placeholder="15 September 2026"></div>
                                     <div class="col-4"><label class="form-label" for="b_comments">Comments</label><input type="number" min="0" class="form-control" id="b_comments" value="${Number(blog.comments) || 0}"></div>

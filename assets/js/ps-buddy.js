@@ -47,7 +47,7 @@
                 <span class="ps-buddy-avatar">${mascot}</span>
                 <span class="ps-buddy-heading">
                     <strong id="ps-buddy-title">PS Buddy</strong>
-                    <span>PS Web Studio assistant</span>
+                    <span>PSWeb Studio assistant</span>
                     <span class="ps-buddy-status"><span aria-hidden="true"></span>Available</span>
                 </span>
                 <button type="button" class="ps-buddy-minimize" aria-label="Minimize chat" title="Minimize chat">−</button>
@@ -466,7 +466,7 @@
         const brief = projectBrief;
         projectBrief = null;
         const summary = [
-            "Hi PS Web Studio! I'd like to discuss a project.",
+            "Hi PSWeb Studio! I'd like to discuss a project.",
             "Project: " + brief.project,
             "Industry: " + brief.industry,
             "Budget: " + brief.budget,
@@ -488,7 +488,7 @@
 
         if (/\b(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(query)) {
             return {
-                text: "Hi! I'm PS Buddy, your PS Web Studio guide. I can help with services, pricing, past projects or starting a project."
+                text: "Hi! I'm PS Buddy, your PSWeb Studio guide. I can help with services, pricing, past projects or starting a project."
             };
         }
         if (/\b(price|pricing|cost|budget|how much|quote|package|packages)\b/.test(query)) {
@@ -505,7 +505,7 @@
         }
         if (/\b(service|services|what do you do|offer|build|website|redesign|booking|crm|dashboard)\b/.test(query)) {
             return {
-                text: "PS Web Studio builds responsive business websites, redesigns, custom web apps and portals, travel booking platforms, CRM/admin dashboards, and speed or on-page SEO improvements.",
+                text: "PSWeb Studio builds responsive business websites, redesigns, custom web apps and portals, travel booking platforms, CRM/admin dashboards, and speed or on-page SEO improvements.",
                 actions: [{ label: "View services", href: pageUrl("service.html"), primary: true }]
             };
         }
@@ -532,7 +532,7 @@
         }
         if (/\b(contact|email|phone|call|whatsapp|talk|human|team|person|reach)\b/.test(query)) {
             return {
-                text: "You can reach PS Web Studio on WhatsApp at +91 87934 00545 or by email at pswebstudio.dev@gmail.com.",
+                text: "You can reach PSWeb Studio on WhatsApp at +91 87934 00545 or by email at pswebstudio.dev@gmail.com.",
                 actions: [
                     { label: "Chat on WhatsApp", href: whatsappUrl + "?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question.", primary: true, external: true },
                     { label: "Contact page", href: pageUrl("contact.html") }
@@ -547,7 +547,7 @@
         }
 
         return {
-            text: "I don't want to guess about that. Try asking about services, pricing, project timelines or support, or message the PS Web Studio team directly.",
+            text: "I don't want to guess about that. Try asking about services, pricing, project timelines or support, or message the PSWeb Studio team directly.",
             actions: [
                 { label: "Start a project", href: pageUrl("contact.html"), primary: true },
                 { label: "Message the team", href: whatsappUrl + "?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question.", external: true }

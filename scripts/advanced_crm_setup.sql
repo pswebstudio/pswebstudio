@@ -1,4 +1,4 @@
--- Advanced CRM setup for PS Web Studio
+-- Advanced CRM setup for PSWeb Studio
 -- Run once in the Supabase SQL editor AFTER chatbot_crm_setup.sql and psbuddy_crm_migration.sql.
 -- This migration is additive and non-destructive: existing leads are kept.
 

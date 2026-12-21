@@ -1,5 +1,5 @@
 /**
- * cms.js — Reads website content managed from the PS Web Studio CRM.
+ * cms.js — Reads website content managed from the PSWeb Studio CRM.
  *
  * The admin panel (Leads CRM) writes to:
  *   - services        (Services screen)
@@ -126,7 +126,7 @@
             var rating = Math.max(1, Math.min(5, Number(t.rating) || 5));
             var stars = '★★★★★'.slice(0, rating) + '☆☆☆☆☆'.slice(0, 5 - rating);
             var person = esc(t.client_name || 'Client');
-            var company = t.company_name ? esc(t.company_name) : 'PS Web Studio client';
+            var company = t.company_name ? esc(t.company_name) : 'PSWeb Studio client';
             return '' +
                 '<article class="swiper-slide psws-review-card">' +
                     '<span class="psws-review-label"><i class="fa-solid fa-circle-check"></i> Client review</span>' +

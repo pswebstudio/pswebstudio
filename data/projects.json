@@ -2,7 +2,7 @@
   "projects": {
     "andaman-dmc": {
       "title": "Andaman DMC",
-      "description": "A comprehensive travel and tour management platform built by PS Web Studio that streamlines destination management operations with powerful booking and content management capabilities. This all-in-one solution enables seamless tour package creation, real-time booking processing, and efficient customer relationship management for travel professionals.",
+      "description": "A comprehensive travel and tour management platform built by PSWeb Studio that streamlines destination management operations with powerful booking and content management capabilities. This all-in-one solution enables seamless tour package creation, real-time booking processing, and efficient customer relationship management for travel professionals.",
       "client": "Andaman DMC Team",
       "industry": "Travel & Tourism",
       "type": "Custom Web Development",
@@ -30,7 +30,7 @@
         "database": "MySQL database design with optimized queries, secure data handling, and efficient relationship management.",
         "deployment": "Professional hosting setup, domain configuration, SSL installation, and performance optimization for fast loading."
       },
-      "testimonial": "PS Web Studio delivered a professional, feature-rich platform that exceeded our expectations. The booking system works flawlessly, and the admin panel makes content management effortless. Our business operations have become significantly more efficient.",
+      "testimonial": "PSWeb Studio delivered a professional, feature-rich platform that exceeded our expectations. The booking system works flawlessly, and the admin panel makes content management effortless. Our business operations have become significantly more efficient.",
       "testimonialAuthor": "Andaman DMC Team",
       "liveUrl": "https://www.andamandmc.com"
     },
@@ -65,7 +65,7 @@
         "database": "MongoDB database with optimized schemas for bookings, user profiles, travel packages, and reviews.",
         "deployment": "AWS Cloud deployment with auto-scaling, CDN integration, and disaster recovery capabilities."
       },
-      "testimonial": "The Andaman Vacations platform has transformed our business. The booking system is seamless, and our customers love the easy-to-use interface. PS Web Studio delivered beyond our expectations with exceptional quality and attention to detail.",
+      "testimonial": "The Andaman Vacations platform has transformed our business. The booking system is seamless, and our customers love the easy-to-use interface. PSWeb Studio delivered beyond our expectations with exceptional quality and attention to detail.",
       "testimonialAuthor": "Andaman Vacations Team",
       "liveUrl": "https://www.andaman.vacations"
     },
@@ -98,7 +98,7 @@
         "database": "MySQL database for tour packages, bookings, customer data, and guide management.",
         "deployment": "Shared hosting with CDN integration and SSL configuration for security."
       },
-      "testimonial": "PS Web Studio understood our local expertise and built a platform that truly showcases it. Our customers love the easy booking process and the authentic experiences we offer. Highly recommended!",
+      "testimonial": "PSWeb Studio understood our local expertise and built a platform that truly showcases it. Our customers love the easy booking process and the authentic experiences we offer. Highly recommended!",
       "testimonialAuthor": "Andaman Travel Agent",
       "liveUrl": "https://www.andamantravelagent.com"
     },
@@ -197,7 +197,7 @@
         "database": "MySQL for efficient data management, booking processing, and content organization.",
         "deployment": "Optimized hosting for fast loading speeds and reliable performance."
       },
-      "testimonial": "PS Web Studio created a beautiful platform that truly represents MP's heritage. The wildlife tour bookings have increased significantly since the launch. Their understanding of our requirements was exceptional.",
+      "testimonial": "PSWeb Studio created a beautiful platform that truly represents MP's heritage. The wildlife tour bookings have increased significantly since the launch. Their understanding of our requirements was exceptional.",
       "testimonialAuthor": "MPDMC Team",
       "liveUrl": "https://www.mpdmc.com"
     },
@@ -263,7 +263,7 @@
         "database": "MongoDB for flexible data management, content storage, and user profiles.",
         "deployment": "Cloud deployment with CDN for global reach and optimal performance."
       },
-      "testimonial": "Markaa now has a professional platform that represents our brand perfectly. The group tour management feature is outstanding and has significantly improved our operational efficiency. PS Web Studio delivered exceptional quality.",
+      "testimonial": "Markaa now has a professional platform that represents our brand perfectly. The group tour management feature is outstanding and has significantly improved our operational efficiency. PSWeb Studio delivered exceptional quality.",
       "testimonialAuthor": "Markaa Team",
       "liveUrl": "https://www.markaa.in"
     }

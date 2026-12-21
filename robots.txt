@@ -1,9 +1,9 @@
 # ==================================================
-# PS Web Studio - robots.txt
+# PSWeb Studio - robots.txt
 # ==================================================
 User-agent: *
 # Disallow indexing of client project detail and showcase pages
-# Prevents PS Web Studio from competing with client brand/domain searches
+# Prevents PSWeb Studio from competing with client brand/domain searches
 Disallow: /project.html
 Disallow: /showcase/
 Disallow: /admin/

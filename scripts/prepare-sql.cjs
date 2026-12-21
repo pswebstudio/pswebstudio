@@ -4,7 +4,7 @@ const srcPath = 'C:/Users/sarda/.gemini/antigravity/brain/8147c555-4110-4377-b5c
 const sqlInsert = fs.readFileSync(srcPath, 'utf8');
 
 const tableDefinition = `-- ==============================================================================
--- PS Web Studio: projects table creation, RLS security policies, and indexes
+-- PSWeb Studio: projects table creation, RLS security policies, and indexes
 -- ==============================================================================
 
 CREATE TABLE IF NOT EXISTS public.projects (

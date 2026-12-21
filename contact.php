@@ -17,7 +17,7 @@
 
         // Set recipient email address
         $recipient = "pswebstudio.dev@gmail.com";
-        $email_subject = "New Contact Form Submission: " . ($subject_field ?: "PS Web Studio Inquiry");
+        $email_subject = "New Contact Form Submission: " . ($subject_field ?: "PSWeb Studio Inquiry");
 
         // Build the email content.
         $email_content = "Name: $name\n";
