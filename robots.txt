@@ -22,3 +22,10 @@ Allow: /contact.html
 Allow: /blog.html
 Allow: /blog-detail.html
 Allow: /faq.html
+Allow: /services/
+Allow: /industries/
+Allow: /industries.html
+Allow: /privacy.html
+Allow: /terms.html
+
+Sitemap: https://pswebstudio.netlify.app/sitemap.xml
