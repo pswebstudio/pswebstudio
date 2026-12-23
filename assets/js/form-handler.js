@@ -14,6 +14,9 @@
 (function () {
     'use strict';
 
+    // Resolve the site root from this script's URL so clean links also work in subfolders.
+    const SITE_ROOT_URL = new URL('../../', (document.currentScript && document.currentScript.src) || window.location.href);
+
     // ========================
     // CONFIGURATION
     // ========================
@@ -178,7 +181,7 @@
         var modal = document.getElementById('contactModal');
         if (!modal) {
             console.warn('contactModal not found on page');
-            window.location.href = 'contact.html';
+            window.location.href = new URL('contact', SITE_ROOT_URL).href;
             return;
         }
 

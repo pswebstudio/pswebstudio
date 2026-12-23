@@ -89,11 +89,11 @@ export const KNOWLEDGE_BASE = {
     whatsapp: "+91 87934 00545",
     email: "pswebstudio.dev@gmail.com",
     pages: {
-      contact: "/contact.html",
-      services: "/service.html",
-      pricing: "/pricing.html",
+      contact: "/contact",
+      services: "/service",
+      pricing: "/pricing",
       portfolio: "/showcase/",
-      faq: "/faq.html"
+      faq: "/faq"
     }
   },
   services: [

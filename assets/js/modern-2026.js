@@ -73,7 +73,7 @@ const fallbackProjects = [
     description: "Modern clinical records dashboard, appointment scheduling calendar, and patient history interface with real-time AJAX sync.",
     image: "assets/img/project-banner/hospital-crm-dashboard-thumb.png",
     tech: ["Vue.js", "Chart.js", "REST APIs", "Tailwind CSS"],
-    live_url: "project.html?project=hospital-crm",
+    live_url: "project?project=hospital-crm",
     speed: "⚡ Realtime",
     score: "98/100"
   },
@@ -112,7 +112,7 @@ const fallbackProjects = [
     description: "Corporate digital identity and client lead generation portal with streamlined UI/UX and CRM integration.",
     image: "assets/img/project-banner/markaa.png",
     tech: ["HTML5", "CSS3", "JavaScript", "PHP"],
-    live_url: "project.html?project=markaa",
+    live_url: "project?project=markaa",
     speed: "⚡ 0.7s Load",
     score: "99/100"
   },
@@ -175,7 +175,7 @@ async function initProjects() {
           description: p.description || 'Custom high-performance web development with responsive frontend and optimized database.',
           image: `assets/img/project-banner/${imageName}`,
           tech: p.tech_stack ? (Array.isArray(p.tech_stack) ? p.tech_stack : (p.tech_stack.frontend || ['HTML5', 'CSS3', 'JS'])) : ['HTML5', 'CSS3', 'JavaScript', 'MySQL'],
-          live_url: p.live_url || `project.html?project=${slug}`,
+          live_url: p.live_url || `project?project=${slug}`,
           speed: '⚡ <0.8s Load',
           score: '99/100'
         };
@@ -221,7 +221,7 @@ function renderProjects(filterCategory = 'all') {
         </div>
         <div class="project-details">
           <h3 class="project-title-link">
-            <a href="project.html?project=${p.slug}">${p.title}</a>
+            <a href="project?project=${p.slug}">${p.title}</a>
             <span style="font-size:12px; color:var(--accent-emerald);"><i class="fas fa-check-circle"></i> ${p.score}</span>
           </h3>
           <p class="project-desc">${p.description}</p>
@@ -229,7 +229,7 @@ function renderProjects(filterCategory = 'all') {
             ${techPills}
           </div>
           <div class="project-footer-actions">
-            <a href="project.html?project=${p.slug}" class="project-link-btn">
+            <a href="project?project=${p.slug}" class="project-link-btn">
               Case Study <i class="fas fa-arrow-right"></i>
             </a>
             ${p.live_url && p.live_url.startsWith('http') ? `

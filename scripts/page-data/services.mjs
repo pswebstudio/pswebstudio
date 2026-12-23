@@ -1,4 +1,4 @@
-// Service landing page content. Every entry renders at /services/<slug>.html.
+// Service landing page content. Every entry renders at /services/<slug>.
 // Copy is intentionally written per service: no shared problem/solution/FAQ text.
 
 export const services = [

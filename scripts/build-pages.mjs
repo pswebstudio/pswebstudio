@@ -3,9 +3,9 @@
  * PSWeb Studio — static landing page builder.
  *
  * Generates:
- *   /services/<slug>.html          (9 service pages)
- *   /industries/<slug>.html        (15 industry landing pages)
- *   /industries.html               (industry hub)
+ *   /services/<slug>               (9 service pages)
+ *   /industries/<slug>             (15 industry landing pages)
+ *   /industries                    (industry hub)
  *   /sitemap.xml
  *
  * Content lives in scripts/page-data/*.mjs so pages stay consistent while every
@@ -59,11 +59,11 @@ function header(active = '', base = P) {
     <a class="lp-skip" href="#main-content">Skip to content</a>
 
     <nav class="home-bottom-nav" aria-label="Mobile navigation">
-        <a href="${base}index.html" class="bottom-nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
-        <a href="${base}service.html" class="bottom-nav-item${active === 'services' ? ' active' : ''}"><i class="fa-solid fa-layer-group"></i><span>Services</span></a>
-        <a href="${base}industries.html" class="bottom-nav-item${active === 'industries' ? ' active' : ''}"><i class="fa-solid fa-industry"></i><span>Industries</span></a>
-        <a href="${base}blog.html" class="bottom-nav-item"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a>
-        <a href="${base}contact.html" class="bottom-nav-item"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+        <a href="${base || './'}" class="bottom-nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="${base}service" class="bottom-nav-item${active === 'services' ? ' active' : ''}"><i class="fa-solid fa-layer-group"></i><span>Services</span></a>
+        <a href="${base}industries" class="bottom-nav-item${active === 'industries' ? ' active' : ''}"><i class="fa-solid fa-industry"></i><span>Industries</span></a>
+        <a href="${base}blog" class="bottom-nav-item"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a>
+        <a href="${base}contact" class="bottom-nav-item"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
     </nav>
 
     <div id="preloader" class="preloader"><div class="spinner"></div></div>
@@ -74,7 +74,7 @@ function header(active = '', base = P) {
                 <div class="offcanvas__content">
                     <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                         <div class="offcanvas__logo">
-                            <a href="${base}index.html"><img src="${base}assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="${base || './'}"><img src="${base}assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
                         </div>
                         <div class="offcanvas__close">
                             <button type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
@@ -126,7 +126,7 @@ function header(active = '', base = P) {
                 <div class="header-main">
                     <div class="header-left">
                         <div class="logo">
-                            <a href="${base}index.html" class="header-logo"><img src="${base}assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="${base || './'}" class="header-logo"><img src="${base}assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
                         </div>
                     </div>
                     <div class="header-right d-flex justify-content-end align-items-center">
@@ -134,13 +134,13 @@ function header(active = '', base = P) {
                             <div class="main-menu">
                                 <nav id="mobile-menu" aria-label="Primary navigation">
                                     <ul>
-                                        ${item('home', 'index.html', 'fa-solid fa-house', 'Home')}
-                                        ${item('services', 'service.html', 'fa-solid fa-layer-group', 'Services')}
-                                        ${item('industries', 'industries.html', 'fa-solid fa-industry', 'Industries')}
+                                        ${item('home', base ? '' : './', 'fa-solid fa-house', 'Home')}
+                                        ${item('services', 'service', 'fa-solid fa-layer-group', 'Services')}
+                                        ${item('industries', 'industries', 'fa-solid fa-industry', 'Industries')}
                                         ${item('projects', 'showcase/', 'fa-solid fa-laptop-code', 'Projects')}
-                                        ${item('blog', 'blog.html', 'fa-solid fa-newspaper', 'Blog')}
-                                        ${item('about', 'about.html', 'fa-solid fa-circle-info', 'About')}
-                                        ${item('contact', 'contact.html', 'fa-solid fa-envelope', 'Contact')}
+                                        ${item('blog', 'blog', 'fa-solid fa-newspaper', 'Blog')}
+                                        ${item('about', 'about', 'fa-solid fa-circle-info', 'About')}
+                                        ${item('contact', 'contact', 'fa-solid fa-envelope', 'Contact')}
                                     </ul>
                                 </nav>
                             </div>
@@ -156,20 +156,20 @@ function header(active = '', base = P) {
 
 function footer(base = P) {
   const serviceLinks = [
-    ['Business Website Development', 'services/business-website-development.html'],
-    ['Custom Web Applications', 'services/custom-web-application-development.html'],
-    ['E-commerce Development', 'services/ecommerce-website-development.html'],
-    ['PHP & Laravel Development', 'services/php-laravel-development.html'],
-    ['SEO Services', 'services/seo-services.html'],
-    ['All Services', 'service.html'],
+    ['Business Website Development', 'services/business-website-development'],
+    ['Custom Web Applications', 'services/custom-web-application-development'],
+    ['E-commerce Development', 'services/ecommerce-website-development'],
+    ['PHP & Laravel Development', 'services/php-laravel-development'],
+    ['SEO Services', 'services/seo-services'],
+    ['All Services', 'service'],
   ];
   const industryLinks = [
-    ['Education & Coaching', 'industries/education-coaching.html'],
-    ['Travel & Tourism', 'industries/travel-tourism.html'],
-    ['Healthcare & Clinics', 'industries/healthcare-clinics.html'],
-    ['Real Estate', 'industries/real-estate.html'],
-    ['Restaurants & Cafes', 'industries/restaurants-cafes.html'],
-    ['All Industries', 'industries.html'],
+    ['Education & Coaching', 'industries/education-coaching'],
+    ['Travel & Tourism', 'industries/travel-tourism'],
+    ['Healthcare & Clinics', 'industries/healthcare-clinics'],
+    ['Real Estate', 'industries/real-estate'],
+    ['Restaurants & Cafes', 'industries/restaurants-cafes'],
+    ['All Industries', 'industries'],
   ];
   const li = ([label, href]) => `<li><a href="${base}${href}">${label}</a></li>`;
 
@@ -178,7 +178,7 @@ function footer(base = P) {
         <div class="container">
             <div class="pf-main">
                 <div class="pf-brand">
-                    <a href="${base}index.html" class="pf-brand-link" aria-label="PSWeb Studio home">
+                    <a href="${base || './'}" class="pf-brand-link" aria-label="PSWeb Studio home">
                         <span class="pf-brand-plate"><img src="${base}assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio" width="157" height="44" loading="lazy" decoding="async"></span>
                     </a>
                     <p class="pf-brand-blurb">We're a small, hands-on team building fast, thoughtful websites and web apps for businesses that care about the details.</p>
@@ -210,13 +210,13 @@ function footer(base = P) {
                         <h3><span aria-hidden="true"><i class="fa-solid fa-compass"></i></span> Explore</h3>
                         <ul>
                             <li><a href="${base}showcase/">Our Work</a></li>
-                            <li><a href="${base}pricing.html">Pricing</a></li>
-                            <li><a href="${base}blog.html">Blog &amp; Insights</a></li>
-                            <li><a href="${base}faq.html">FAQ</a></li>
-                            <li><a href="${base}about.html">About Us</a></li>
-                            <li><a href="${base}contact.html">Contact</a></li>
-                            <li><a href="${base}website-packages.html">Website Packages</a></li>
-                            <li><a href="${base}contact.html">Get a Quote</a></li>
+                            <li><a href="${base}pricing">Pricing</a></li>
+                            <li><a href="${base}blog">Blog &amp; Insights</a></li>
+                            <li><a href="${base}faq">FAQ</a></li>
+                            <li><a href="${base}about">About Us</a></li>
+                            <li><a href="${base}contact">Contact</a></li>
+                            <li><a href="${base}website-packages">Website Packages</a></li>
+                            <li><a href="${base}contact">Get a Quote</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -254,8 +254,8 @@ function footer(base = P) {
             <div class="pf-bottom">
                 <div class="pf-bottom-left"><p>&copy; 2026 PSWeb Studio. All rights reserved.</p></div>
                 <div class="pf-bottom-right">
-                    <a href="${base}privacy.html">Privacy Policy</a>
-                    <a href="${base}terms.html">Terms &amp; Conditions</a>
+                    <a href="${base}privacy">Privacy Policy</a>
+                    <a href="${base}terms">Terms &amp; Conditions</a>
                     <a href="#" class="pf-top psws-back-to-top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
                 </div>
             </div>
@@ -624,10 +624,10 @@ function solutionsSection(item, mode) {
     let linkHref;
     let linkLabel;
     if (mode === 'industry') {
-      linkHref = s.service ? `${P}services/${s.service}.html` : `${P}contact.html`;
+      linkHref = s.service ? `${P}services/${s.service}` : `${P}contact`;
       linkLabel = s.service ? `Explore ${serviceBySlug.get(s.service).shortName.toLowerCase()}` : 'Discuss this solution';
     } else {
-      linkHref = `${P}contact.html?service=${item.slug}`;
+      linkHref = `${P}contact?service=${item.slug}`;
       linkLabel = 'Discuss this option';
     }
     return `
@@ -704,11 +704,11 @@ function faqSection(item) {
 function relatedSection({ services: svcSlugs, industries: indSlugs, heading, lead }) {
   const svcCards = (svcSlugs || []).map((slug) => {
     const s = serviceBySlug.get(slug);
-    return `<a class="lp-mini-card" href="${P}services/${s.slug}.html"><span class="lp-mini-ico"><i class="${s.icon}"></i></span><div><h3>${esc(s.name)}</h3><p>${esc(s.card)}</p><span>View service <i class="fa-solid fa-arrow-right"></i></span></div></a>`;
+    return `<a class="lp-mini-card" href="${P}services/${s.slug}"><span class="lp-mini-ico"><i class="${s.icon}"></i></span><div><h3>${esc(s.name)}</h3><p>${esc(s.card)}</p><span>View service <i class="fa-solid fa-arrow-right"></i></span></div></a>`;
   }).join('');
   const indCards = (indSlugs || []).map((slug) => {
     const ind = industryBySlug.get(slug);
-    return `<a class="lp-mini-card" href="${P}industries/${ind.slug}.html"><span class="lp-mini-ico"><i class="${ind.icon}"></i></span><div><h3>${esc(ind.name)}</h3><p>${esc(ind.card)}</p><span>View industry page <i class="fa-solid fa-arrow-right"></i></span></div></a>`;
+    return `<a class="lp-mini-card" href="${P}industries/${ind.slug}"><span class="lp-mini-ico"><i class="${ind.icon}"></i></span><div><h3>${esc(ind.name)}</h3><p>${esc(ind.card)}</p><span>View industry page <i class="fa-solid fa-arrow-right"></i></span></div></a>`;
   }).join('');
 
   return `
@@ -719,11 +719,11 @@ function relatedSection({ services: svcSlugs, industries: indSlugs, heading, lea
                     ${svcCards}${indCards}
                 </div>
                 <div class="lp-link-row">
-                    <a href="${P}service.html"><i class="fa-solid fa-layer-group"></i> All services</a>
-                    <a href="${P}industries.html"><i class="fa-solid fa-industry"></i> All industries</a>
-                    <a href="${P}website-packages.html"><i class="fa-solid fa-box-open"></i> Website packages</a>
-                    <a href="${P}pricing.html"><i class="fa-solid fa-tags"></i> Pricing guide</a>
-                    <a href="${P}faq.html"><i class="fa-solid fa-circle-question"></i> General FAQs</a>
+                    <a href="${P}service"><i class="fa-solid fa-layer-group"></i> All services</a>
+                    <a href="${P}industries"><i class="fa-solid fa-industry"></i> All industries</a>
+                    <a href="${P}website-packages"><i class="fa-solid fa-box-open"></i> Website packages</a>
+                    <a href="${P}pricing"><i class="fa-solid fa-tags"></i> Pricing guide</a>
+                    <a href="${P}faq"><i class="fa-solid fa-circle-question"></i> General FAQs</a>
                 </div>
             </div>
         </section>`;
@@ -756,16 +756,16 @@ const floatingWa = (message) => `
 /* Service pages                                                              */
 /* -------------------------------------------------------------------------- */
 function renderService(s) {
-  const canonical = `${SITE}/services/${s.slug}.html`;
+  const canonical = `${SITE}/services/${s.slug}`;
   const waMessage = `Hi PSWeb Studio, I'd like to discuss ${s.name} for my business.`;
   const trail = [
-    { name: 'Home', href: `${P}index.html` },
-    { name: 'Services', href: `${P}service.html` },
+    { name: 'Home', href: `${P}` },
+    { name: 'Services', href: `${P}service` },
     { name: s.name },
   ];
   const crumbTrail = [
     { name: 'Home', url: `${SITE}/` },
-    { name: 'Services', url: `${SITE}/service.html` },
+    { name: 'Services', url: `${SITE}/service` },
     { name: s.name, url: canonical },
   ];
   const schema = {
@@ -862,16 +862,16 @@ ${floatingWa(waMessage)}`;
 /* Industry pages                                                             */
 /* -------------------------------------------------------------------------- */
 function renderIndustry(ind) {
-  const canonical = `${SITE}/industries/${ind.slug}.html`;
+  const canonical = `${SITE}/industries/${ind.slug}`;
   const waMessage = `Hi PSWeb Studio, I run a ${ind.shortName} business and want to discuss a website.`;
   const trail = [
-    { name: 'Home', href: `${P}index.html` },
-    { name: 'Industries', href: `${P}industries.html` },
+    { name: 'Home', href: `${P}` },
+    { name: 'Industries', href: `${P}industries` },
     { name: ind.name },
   ];
   const crumbTrail = [
     { name: 'Home', url: `${SITE}/` },
-    { name: 'Industries', url: `${SITE}/industries.html` },
+    { name: 'Industries', url: `${SITE}/industries` },
     { name: ind.name, url: canonical },
   ];
   const schema = {
@@ -965,9 +965,9 @@ ${floatingWa(waMessage)}`;
 /* Industry hub                                                               */
 /* -------------------------------------------------------------------------- */
 function renderIndustryHub() {
-  const canonical = `${SITE}/industries.html`;
+  const canonical = `${SITE}/industries`;
   const trail = [
-    { name: 'Home', href: 'index.html' },
+    { name: 'Home', href: './' },
     { name: 'Industries' },
   ];
   const crumbTrail = [
@@ -998,7 +998,7 @@ function renderIndustryHub() {
           '@type': 'ListItem',
           position: i + 1,
           name: ind.name,
-          url: `${SITE}/industries/${ind.slug}.html`,
+          url: `${SITE}/industries/${ind.slug}`,
         })),
       },
     ],
@@ -1012,7 +1012,7 @@ function renderIndustryHub() {
                         <h2>${esc(ind.name)}</h2>
                         <p>${esc(ind.card)}</p>
                         <div class="lp-hub-card-tags">${ind.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-                        <a href="industries/${ind.slug}.html" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="industries/${ind.slug}" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
                     </article>`).join('');
 
   const body = `
@@ -1051,13 +1051,13 @@ function renderIndustryHub() {
                             <p>An industry solution is assembled from our core services. You get one accountable developer instead of a chain of subcontractors.</p>
                         </div>
                         <div class="lp-value-row">
-                            ${services.slice(0, 4).map((s) => `<div class="lp-value"><i class="${s.icon}"></i><h3>${esc(s.name)}</h3><p>${esc(s.card)}</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/${s.slug}.html">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div>`).join('')}
+                            ${services.slice(0, 4).map((s) => `<div class="lp-value"><i class="${s.icon}"></i><h3>${esc(s.name)}</h3><p>${esc(s.card)}</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/${s.slug}">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div>`).join('')}
                         </div>
                         <div class="lp-link-row">
-                            <a href="service.html"><i class="fa-solid fa-layer-group"></i> View all 9 services</a>
-                            <a href="website-packages.html"><i class="fa-solid fa-box-open"></i> Compare website packages</a>
+                            <a href="service"><i class="fa-solid fa-layer-group"></i> View all 9 services</a>
+                            <a href="website-packages"><i class="fa-solid fa-box-open"></i> Compare website packages</a>
                             <a href="showcase/"><i class="fa-solid fa-laptop-code"></i> See real projects</a>
-                            <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact the developer</a>
+                            <a href="contact"><i class="fa-solid fa-envelope"></i> Contact the developer</a>
                         </div>
                     </div>
                 </section>
@@ -1111,19 +1111,19 @@ ${floatingWa("Hi PSWeb Studio, I'd like to discuss a website for my industry.")}
 function renderSitemap() {
   const rootPages = [
     ['', '1.0'],
-    ['service.html', '0.9'],
-    ['industries.html', '0.9'],
-    ['website-packages.html', '0.8'],
-    ['pricing.html', '0.8'],
-    ['web-development-pricing.html', '0.7'],
-    ['website-design-cost.html', '0.7'],
-    ['about.html', '0.7'],
+    ['service', '0.9'],
+    ['industries', '0.9'],
+    ['website-packages', '0.8'],
+    ['pricing', '0.8'],
+    ['web-development-pricing', '0.7'],
+    ['website-design-cost', '0.7'],
+    ['about', '0.7'],
     ['showcase/', '0.7'],
-    ['blog.html', '0.7'],
-    ['contact.html', '0.8'],
-    ['faq.html', '0.6'],
-    ['privacy.html', '0.2'],
-    ['terms.html', '0.2'],
+    ['blog', '0.7'],
+    ['contact', '0.8'],
+    ['faq', '0.6'],
+    ['privacy', '0.2'],
+    ['terms', '0.2'],
   ];
   const today = new Date().toISOString().slice(0, 10);
   const entry = (loc, priority) =>
@@ -1131,8 +1131,8 @@ function renderSitemap() {
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
     ...rootPages.map(([loc, pr]) => entry(loc, pr)),
-    ...services.map((s) => entry(`services/${s.slug}.html`, '0.8')),
-    ...industries.map((i) => entry(`industries/${i.slug}.html`, '0.8')),
+    ...services.map((s) => entry(`services/${s.slug}`, '0.8')),
+    ...industries.map((i) => entry(`industries/${i.slug}`, '0.8')),
   ].join('\n')}\n</urlset>\n`;
 }
 

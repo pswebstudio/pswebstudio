@@ -13,6 +13,10 @@
 (function () {
     'use strict';
 
+    var SCRIPT_SRC = document.currentScript && document.currentScript.src;
+    var SITE_ROOT = SCRIPT_SRC ? new URL('../../', SCRIPT_SRC) : new URL('./', window.location.href);
+    var CONTACT_URL = new URL('contact', SITE_ROOT).href + '?service=';
+
     var SUPABASE_URL = 'https://jerlrkqevhevulupcowu.supabase.co';
     var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Implcmxya3FldmhldnVsdXBjb3d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxODgyODksImV4cCI6MjEwMTc2NDI4OX0.VBKZPlgv9LiSJttmP0pI4QG-3eRPqDKnU9fyp-SvRLg';
 
@@ -91,7 +95,7 @@
         grid.innerHTML = list.map(function (s, index) {
             var features = Array.isArray(s.features) ? s.features : [];
             var num = String(index + 1).padStart(2, '0');
-            var link = 'contact.html?service=' + encodeURIComponent(s.title || '');
+            var link = CONTACT_URL + encodeURIComponent(s.title || '');
             return '' +
                 '<div class="col-xl-4 col-md-6">' +
                     '<article class="sv-card">' +

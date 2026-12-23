@@ -7,6 +7,29 @@
 RewriteEngine On
 
 # --------------------------------------------------
+# 0. Clean URLs (no .html extension in public URLs)
+# --------------------------------------------------
+# Permanently redirect legacy .html URLs to their clean equivalents.
+RewriteCond %{THE_REQUEST} \s/+(.*?)index\.html[\s?] [NC]
+RewriteRule ^index\.html$ /%1 [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^(.+)\.html$ /%1 [R=301,L,NE,QSA]
+
+# Internally serve extensionless URLs from the matching .html file.
+# Directories are not excluded because "industries" is both a folder and
+# the clean URL for industries.html.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.+?)/?$ $1.html [L,QSA]
+
+# With DirectorySlash disabled below, send real directory requests (such as
+# /showcase or /admin) to their trailing-slash URL explicitly.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^ %{REQUEST_URI}/ [R=301,L,QSA]
+
+# --------------------------------------------------
 # 1. Force HTTPS
 # --------------------------------------------------
 RewriteCond %{HTTPS} !=on
@@ -38,6 +61,10 @@ ErrorDocument 404 /404.html
 # 5. Disable Directory Browsing
 # --------------------------------------------------
 Options -Indexes
+
+# Manage directory trailing slashes in the rewrite rules above so that
+# /industries (the industry hub) is not redirected to the /industries/ folder.
+DirectorySlash Off
 
 # --------------------------------------------------
 # 6. Protect Sensitive Files

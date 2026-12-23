@@ -1,5 +1,5 @@
 // Industry landing pages — batch 1 of 3.
-// Each page is rendered at /industries/<slug>.html by scripts/build-pages.mjs.
+// Each page is rendered at /industries/<slug> by scripts/build-pages.mjs.
 
 export const industries = [
   {

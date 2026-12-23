@@ -2,39 +2,187 @@
 [build]
   publish = "."
 
-[[redirects]]
-  from = "/showcase/*"
-  to = "/project.html?project=:splat"
-  status = 200
+# ---------------------------------------------------------------------------
+# Clean URLs: public pages are served without the .html extension.
+# Old .html URLs permanently redirect to their clean canonical equivalent.
+# Rewrites below target the physical .html files internally; the browser URL
+# stays clean.
+# ---------------------------------------------------------------------------
 
+# Legacy .html URLs -> clean URLs (301). Placed before dynamic rewrites so
+# /services/foo.html and /industries/foo.html never fall into the clean-prefix
+# rewrite rules below.
 [[redirects]]
-  from = "/blog"
-  to = "/blog.html"
+  from = "/index.html"
+  to = "/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/blog/*"
-  to = "/blog-detail.html?slug=:splat"
+  from = "/about.html"
+  to = "/about"
   status = 301
+  force = true
 
+[[redirects]]
+  from = "/service.html"
+  to = "/service"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries.html"
+  to = "/industries"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/website-packages.html"
+  to = "/website-packages"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pricing.html"
+  to = "/pricing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plans.html"
+  to = "/plans"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/web-development-pricing.html"
+  to = "/web-development-pricing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/website-design-cost.html"
+  to = "/website-design-cost"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-detail.html"
+  to = "/blog-detail"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gallery.html"
+  to = "/gallery"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uprise.html"
+  to = "/uprise"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/project.html"
+  to = "/project"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/:slug.html"
+  to = "/services/:slug"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/:slug.html"
+  to = "/industries/:slug"
+  status = 301
+  force = true
+
+# Legacy news / portfolio URL aliases
 [[redirects]]
   from = "/news.html"
-  to = "/blog.html"
+  to = "/blog"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/news"
+  to = "/blog"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/news-grid.html"
-  to = "/blog.html"
+  to = "/blog"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/news-grid"
+  to = "/blog"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/news-details.html"
-  to = "/blog.html"
+  to = "/blog"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/services"
-  to = "/service.html"
+  from = "/news-details"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/showcase/*"
+  to = "/project?project=:splat"
+  status = 200
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/blog-detail?slug=:splat"
+  status = 301
+
+# Clean URL rewrites (internal 200; browser URL stays clean)
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
   status = 200
 
 [[redirects]]
@@ -42,6 +190,99 @@
   to = "/service.html"
   status = 200
 
+[[redirects]]
+  from = "/services"
+  to = "/service"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries"
+  to = "/industries.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/services/:slug"
+  to = "/services/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/:slug"
+  to = "/industries/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/website-packages"
+  to = "/website-packages.html"
+  status = 200
+
+[[redirects]]
+  from = "/pricing"
+  to = "/pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/plans"
+  to = "/plans.html"
+  status = 200
+
+[[redirects]]
+  from = "/web-development-pricing"
+  to = "/web-development-pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/website-design-cost"
+  to = "/website-design-cost.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog-detail"
+  to = "/blog-detail.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/uprise"
+  to = "/uprise.html"
+  status = 200
+
+[[redirects]]
+  from = "/project"
+  to = "/project.html"
+  status = 200
+
+# Admin panel routes
 [[redirects]]
   from = "/admin/login"
   to = "/admin/login.html"
@@ -65,12 +306,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
-  for = "/project.html"
+  for = "/project"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/project.html*"
+  for = "/project.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

@@ -126,7 +126,7 @@
             text: "I couldn't verify that answer from our published information. Our team can help with this question directly.",
             actions: fallback.actions?.length ? fallback.actions : [
                 { label: "Chat with our team", href: whatsappUrl + "?text=" + encodeURIComponent(question), primary: true, external: true },
-                { label: "Contact page", href: pageUrl("contact.html") }
+                { label: "Contact page", href: pageUrl("contact") }
             ]
         };
     }
@@ -478,7 +478,7 @@
                 href: whatsappUrl + "?text=" + encodeURIComponent(summary),
                 external: true
             },
-            { label: "See pricing", href: pageUrl("pricing.html") }
+            { label: "See pricing", href: pageUrl("pricing") }
         ]);
         renderPendingLeadForm(brief, null);
     }
@@ -494,19 +494,19 @@
         if (/\b(price|pricing|cost|budget|how much|quote|package|packages)\b/.test(query)) {
             return {
                 text: "Website packages start at ₹14,999 for Starter, ₹24,999 for Business and ₹49,999 for Custom. Final pricing depends on scope; the team can provide a clear, no-obligation quote.",
-                actions: [{ label: "Explore pricing", href: pageUrl("pricing.html"), primary: true }]
+                actions: [{ label: "Explore pricing", href: pageUrl("pricing"), primary: true }]
             };
         }
         if (/\b(seo|google|ranking|rank|search engine)\b/.test(query)) {
             return {
                 text: "Projects can include technical and on-page SEO foundations. Search rankings depend on many factors, so no specific position or result can be guaranteed.",
-                actions: [{ label: "SEO & web services", href: pageUrl("service.html"), primary: true }]
+                actions: [{ label: "SEO & web services", href: pageUrl("service"), primary: true }]
             };
         }
         if (/\b(service|services|what do you do|offer|build|website|redesign|booking|crm|dashboard)\b/.test(query)) {
             return {
                 text: "PSWeb Studio builds responsive business websites, redesigns, custom web apps and portals, travel booking platforms, CRM/admin dashboards, and speed or on-page SEO improvements.",
-                actions: [{ label: "View services", href: pageUrl("service.html"), primary: true }]
+                actions: [{ label: "View services", href: pageUrl("service"), primary: true }]
             };
         }
         if (/\b(portfolio|projects|work|examples|clients)\b/.test(query)) {
@@ -535,21 +535,21 @@
                 text: "You can reach PSWeb Studio on WhatsApp at +91 87934 00545 or by email at pswebstudio.dev@gmail.com.",
                 actions: [
                     { label: "Chat on WhatsApp", href: whatsappUrl + "?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question.", primary: true, external: true },
-                    { label: "Contact page", href: pageUrl("contact.html") }
+                    { label: "Contact page", href: pageUrl("contact") }
                 ]
             };
         }
         if (/\b(faq|frequently asked|question|help)\b/.test(query)) {
             return {
                 text: "I can help with pricing, services, timelines, SEO, support and getting in touch. For more detailed answers, browse the FAQ page.",
-                actions: [{ label: "Browse FAQs", href: pageUrl("faq.html"), primary: true }]
+                actions: [{ label: "Browse FAQs", href: pageUrl("faq"), primary: true }]
             };
         }
 
         return {
             text: "I don't want to guess about that. Try asking about services, pricing, project timelines or support, or message the PSWeb Studio team directly.",
             actions: [
-                { label: "Start a project", href: pageUrl("contact.html"), primary: true },
+                { label: "Start a project", href: pageUrl("contact"), primary: true },
                 { label: "Message the team", href: whatsappUrl + "?text=Hi%20PS%20Web%20Studio%2C%20I%20have%20a%20question.", external: true }
             ]
         };
@@ -601,7 +601,7 @@
             typing.remove();
             addMessage("I couldn't retrieve that answer just now. Please try again, or contact our team and we'll get back to you.", "bot", [
                 { label: "Chat with the team", href: whatsappUrl + "?text=" + encodeURIComponent(text), primary: true, external: true },
-                { label: "Contact page", href: pageUrl("contact.html") }
+                { label: "Contact page", href: pageUrl("contact") }
             ]);
         }).finally(() => { typing.remove(); widget.classList.remove("is-pending"); pending = false; input.disabled = false; });
     }

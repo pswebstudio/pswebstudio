@@ -102,7 +102,7 @@ Business Facts:
 - Services: Custom responsive websites, website redesigns, web apps, travel portals, CRM & admin dashboards, technical/on-page SEO, and speed optimization.
 - Packages: Published packages start at ₹14,999, ₹24,999, and ₹49,999 (final quote depends on scope).
 - Contact: WhatsApp +91 87934 00545 | Email pswebstudio.dev@gmail.com
-- Key Pages: Contact (/contact.html), Services (/service.html), Pricing (/pricing.html), Portfolio (/showcase/), FAQ (/faq.html).
+- Key Pages: Contact (/contact), Services (/service), Pricing (/pricing), Portfolio (/showcase/), FAQ (/faq).
 
 Live Portfolio Projects from CRM:
 ${projectLines}

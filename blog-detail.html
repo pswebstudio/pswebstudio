@@ -11,6 +11,7 @@
     <meta name="author" content="PSWeb Studio">
     <title id="pageHeadTitle">Blog Details · PSWeb Studio</title>
     <meta name="description" id="pageMetaDesc" content="Read in-depth technical articles, web development insights, and case studies from PSWeb Studio.">
+    <link rel="canonical" href="https://pswebstudio.netlify.app/blog-detail">
     <link rel="icon" type="image/x-icon" href="assets/img/favico/favicon.ico">
     <link rel="shortcut icon" href="assets/img/favico/favicon.ico">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -238,11 +239,11 @@
 <body>
 <!-- Universal Mobile App Bottom Navigation -->
 <nav class="home-bottom-nav" aria-label="Mobile navigation">
-    <a href="index.html" class="bottom-nav-item">
+    <a href="./" class="bottom-nav-item">
         <i class="fa-solid fa-house"></i>
         <span>Home</span>
     </a>
-    <a href="service.html" class="bottom-nav-item">
+    <a href="service" class="bottom-nav-item">
         <i class="fa-solid fa-layer-group"></i>
         <span>Services</span>
     </a>
@@ -250,15 +251,15 @@
         <i class="fa-solid fa-laptop-code"></i>
         <span>Projects</span>
     </a>
-    <a href="blog.html" class="bottom-nav-item active">
+    <a href="blog" class="bottom-nav-item active">
         <i class="fa-solid fa-newspaper"></i>
         <span>Blog</span>
     </a>
-    <a href="about.html" class="bottom-nav-item">
+    <a href="about" class="bottom-nav-item">
         <i class="fa-solid fa-circle-info"></i>
         <span>About</span>
     </a>
-    <a href="contact.html" class="bottom-nav-item">
+    <a href="contact" class="bottom-nav-item">
         <i class="fa-solid fa-envelope"></i>
         <span>Contact</span>
     </a>
@@ -280,7 +281,7 @@
                 <div class="offcanvas__content">
                     <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                         <div class="offcanvas__logo">
-                            <a href="index.html"><img src="assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="./"><img src="assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
                         </div>
                         <div class="offcanvas__close">
                             <button aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
@@ -349,7 +350,7 @@
                 <div class="header-main">
                     <div class="header-left">
                         <div class="logo">
-                            <a href="index.html" class="header-logo"><img src="assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="./" class="header-logo"><img src="assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo"></a>
                         </div>
                     </div>
                     <div class="header-right d-flex justify-content-end align-items-center">
@@ -357,13 +358,13 @@
                             <div class="main-menu">
                                 <nav id="mobile-menu">
                                     <ul>
-                                        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-                                        <li><a href="service.html"><i class="fa-solid fa-layer-group"></i> Services</a></li>
-                                        <li><a href="industries.html"><i class="fa-solid fa-industry"></i> Industries</a></li>
+                                        <li><a href="./"><i class="fa-solid fa-house"></i> Home</a></li>
+                                        <li><a href="service"><i class="fa-solid fa-layer-group"></i> Services</a></li>
+                                        <li><a href="industries"><i class="fa-solid fa-industry"></i> Industries</a></li>
                                         <li><a href="showcase/"><i class="fa-solid fa-laptop-code"></i> Projects</a></li>
-                                        <li class="active"><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
-                                        <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
-                                        <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                                        <li class="active"><a href="blog"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+                                        <li><a href="about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+                                        <li><a href="contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
                                     </ul>
                                 </nav>
                             </div>
@@ -389,8 +390,8 @@
                 <div class="container">
                     <h1 id="breadcrumbHeading">Blog Details</h1>
                     <ul class="bl-crumbs">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="./">Home</a></li>
+                        <li><a href="blog">Blog</a></li>
                         <li class="cur" id="breadcrumbPostTitle" aria-current="page">Article</li>
                     </ul>
                 </div>
@@ -449,7 +450,7 @@
                             <section class="bl-card bd-block">
                                 <h3>Ask about this article</h3>
                                 <p>Have a question, or need custom web engineering? Send us a message.</p>
-                                <form class="bd-form" action="contact.html">
+                                <form class="bd-form" action="contact">
                                     <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
                                     <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
                                     <textarea class="full" name="message" placeholder="Write your question or project requirement" aria-label="Message" required></textarea>
@@ -460,7 +461,7 @@
 
                         <aside class="bl-side">
                             <div class="bl-card bl-widget">
-                                <form action="blog.html" method="GET" role="search">
+                                <form action="blog" method="GET" role="search">
                                     <label class="bl-search">
                                         <i class="fa-solid fa-magnifying-glass"></i>
                                         <input type="search" name="q" class="bl-input" placeholder="Search blog" aria-label="Search blog" autocomplete="off">
@@ -486,7 +487,7 @@
                             <div class="bl-card bl-promo">
                                 <span>Build your vision</span>
                                 <h3>Ready to launch your project?</h3>
-                                <a href="contact.html" class="bl-btn">Get in touch</a>
+                                <a href="contact" class="bl-btn">Get in touch</a>
                             </div>
                         </aside>
 
@@ -646,7 +647,7 @@
 <!-- Brand + Navigation -->
         <div class="pf-main">
             <div class="pf-brand">
-                <a href="index.html" class="pf-brand-link" aria-label="PSWeb Studio home">
+                <a href="./" class="pf-brand-link" aria-label="PSWeb Studio home">
                 <span class="pf-brand-plate"><img src="assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio" width="157" height="44" loading="lazy" decoding="async"></span>
             </a>
                 <p class="pf-brand-blurb">We're a small, hands-on team building fast, thoughtful websites and web apps for businesses that care about the details.</p>
@@ -670,41 +671,41 @@
                             <div class="pf-col">
                                 <h3><span aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span> Services</h3>
                                 <ul>
-                                    <li><a href="services/business-website-development.html">Business Websites</a></li>
-                                    <li><a href="services/custom-web-application-development.html">Custom Web Apps</a></li>
-                                    <li><a href="services/landing-page-development.html">Landing Pages</a></li>
-                                    <li><a href="services/ecommerce-website-development.html">E-commerce</a></li>
-                                    <li><a href="services/ui-ux-design.html">UI/UX Design</a></li>
-                                    <li><a href="services/php-laravel-development.html">PHP &amp; Laravel</a></li>
-                                    <li><a href="services/api-integration.html">API Integration</a></li>
-                                    <li><a href="services/seo-services.html">SEO Services</a></li>
-                                    <li><a href="services/website-maintenance.html">Website Maintenance</a></li>
-                                    <li><a href="service.html">All Services</a></li>
+                                    <li><a href="services/business-website-development">Business Websites</a></li>
+                                    <li><a href="services/custom-web-application-development">Custom Web Apps</a></li>
+                                    <li><a href="services/landing-page-development">Landing Pages</a></li>
+                                    <li><a href="services/ecommerce-website-development">E-commerce</a></li>
+                                    <li><a href="services/ui-ux-design">UI/UX Design</a></li>
+                                    <li><a href="services/php-laravel-development">PHP &amp; Laravel</a></li>
+                                    <li><a href="services/api-integration">API Integration</a></li>
+                                    <li><a href="services/seo-services">SEO Services</a></li>
+                                    <li><a href="services/website-maintenance">Website Maintenance</a></li>
+                                    <li><a href="service">All Services</a></li>
                                 </ul>
                             </div>
                             <div class="pf-col">
                                 <h3><span aria-hidden="true"><i class="fa-solid fa-industry"></i></span> Industries</h3>
                                 <ul>
-                                    <li><a href="industries.html">All Industries</a></li>
-                                    <li><a href="industries/education-coaching.html">Education &amp; Coaching</a></li>
-                                    <li><a href="industries/healthcare-clinics.html">Healthcare &amp; Clinics</a></li>
-                                    <li><a href="industries/real-estate.html">Real Estate</a></li>
-                                    <li><a href="industries/restaurants-cafes.html">Restaurants &amp; Cafes</a></li>
-                                    <li><a href="industries/retail-ecommerce.html">Retail &amp; E-commerce</a></li>
-                                    <li><a href="industries/manufacturing.html">Manufacturing</a></li>
+                                    <li><a href="industries">All Industries</a></li>
+                                    <li><a href="industries/education-coaching">Education &amp; Coaching</a></li>
+                                    <li><a href="industries/healthcare-clinics">Healthcare &amp; Clinics</a></li>
+                                    <li><a href="industries/real-estate">Real Estate</a></li>
+                                    <li><a href="industries/restaurants-cafes">Restaurants &amp; Cafes</a></li>
+                                    <li><a href="industries/retail-ecommerce">Retail &amp; E-commerce</a></li>
+                                    <li><a href="industries/manufacturing">Manufacturing</a></li>
                                 </ul>
                             </div>
                             <div class="pf-col">
                                 <h3><span aria-hidden="true"><i class="fa-solid fa-compass"></i></span> Explore</h3>
                                 <ul>
                                     <li><a href="showcase/">Our Work</a></li>
-                                    <li><a href="pricing.html">Pricing</a></li>
-                                    <li><a href="blog.html">Blog &amp; Insights</a></li>
-                                    <li><a href="faq.html">FAQ</a></li>
-                                    <li><a href="about.html">About Us</a></li>
-                                    <li><a href="contact.html">Contact</a></li>
-                                    <li><a href="website-packages.html">Website Packages</a></li>
-                                    <li><a href="contact.html">Get a Quote</a></li>
+                                    <li><a href="pricing">Pricing</a></li>
+                                    <li><a href="blog">Blog &amp; Insights</a></li>
+                                    <li><a href="faq">FAQ</a></li>
+                                    <li><a href="about">About Us</a></li>
+                                    <li><a href="contact">Contact</a></li>
+                                    <li><a href="website-packages">Website Packages</a></li>
+                                    <li><a href="contact">Get a Quote</a></li>
                                 </ul>
                             </div>
                         </nav>
@@ -749,8 +750,8 @@
                 <p>&copy; 2026 PSWeb Studio. All rights reserved.</p>
             </div>
             <div class="pf-bottom-right">
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy">Privacy Policy</a>
+                <a href="terms">Terms &amp; Conditions</a>
                 <a href="#" class="pf-top psws-back-to-top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
@@ -823,7 +824,7 @@
     }
     const tagsOf = (b) => (Array.isArray(b.tags) ? b.tags : String(b.tags || '').split(','))
         .map(t => String(t).trim()).filter(Boolean);
-    const detailUrl = (b) => `blog-detail.html?slug=${encodeURIComponent(b.slug || b.id)}`;
+    const detailUrl = (b) => `blog-detail?slug=${encodeURIComponent(b.slug || b.id)}`;
 
     async function loadArticle() {
         const params = new URLSearchParams(window.location.search);
@@ -883,7 +884,7 @@
         const tags = tagsOf(post);
         $('articleTags').innerHTML = tags.length
             ? `<span class="label" style="font-size:14px;font-weight:600">Tags</span>` +
-              tags.map(t => `<a class="bl-pill" href="blog.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')
+              tags.map(t => `<a class="bl-pill" href="blog?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')
             : '';
 
         // Share links
@@ -925,7 +926,7 @@
         });
 
         $('sidebarDetailCategories').innerHTML = Object.entries(catMap).map(([cat, n]) => `
-            <li><a class="bl-catbtn" href="blog.html?category=${encodeURIComponent(cat)}" ${cat === current.category ? 'aria-pressed="true"' : ''}>
+            <li><a class="bl-catbtn" href="blog?category=${encodeURIComponent(cat)}" ${cat === current.category ? 'aria-pressed="true"' : ''}>
                 <span>${esc(cat)}</span><small>${n}</small></a></li>`).join('');
 
         $('sidebarDetailRecent').innerHTML = blogs.slice(0, 3).map((p, i) => `
@@ -938,7 +939,7 @@
             </div>`).join('');
 
         $('sidebarDetailTags').innerHTML = [...tagSet].map(t =>
-            `<a class="bl-pill" href="blog.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
+            `<a class="bl-pill" href="blog?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('');
     }
 
     function renderNotFound() {
@@ -946,7 +947,7 @@
         $('articleContentArea').innerHTML = `
             <div class="py-4 text-center">
                 <p class="text-muted">The requested article doesn't exist or has been moved.</p>
-                <a href="blog.html" class="bl-btn green">Back to all articles</a>
+                <a href="blog" class="bl-btn green">Back to all articles</a>
             </div>`;
     }
 
@@ -955,7 +956,7 @@
         $('articleContentArea').innerHTML = `
             <div class="py-4 text-center">
                 <p class="text-muted">Check your connection and refresh the page.</p>
-                <a href="blog.html" class="bl-btn green">Back to all articles</a>
+                <a href="blog" class="bl-btn green">Back to all articles</a>
             </div>`;
     }
 

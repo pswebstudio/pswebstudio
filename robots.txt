@@ -4,28 +4,28 @@
 User-agent: *
 # Disallow indexing of client project detail and showcase pages
 # Prevents PSWeb Studio from competing with client brand/domain searches
-Disallow: /project.html
+Disallow: /project
 Disallow: /showcase/
 Disallow: /admin/
 
 # Allow indexing of main agency marketing pages
 Allow: /
-Allow: /index.html
-Allow: /about.html
-Allow: /service.html
-Allow: /pricing.html
-Allow: /plans.html
-Allow: /web-development-pricing.html
-Allow: /website-design-cost.html
-Allow: /website-packages.html
-Allow: /contact.html
-Allow: /blog.html
-Allow: /blog-detail.html
-Allow: /faq.html
+Allow: /about
+Allow: /service
+Allow: /pricing
+Allow: /plans
+Allow: /web-development-pricing
+Allow: /website-design-cost
+Allow: /website-packages
+Allow: /contact
+Allow: /blog
+Allow: /blog-detail
+Allow: /faq
+Allow: /gallery
 Allow: /services/
 Allow: /industries/
-Allow: /industries.html
-Allow: /privacy.html
-Allow: /terms.html
+Allow: /industries
+Allow: /privacy
+Allow: /terms
 
 Sitemap: https://pswebstudio.netlify.app/sitemap.xml
