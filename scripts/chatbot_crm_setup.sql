@@ -1,5 +1,7 @@
 -- Run once in the Supabase SQL editor to add the PS Buddy inbox to the existing CRM.
 -- Public visitors write through the Netlify function using the server-side service role key.
+-- Admin policies use public.is_admin(); run scripts/security_hardening.sql to
+-- create that helper and restrict it to your admin user UUID.
 CREATE TABLE IF NOT EXISTS public.chatbot_sessions (
     id UUID PRIMARY KEY,
     page_url TEXT,
@@ -28,10 +30,10 @@ DROP POLICY IF EXISTS "Visitors can update chatbot sessions" ON public.chatbot_s
 DROP POLICY IF EXISTS "Visitors can add chatbot messages" ON public.chatbot_messages;
 DROP POLICY IF EXISTS "Admins can read chatbot sessions" ON public.chatbot_sessions;
 CREATE POLICY "Admins can read chatbot sessions" ON public.chatbot_sessions
-    FOR SELECT TO authenticated USING (true);
+    FOR SELECT TO authenticated USING (public.is_admin());
 DROP POLICY IF EXISTS "Admins can read chatbot messages" ON public.chatbot_messages;
 CREATE POLICY "Admins can read chatbot messages" ON public.chatbot_messages
-    FOR SELECT TO authenticated USING (true);
+    FOR SELECT TO authenticated USING (public.is_admin());
 
 REVOKE ALL ON public.chatbot_sessions, public.chatbot_messages FROM anon, authenticated;
 GRANT SELECT ON public.chatbot_sessions, public.chatbot_messages TO authenticated;
@@ -60,11 +62,11 @@ ALTER TABLE public.chatbot_leads ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Admins can read chatbot leads" ON public.chatbot_leads;
 CREATE POLICY "Admins can read chatbot leads" ON public.chatbot_leads
-    FOR SELECT TO authenticated USING (true);
+    FOR SELECT TO authenticated USING (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins can update chatbot leads" ON public.chatbot_leads;
 CREATE POLICY "Admins can update chatbot leads" ON public.chatbot_leads
-    FOR UPDATE TO authenticated USING (true) WITH CHECK (true);
+    FOR UPDATE TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 REVOKE ALL ON public.chatbot_leads FROM anon, authenticated;
 GRANT SELECT, UPDATE ON public.chatbot_leads TO authenticated;

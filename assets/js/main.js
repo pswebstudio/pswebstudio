@@ -4,7 +4,16 @@
     // Safety: pages that forget the Swiper bundle must not throw fatally.
     // Sliders simply stay static instead of breaking the whole page script.
     if (typeof window.Swiper === 'undefined') {
-        window.Swiper = class Swiper { constructor() { this.el = null; } };
+        window.Swiper = class Swiper {
+            constructor() { this.el = null; }
+            on() { return this; }
+            off() { return this; }
+            destroy() {}
+            update() {}
+            slideNext() {}
+            slidePrev() {}
+            slideTo() {}
+        };
     }
 
     const $documentOn = $(document);
@@ -40,11 +49,13 @@
     $documentOn.ready(function() {
 
         //>> Mobile Menu Js Start <<//
-        $('#mobile-menu').meanmenu({
-            meanMenuContainer: '.mobile-menu',
-            meanScreenWidth: "1199",
-            meanExpand: ['<i class="far fa-plus"></i>'],
-        });
+        if ($.fn.meanmenu) {
+            $('#mobile-menu').meanmenu({
+                meanMenuContainer: '.mobile-menu',
+                meanScreenWidth: "1199",
+                meanExpand: ['<i class="far fa-plus"></i>'],
+            });
+        }
 
         //>> Sidebar Toggle Js Start <<//
         $(".offcanvas__close,.offcanvas__overlay").on("click", function() {
@@ -132,7 +143,9 @@
         }
 
         //>> Wow Animation Start <<//
-        new WOW().init();
+        if (typeof WOW === 'function') {
+            new WOW().init();
+        }
 
         //>> Nice Select Start <<//
         if ($.fn.niceSelect && $('.single-select').length) {
@@ -289,6 +302,7 @@
                 });
             };
             animated();
+            if (!init || typeof init.on !== 'function') return;
             init.on("slideChange", function() {
                 $(sliderActive2 + " [data-animation]").removeClass("animated");
             });
@@ -512,7 +526,9 @@
         });
 
         //>> Nice Select Start <<//
-        $('select').niceSelect();
+        if ($.fn.niceSelect) {
+            $('select').niceSelect();
+        }
 
         /* ================================
          Custom Accordion Js Start

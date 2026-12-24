@@ -1,5 +1,7 @@
 -- Advanced CRM setup for PSWeb Studio
 -- Run once in the Supabase SQL editor AFTER chatbot_crm_setup.sql and psbuddy_crm_migration.sql.
+-- Admin policies use public.is_admin(); run scripts/security_hardening.sql to
+-- create that helper and restrict it to your admin user UUID.
 -- This migration is additive and non-destructive: existing leads are kept.
 
 -- ---------------------------------------------------------------------------
@@ -96,11 +98,11 @@ ALTER TABLE public.crm_tasks ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Admins manage crm activities" ON public.crm_activities;
 CREATE POLICY "Admins manage crm activities" ON public.crm_activities
-    FOR ALL TO authenticated USING (true) WITH CHECK (true);
+    FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins manage crm tasks" ON public.crm_tasks;
 CREATE POLICY "Admins manage crm tasks" ON public.crm_tasks
-    FOR ALL TO authenticated USING (true) WITH CHECK (true);
+    FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 REVOKE ALL ON public.crm_activities, public.crm_tasks FROM anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.crm_activities, public.crm_tasks TO authenticated;
@@ -111,20 +113,23 @@ GRANT USAGE, SELECT ON SEQUENCE public.crm_tasks_id_seq TO authenticated, servic
 -- Admin panel needs to create, edit and remove leads (not only read them).
 DROP POLICY IF EXISTS "Admins can insert chatbot leads" ON public.chatbot_leads;
 CREATE POLICY "Admins can insert chatbot leads" ON public.chatbot_leads
-    FOR INSERT TO authenticated WITH CHECK (true);
+    FOR INSERT TO authenticated WITH CHECK (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins can update chatbot leads" ON public.chatbot_leads;
 CREATE POLICY "Admins can update chatbot leads" ON public.chatbot_leads
-    FOR UPDATE TO authenticated USING (true) WITH CHECK (true);
+    FOR UPDATE TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins can delete chatbot leads" ON public.chatbot_leads;
 CREATE POLICY "Admins can delete chatbot leads" ON public.chatbot_leads
-    FOR DELETE TO authenticated USING (true);
+    FOR DELETE TO authenticated USING (public.is_admin());
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.chatbot_leads TO authenticated;
 
 -- Optional convenience view: one row per lead with activity/task rollups.
-CREATE OR REPLACE VIEW public.crm_lead_overview AS
+-- security_invoker makes the view run with the caller's RLS permissions, so
+-- only the admin can read it and anon has no access.
+CREATE OR REPLACE VIEW public.crm_lead_overview
+WITH (security_invoker = true) AS
 SELECT
     l.*,
     (SELECT count(*) FROM public.crm_activities a WHERE a.lead_id = l.id) AS activity_count,
@@ -132,4 +137,6 @@ SELECT
     (SELECT max(a.created_at) FROM public.crm_activities a WHERE a.lead_id = l.id) AS last_activity_at
 FROM public.chatbot_leads l;
 
+REVOKE ALL ON public.crm_lead_overview FROM anon;
+REVOKE ALL ON public.crm_lead_overview FROM PUBLIC;
 GRANT SELECT ON public.crm_lead_overview TO authenticated, service_role;

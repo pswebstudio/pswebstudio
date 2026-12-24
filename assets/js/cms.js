@@ -136,7 +136,7 @@
                     '<span class="psws-review-label"><i class="fa-solid fa-circle-check"></i> Client review</span>' +
                     '<blockquote>"' + esc(t.content || '') + '"</blockquote>' +
                     '<div class="psws-review-person">' +
-                        '<div class="psws-review-avatar"><img src="assets/img/logo/psweb-logo.png" alt="' + person + '"></div>' +
+                        '<div class="psws-review-avatar"><img src="assets/img/logo/psweb-logo-trans.png" alt="' + person + '"></div>' +
                         '<div>' +
                             '<h3>' + person + '</h3>' +
                             '<p>' + company + ' · ' + stars + '</p>' +

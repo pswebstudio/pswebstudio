@@ -30,6 +30,7 @@
     const EMAILJS_NEWSLETTER_TEMPLATE_ID = '';
 
     const RECIPIENT_EMAIL = 'pswebstudio.dev@gmail.com';
+    const WHATSAPP_NUMBER = '918793400545';
 
     // ========================
     // SUPABASE REST HELPERS
@@ -49,33 +50,37 @@
 
     // Mirrors every website enquiry into the PSWeb Studio CRM (chatbot_leads)
     // through the Netlify function that holds the service-role key.
-    function sendToCrm(payload) {
+    // Resolves true only when the CRM confirms the lead was stored.
+    async function sendToCrm(payload) {
         try {
-            return fetch('/.netlify/functions/psbuddy-lead', {
+            var res = await fetch('/.netlify/functions/psbuddy-lead', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(Object.assign({}, payload, {
                     pageUrl: window.location.href,
                     idempotencyKey: 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10)
                 }))
-            }).then(function (res) {
-                if (res.ok) console.log('✅ Lead synced to CRM');
-                else console.warn('CRM lead sync status:', res.status);
-            }).catch(function (err) {
-                console.warn('CRM lead sync skipped:', err);
             });
+            if (res.ok) {
+                console.log('✅ Lead synced to CRM');
+                return true;
+            }
+            console.warn('CRM lead sync failed with status:', res.status);
+            return false;
         } catch (err) {
-            console.warn('CRM lead sync skipped:', err);
+            console.warn('CRM lead sync error:', err);
+            return false;
         }
     }
 
     // ========================
     // EMAILJS HELPER
+    // Resolves true only when EmailJS accepts the message.
     // ========================
-    function sendEmailNotification(templateId, templateParams) {
+    async function sendEmailNotification(templateId, templateParams) {
         if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !templateId) {
             console.warn('EmailJS not configured — skipping email notification.');
-            return Promise.resolve();
+            return false;
         }
 
         var params = Object.assign({}, templateParams);
@@ -86,25 +91,99 @@
         params.page_url = window.location.href;
         params.submitted_at = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-        return fetch('https://api.emailjs.com/api/v1.0/email/send', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                service_id: EMAILJS_SERVICE_ID,
-                template_id: templateId,
-                user_id: EMAILJS_PUBLIC_KEY,
-                template_params: params
-            })
-        }).then(function (res) {
+        try {
+            var res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    service_id: EMAILJS_SERVICE_ID,
+                    template_id: templateId,
+                    user_id: EMAILJS_PUBLIC_KEY,
+                    template_params: params
+                })
+            });
             if (!res.ok) {
-                return res.text().then(function (t) {
-                    console.error('EmailJS failed:', res.status, t);
-                });
+                var text = '';
+                try { text = await res.text(); } catch (readErr) { text = ''; }
+                console.error('EmailJS failed:', res.status, text);
+                return false;
             }
             console.log('✅ EmailJS notification delivered to ' + RECIPIENT_EMAIL);
-        }).catch(function (err) {
+            return true;
+        } catch (err) {
             console.error('EmailJS network error:', err);
-        });
+            return false;
+        }
+    }
+
+    // Saves an enquiry to the database, CRM and email in parallel and reports
+    // each channel separately. The submission only counts as delivered when at
+    // least one channel succeeds.
+    async function saveInquiry(data, crmPayload, emailParams) {
+        var dbSaved = false;
+        try {
+            var res = await supabaseInsert('inquiries', data);
+            if (res.ok) {
+                dbSaved = true;
+                console.log('✅ Saved to Supabase (inquiries)');
+            } else {
+                console.error('Supabase insert failed with status:', res.status);
+            }
+        } catch (dbErr) {
+            console.error('Supabase DB error:', dbErr);
+        }
+
+        var results = await Promise.all([
+            sendToCrm(crmPayload),
+            sendEmailNotification(EMAILJS_TEMPLATE_ID, emailParams)
+        ]);
+        var crmSaved = results[0] === true;
+        var emailSent = results[1] === true;
+
+        return {
+            db: dbSaved,
+            crm: crmSaved,
+            email: emailSent,
+            ok: dbSaved || crmSaved || emailSent
+        };
+    }
+
+    function buildWhatsAppFallbackUrl(text) {
+        var message = text || "Hi PSWeb Studio, I'd like to send an enquiry.";
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+    }
+
+    function showWhatsAppFallback(message, waText) {
+        var existing = document.getElementById('pswsWaFallback');
+        if (existing) existing.remove();
+
+        var box = document.createElement('div');
+        box.id = 'pswsWaFallback';
+        box.className = 'psws-fallback';
+        box.setAttribute('role', 'alert');
+
+        var text = document.createElement('p');
+        text.className = 'psws-fallback-msg';
+        text.textContent = message;
+
+        var link = document.createElement('a');
+        link.className = 'psws-fallback-btn';
+        link.href = buildWhatsAppFallbackUrl(waText);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Continue on WhatsApp';
+
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'psws-fallback-close';
+        close.setAttribute('aria-label', 'Dismiss');
+        close.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+        close.addEventListener('click', function () { box.remove(); });
+
+        box.appendChild(text);
+        box.appendChild(link);
+        box.appendChild(close);
+        document.body.appendChild(box);
     }
 
     // ========================
@@ -151,6 +230,13 @@
             '.psws-toast--error .psws-toast-icon{color:#ef4444;font-size:22px;}' +
             '.psws-toast--error{border-left:4px solid #ef4444;}' +
             '.psws-toast--success{border-left:4px solid #10b981;}' +
+            '.psws-fallback{position:fixed;right:25px;bottom:95px;z-index:2147483647;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 32px));padding:16px 40px 16px 18px;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 10px 35px rgba(0,0,0,.18);font-size:14px;line-height:1.45;}' +
+            '.psws-fallback-msg{margin:0;font-weight:500;}' +
+            '.psws-fallback-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:9px;background:#25d366;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none;}' +
+            '.psws-fallback-btn:hover{background:#1da851;color:#fff!important;}' +
+            '.psws-fallback-close{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:#64748b;cursor:pointer;line-height:1;}' +
+            '.psws-fallback-close:hover{background:#f1f5f9;color:#0f172a;}' +
+            '@media (max-width:576px){.psws-fallback{right:16px;bottom:90px;}}' +
             '.topbar-lets-talk{display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;transition:all .25s ease;color:inherit;}' +
             '.topbar-lets-talk b{color:var(--theme,#0d9ce0)!important;border-bottom:1.5px solid var(--theme,#0d9ce0)!important;transition:all .25s ease;}' +
             '.topbar-lets-talk:hover b{color:#ffffff!important;border-bottom-color:#ffffff!important;}' +
@@ -260,41 +346,41 @@
             }
 
             try {
-                // 1. Supabase DB insert
-                try {
-                    var res = await supabaseInsert('inquiries', data);
-                    if (res.ok) console.log('✅ Saved to Supabase (inquiries)');
-                    else console.warn('Supabase insert status:', res.status);
-                } catch (dbErr) {
-                    console.warn('Supabase DB error:', dbErr);
+                var result = await saveInquiry(
+                    data,
+                    {
+                        name: data.name,
+                        email: data.email,
+                        phone: data.phone || null,
+                        service_category: 'General Website Inquiry',
+                        notes: data.message,
+                        source: 'Website · Offcanvas'
+                    },
+                    {
+                        to_email: RECIPIENT_EMAIL,
+                        from_name: data.name,
+                        from_email: data.email,
+                        user_name: data.name,
+                        user_email: data.email,
+                        name: data.name,
+                        email: data.email,
+                        phone: 'Not provided',
+                        subject: 'Offcanvas Quick Inquiry',
+                        service: 'General Website Inquiry',
+                        budget: 'Flexible',
+                        message: data.message,
+                        source: 'Offcanvas Contact Form (' + (window.location.pathname || '/') + ')'
+                    }
+                );
+
+                if (!result.ok) {
+                    console.error('Offcanvas inquiry failed on all channels:', result);
+                    showWhatsAppFallback(
+                        "We couldn't save your message right now. Send it on WhatsApp so it isn't lost.",
+                        "Hi PSWeb Studio, I'm " + data.name + " (" + data.email + "). " + data.message
+                    );
+                    return;
                 }
-
-                // 1b. Mirror into the CRM
-                sendToCrm({
-                    name: data.name,
-                    email: data.email,
-                    phone: data.phone || null,
-                    service_category: 'General Website Inquiry',
-                    notes: data.message,
-                    source: 'Website · Offcanvas'
-                });
-
-                // 2. EmailJS notification
-                await sendEmailNotification(EMAILJS_TEMPLATE_ID, {
-                    to_email: RECIPIENT_EMAIL,
-                    from_name: data.name,
-                    from_email: data.email,
-                    user_name: data.name,
-                    user_email: data.email,
-                    name: data.name,
-                    email: data.email,
-                    phone: 'Not provided',
-                    subject: 'Offcanvas Quick Inquiry',
-                    service: 'General Website Inquiry',
-                    budget: 'Flexible',
-                    message: data.message,
-                    source: 'Offcanvas Contact Form (' + (window.location.pathname || '/') + ')'
-                });
 
                 showToast('Your message has been sent successfully! We will get back to you soon.', 'success');
                 form.reset();
@@ -341,41 +427,41 @@
             }
 
             try {
-                // 1. Supabase DB insert
-                try {
-                    var res = await supabaseInsert('inquiries', data);
-                    if (res.ok) console.log('✅ Saved to Supabase (inquiries)');
-                    else console.warn('Supabase insert status:', res.status);
-                } catch (dbErr) {
-                    console.warn('Supabase DB error:', dbErr);
+                var result = await saveInquiry(
+                    data,
+                    {
+                        name: data.name,
+                        email: data.email,
+                        phone: data.phone || null,
+                        service_category: data.subject || 'Website Inquiry',
+                        notes: data.message,
+                        source: 'Website · Contact page'
+                    },
+                    {
+                        to_email: RECIPIENT_EMAIL,
+                        from_name: data.name,
+                        from_email: data.email,
+                        user_name: data.name,
+                        user_email: data.email,
+                        name: data.name,
+                        email: data.email,
+                        phone: data.phone || 'Not provided',
+                        subject: data.subject || 'Contact Page Inquiry',
+                        service: data.subject || 'Website Inquiry',
+                        budget: 'Flexible',
+                        message: data.message,
+                        source: 'Contact Page Form'
+                    }
+                );
+
+                if (!result.ok) {
+                    console.error('Contact page inquiry failed on all channels:', result);
+                    showWhatsAppFallback(
+                        "We couldn't save your message right now. Send it on WhatsApp so it isn't lost.",
+                        "Hi PSWeb Studio, I'm " + data.name + " (" + data.email + "). " + data.message
+                    );
+                    return;
                 }
-
-                // 1b. Mirror into the CRM
-                sendToCrm({
-                    name: data.name,
-                    email: data.email,
-                    phone: data.phone || null,
-                    service_category: data.subject || 'Website Inquiry',
-                    notes: data.message,
-                    source: 'Website · Contact page'
-                });
-
-                // 2. EmailJS notification
-                await sendEmailNotification(EMAILJS_TEMPLATE_ID, {
-                    to_email: RECIPIENT_EMAIL,
-                    from_name: data.name,
-                    from_email: data.email,
-                    user_name: data.name,
-                    user_email: data.email,
-                    name: data.name,
-                    email: data.email,
-                    phone: data.phone || 'Not provided',
-                    subject: data.subject || 'Contact Page Inquiry',
-                    service: data.subject || 'Website Inquiry',
-                    budget: 'Flexible',
-                    message: data.message,
-                    source: 'Contact Page Form'
-                });
 
                 showToast('Thank you! Your message has been sent successfully. We will contact you within 24 hours.', 'success');
                 form.reset();
@@ -427,45 +513,47 @@
             }
 
             try {
-                // 1. Supabase DB insert
-                try {
-                    var res = await supabaseInsert('inquiries', data);
-                    if (res.ok) console.log('✅ Saved to Supabase (inquiries)');
-                    else console.warn('Supabase insert status:', res.status);
-                } catch (dbErr) {
-                    console.warn('Supabase DB error:', dbErr);
+                var result = await saveInquiry(
+                    data,
+                    {
+                        name: data.name,
+                        email: data.email,
+                        phone: data.phone,
+                        business_name: company || null,
+                        service_category: data.service || 'Custom Web Development',
+                        budget: data.budget || null,
+                        notes: data.message || null,
+                        source: 'Website · Quote modal'
+                    },
+                    {
+                        to_email: RECIPIENT_EMAIL,
+                        from_name: data.name,
+                        from_email: data.email,
+                        user_name: data.name,
+                        user_email: data.email,
+                        name: data.name,
+                        email: data.email,
+                        phone: data.phone,
+                        company: company || 'Not provided',
+                        timeline: timeline || 'Flexible',
+                        subject: 'Quote Request — ' + (data.service || 'Website Project'),
+                        service: data.service || 'Custom Web Development',
+                        budget: data.budget || 'Flexible',
+                        message: data.message || 'No additional requirements provided.',
+                        source: 'Quote Modal (' + (data.service || '') + ' | ' + (data.budget || '') + ')'
+                    }
+                );
+
+                if (!result.ok) {
+                    console.error('Quote request failed on all channels:', result);
+                    showWhatsAppFallback(
+                        "We couldn't save your quote request right now. Send it on WhatsApp so it isn't lost.",
+                        "Hi PSWeb Studio, I'm " + data.name + ". I'd like a quote for " + (data.service || 'a website') +
+                            (data.budget ? ' (budget: ' + data.budget + ')' : '') + '. ' + (data.message || '') +
+                            ' Email: ' + data.email + ', Phone: ' + data.phone
+                    );
+                    return;
                 }
-
-                // 1b. Mirror into the CRM
-                sendToCrm({
-                    name: data.name,
-                    email: data.email,
-                    phone: data.phone,
-                    business_name: company || null,
-                    service_category: data.service || 'Custom Web Development',
-                    budget: data.budget || null,
-                    notes: data.message || null,
-                    source: 'Website · Quote modal'
-                });
-
-                // 2. EmailJS notification
-                await sendEmailNotification(EMAILJS_TEMPLATE_ID, {
-                    to_email: RECIPIENT_EMAIL,
-                    from_name: data.name,
-                    from_email: data.email,
-                    user_name: data.name,
-                    user_email: data.email,
-                    name: data.name,
-                    email: data.email,
-                    phone: data.phone,
-                    company: company || 'Not provided',
-                    timeline: timeline || 'Flexible',
-                    subject: 'Quote Request — ' + (data.service || 'Website Project'),
-                    service: data.service || 'Custom Web Development',
-                    budget: data.budget || 'Flexible',
-                    message: data.message || 'No additional requirements provided.',
-                    source: 'Quote Modal (' + (data.service || '') + ' | ' + (data.budget || '') + ')'
-                });
 
                 // Show success in modal
                 var successDiv = form.querySelector('.form-success');
@@ -508,24 +596,33 @@
 
             try {
                 // 1. Supabase DB insert
+                var dbSaved = false;
+                var alreadySubscribed = false;
                 try {
                     var res = await supabaseInsert('newsletter_subscribers', {
                         email: email,
                         source: window.location.pathname || 'website'
                     });
                     if (res.status === 409) {
-                        showToast('You are already subscribed! Thank you.', 'success');
-                        form.reset();
-                        setFormLoading(btn, false);
-                        return;
+                        alreadySubscribed = true;
+                    } else if (res.ok) {
+                        dbSaved = true;
+                        console.log('✅ Saved to Supabase (newsletter_subscribers)');
+                    } else {
+                        console.error('Newsletter insert failed with status:', res.status);
                     }
-                    if (res.ok) console.log('✅ Saved to Supabase (newsletter_subscribers)');
                 } catch (dbErr) {
-                    console.warn('Supabase DB error:', dbErr);
+                    console.error('Supabase DB error:', dbErr);
+                }
+
+                if (alreadySubscribed) {
+                    showToast('You are already subscribed! Thank you.', 'success');
+                    form.reset();
+                    return;
                 }
 
                 // 2. EmailJS notification
-                await sendEmailNotification(EMAILJS_NEWSLETTER_TEMPLATE_ID || EMAILJS_TEMPLATE_ID, {
+                var emailSent = await sendEmailNotification(EMAILJS_NEWSLETTER_TEMPLATE_ID || EMAILJS_TEMPLATE_ID, {
                     to_email: RECIPIENT_EMAIL,
                     from_name: 'Newsletter Subscriber',
                     from_email: email,
@@ -540,6 +637,12 @@
                     message: 'New newsletter subscription from ' + email + ' on page: ' + (window.location.pathname || '/'),
                     source: 'Newsletter Footer Form'
                 });
+
+                if (!dbSaved && !emailSent) {
+                    console.error('Newsletter subscription failed on all channels');
+                    showToast('Something went wrong. Please try again.', 'error');
+                    return;
+                }
 
                 showToast('Subscribed successfully! Thank you.', 'success');
                 form.reset();

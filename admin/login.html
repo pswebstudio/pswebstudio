@@ -96,7 +96,7 @@ body::before {
     <div class="login-card">
         <div class="logo mb-3">
             <a href="#" class="header-logo">
-                <img src="../assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo">
+                <img src="../assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo">
             </a>
         </div>
 
@@ -188,10 +188,14 @@ body::before {
         async function checkSession() {
             try {
                 const { data } = await supabase.auth.getSession();
-                if (data.session) {
-                    // ✅ FIXED: Redirect to the correct admin path
-                    window.location.href = getAdminUrl('index.html');
+                if (!data.session) return;
+                const { data: isAdmin, error } = await supabase.rpc('is_admin');
+                if (error || isAdmin !== true) {
+                    await supabase.auth.signOut();
+                    return;
                 }
+                // ✅ FIXED: Redirect to the correct admin path
+                window.location.href = getAdminUrl('index.html');
             } catch (e) {
                 console.log('Session check:', e.message);
             }
@@ -225,6 +229,17 @@ body::before {
 
                 if (error) {
                     throw error;
+                }
+
+                // Reject authenticated users who are not the configured admin.
+                const { data: isAdmin, error: adminError } = await supabase.rpc('is_admin');
+                if (adminError) {
+                    await supabase.auth.signOut();
+                    throw new Error('Could not verify admin access. Please try again.');
+                }
+                if (isAdmin !== true) {
+                    await supabase.auth.signOut();
+                    throw new Error('This account is not authorized for admin access.');
                 }
 
                 successAlert.style.display = 'block';

@@ -30,6 +30,12 @@ async function checkAuth() {
             return false;
         }
         const user = await Promise.race([api.getCurrentUser(), timeout]);
+        const isAdmin = await Promise.race([api.isAdmin(), timeout]);
+        if (!user || !isAdmin) {
+            await api.signOut();
+            window.location.href = 'login.html';
+            return false;
+        }
         $('#adminUser').textContent = user.email;
         return true;
     } catch (error) {

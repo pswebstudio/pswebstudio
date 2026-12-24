@@ -14,7 +14,9 @@
     <meta property="og:type" content="article">
     <meta property="og:title" id="og-title" content="Project · PSWeb Studio">
     <meta property="og:description" id="og-desc" content="">
+    <meta property="og:url" id="og-url" content="https://pswebstudio.netlify.app/project">
     <meta property="og:image" id="og-image" content="">
+    <link id="canonicalLink" rel="canonical" href="https://pswebstudio.netlify.app/project">
     <title id="page-title">Project · PSWeb Studio</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favico/favicon.ico">
     <link rel="shortcut icon" href="assets/img/favico/favicon.ico">
@@ -246,7 +248,7 @@
                         <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                             <div class="offcanvas__logo">
                                 <a href="./">
-                                    <img src="assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo">
+                                    <img src="assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo">
                                 </a>
                             </div>
                             <div class="offcanvas__close">
@@ -324,7 +326,7 @@
                         <div class="header-left">
                             <div class="logo">
                                 <a href="./" class="header-logo">
-                                    <img src="assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo">
+                                    <img src="assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo">
                                 </a>
                             </div>
                         </div>
@@ -740,6 +742,11 @@
         if (firstImage) {
             document.getElementById('og-image').setAttribute('content', new URL(IMG_BASE + firstImage, document.baseURI).href);
         }
+        const projectUrl = `https://pswebstudio.netlify.app/project?project=${encodeURIComponent(project.slug || getSlug())}`;
+        const ogUrl = document.getElementById('og-url');
+        if (ogUrl) ogUrl.setAttribute('content', projectUrl);
+        const canonical = document.getElementById('canonicalLink');
+        if (canonical) canonical.setAttribute('href', projectUrl);
     }
 
     function renderProjectDetail(container, project) {

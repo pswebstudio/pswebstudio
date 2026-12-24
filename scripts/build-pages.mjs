@@ -74,7 +74,7 @@ function header(active = '', base = P) {
                 <div class="offcanvas__content">
                     <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                         <div class="offcanvas__logo">
-                            <a href="${base || './'}"><img src="${base}assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="${base || './'}"><img src="${base}assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo"></a>
                         </div>
                         <div class="offcanvas__close">
                             <button type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
@@ -126,7 +126,7 @@ function header(active = '', base = P) {
                 <div class="header-main">
                     <div class="header-left">
                         <div class="logo">
-                            <a href="${base || './'}" class="header-logo"><img src="${base}assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="${base || './'}" class="header-logo"><img src="${base}assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo"></a>
                         </div>
                     </div>
                     <div class="header-right d-flex justify-content-end align-items-center">
@@ -397,11 +397,11 @@ function pageShell({ title, description, canonical, schema, active, body, base =
     <meta property="og:title" content="${attr(title)}">
     <meta property="og:description" content="${attr(description)}">
     <meta property="og:url" content="${canonical}">
-    <meta property="og:image" content="${SITE}/assets/img/logo/psweb-logo.png">
+    <meta property="og:image" content="${SITE}/assets/img/logo/psweb-logo-trans.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${attr(title)}">
     <meta name="twitter:description" content="${attr(description)}">
-    <meta name="twitter:image" content="${SITE}/assets/img/logo/psweb-logo.png">
+    <meta name="twitter:image" content="${SITE}/assets/img/logo/psweb-logo-trans.png">
 
     <link rel="icon" type="image/x-icon" href="${base}assets/img/favico/favicon.ico">
     <link rel="shortcut icon" href="${base}assets/img/favico/favicon.ico">
@@ -447,7 +447,7 @@ function organizationNode() {
     '@id': `${SITE}/#organization`,
     name: 'PSWeb Studio',
     url: `${SITE}/`,
-    logo: `${SITE}/assets/img/logo/psweb-logo.png`,
+    logo: `${SITE}/assets/img/logo/psweb-logo-trans.png`,
     email: EMAIL,
     telephone: `+91-${WA_NUMBER.slice(2)}`,
     address: {

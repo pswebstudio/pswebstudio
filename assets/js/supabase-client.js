@@ -41,6 +41,12 @@ class ApiService {
         return data.session !== null;
     }
 
+    async isAdmin() {
+        const { data, error } = await this.supabase.rpc('is_admin');
+        if (error) throw error;
+        return data === true;
+    }
+
     // ============ PROJECTS ============
     async getProjects(featuredOnly = false) {
         let query = this.supabase

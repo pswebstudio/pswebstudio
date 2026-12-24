@@ -1,5 +1,7 @@
 -- Website content setup for the PSWeb Studio CRM
 -- Run once in the Supabase SQL editor. Safe to re-run; nothing is dropped.
+-- Admin policies use public.is_admin(); run scripts/security_hardening.sql to
+-- create that helper and restrict it to your admin user UUID.
 
 -- ---------------------------------------------------------------------------
 -- Services shown across the website
@@ -24,7 +26,7 @@ CREATE POLICY "Public can read services" ON public.services
 
 DROP POLICY IF EXISTS "Admins manage services" ON public.services;
 CREATE POLICY "Admins manage services" ON public.services
-    FOR ALL TO authenticated USING (true) WITH CHECK (true);
+    FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 CREATE INDEX IF NOT EXISTS services_display_order_idx ON public.services(display_order);
 CREATE INDEX IF NOT EXISTS services_enabled_idx ON public.services(is_enabled);
@@ -55,7 +57,7 @@ CREATE POLICY "Public can read testimonials" ON public.testimonials
 
 DROP POLICY IF EXISTS "Admins manage testimonials" ON public.testimonials;
 CREATE POLICY "Admins manage testimonials" ON public.testimonials
-    FOR ALL TO authenticated USING (true) WITH CHECK (true);
+    FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 CREATE INDEX IF NOT EXISTS testimonials_display_order_idx ON public.testimonials(display_order);
 CREATE INDEX IF NOT EXISTS testimonials_enabled_idx ON public.testimonials(is_enabled);
@@ -87,7 +89,7 @@ CREATE POLICY "Public can read site settings" ON public.site_settings
 
 DROP POLICY IF EXISTS "Admins manage site settings" ON public.site_settings;
 CREATE POLICY "Admins manage site settings" ON public.site_settings
-    FOR ALL TO authenticated USING (true) WITH CHECK (true);
+    FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 GRANT SELECT ON public.site_settings TO anon;
 GRANT ALL ON public.site_settings TO authenticated, service_role;

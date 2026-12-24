@@ -38,12 +38,14 @@ ON public.projects FOR SELECT
 USING (true);
 
 -- Allow authenticated users and service role full CRUD access
+-- Admin policies use public.is_admin(); run scripts/security_hardening.sql to
+-- create that helper and restrict it to your admin user UUID.
 DROP POLICY IF EXISTS "Allow full access to authenticated users" ON public.projects;
 CREATE POLICY "Allow full access to authenticated users" 
 ON public.projects FOR ALL 
 TO authenticated 
-USING (true) 
-WITH CHECK (true);
+USING (public.is_admin()) 
+WITH CHECK (public.is_admin());
 
 -- Create performance indexes
 CREATE INDEX IF NOT EXISTS idx_projects_slug ON public.projects(slug);

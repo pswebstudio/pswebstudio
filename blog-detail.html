@@ -12,6 +12,11 @@
     <title id="pageHeadTitle">Blog Details · PSWeb Studio</title>
     <meta name="description" id="pageMetaDesc" content="Read in-depth technical articles, web development insights, and case studies from PSWeb Studio.">
     <link rel="canonical" href="https://pswebstudio.netlify.app/blog-detail">
+    <meta property="og:type" content="article">
+    <meta property="og:title" id="ogTitle" content="Blog Details | PSWeb Studio">
+    <meta property="og:description" id="ogDesc" content="Read in-depth technical articles, web development insights, and case studies from PSWeb Studio.">
+    <meta property="og:url" id="ogUrl" content="https://pswebstudio.netlify.app/blog-detail">
+    <meta property="og:image" id="ogImage" content="https://pswebstudio.netlify.app/assets/img/banner/pswebstudio-1.jpg">
     <link rel="icon" type="image/x-icon" href="assets/img/favico/favicon.ico">
     <link rel="shortcut icon" href="assets/img/favico/favicon.ico">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -281,7 +286,7 @@
                 <div class="offcanvas__content">
                     <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                         <div class="offcanvas__logo">
-                            <a href="./"><img src="assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+                            <a href="./"><img src="assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo"></a>
                         </div>
                         <div class="offcanvas__close">
                             <button aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
@@ -428,7 +433,7 @@
                                     </div>
 
                                     <div class="bd-author">
-                                        <img src="assets/img/logo/psweb-logo.png" alt="">
+                                        <img src="assets/img/logo/psweb-logo-trans.png" alt="">
                                         <div>
                                             <h5 id="authorCardName">PSWeb Studio</h5>
                                             <span class="role">Web Developer &amp; UI Specialist</span>
@@ -854,7 +859,19 @@
     function renderArticle(post, allBlogs) {
         document.title = `${post.title} · PSWeb Studio`;
         const metaDesc = $('pageMetaDesc');
-        if (metaDesc && post.excerpt) metaDesc.setAttribute('content', String(post.excerpt).slice(0, 155));
+        const descText = post.excerpt ? String(post.excerpt).slice(0, 155) : '';
+        if (metaDesc && descText) metaDesc.setAttribute('content', descText);
+        const SITE = 'https://pswebstudio.netlify.app/';
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute('href', SITE + detailUrl(post));
+        const ogTitle = $('ogTitle');
+        if (ogTitle) ogTitle.setAttribute('content', document.title);
+        const ogDesc = $('ogDesc');
+        if (ogDesc && descText) ogDesc.setAttribute('content', descText);
+        const ogUrl = $('ogUrl');
+        if (ogUrl) ogUrl.setAttribute('content', SITE + detailUrl(post));
+        const ogImage = $('ogImage');
+        if (ogImage) ogImage.setAttribute('content', SITE + resolveImage(post.image, 0));
 
         $('breadcrumbHeading').textContent = post.title;
         $('breadcrumbPostTitle').textContent = post.title;

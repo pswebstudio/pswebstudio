@@ -2187,7 +2187,7 @@
     <header class="ad-topbar">
         <div class="ad-brand">
             <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><i class="fa-solid fa-angles-left"></i></button>
-            <a href="#" aria-label="PSWeb Studio admin"><img src="../assets/img/logo/psweb-logo.png" alt="PSWeb Studio logo"></a>
+            <a href="#" aria-label="PSWeb Studio admin"><img src="../assets/img/logo/psweb-logo-trans.png" alt="PSWeb Studio logo"></a>
         </div>
         <button class="global-search-btn" id="globalSearchBtn" type="button" aria-label="Search or jump to (Control K)" title="Search or jump to (Ctrl+K)">
             <span class="gs-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
@@ -2364,11 +2364,20 @@
             try {
                 const { data } = await supabase.auth.getSession();
                 if (!data.session) { window.location.href = getAdminUrl('login.html'); return false; }
-                const { data: userData } = await supabase.auth.getUser();
-                if (userData?.user) {
-                    document.getElementById('adminUser').innerHTML =
-                        `<i class="fa-solid fa-circle-user"></i>${escapeHtml(userData.user.email)}`;
+                const { data: userData, error: userError } = await supabase.auth.getUser();
+                if (userError || !userData?.user) {
+                    await supabase.auth.signOut();
+                    window.location.href = getAdminUrl('login.html');
+                    return false;
                 }
+                const { data: isAdmin, error: adminError } = await supabase.rpc('is_admin');
+                if (adminError || isAdmin !== true) {
+                    await supabase.auth.signOut();
+                    window.location.href = getAdminUrl('login.html');
+                    return false;
+                }
+                document.getElementById('adminUser').innerHTML =
+                    `<i class="fa-solid fa-circle-user"></i>${escapeHtml(userData.user.email)}`;
                 const viewSite = document.getElementById('viewSiteLink');
                 if (viewSite) viewSite.href = getSiteUrl();
                 return true;
