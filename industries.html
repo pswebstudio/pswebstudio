@@ -28,6 +28,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="assets/img/banner/pswebstudio-1.jpg" fetchpriority="high">
 
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -38,7 +39,7 @@
     <link rel="stylesheet" href="assets/css/flacticon.css">
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/landing-pages.css">
+    <link rel="stylesheet" href="assets/css/industry-pages.css">
 
     <script type="application/ld+json">
 {
@@ -213,7 +214,7 @@
 }
     </script>
 </head>
-<body class="lp-page">
+<body class="ip-body">
 
     <a class="lp-skip" href="#main-content">Skip to content</a>
 
@@ -315,216 +316,335 @@
         <div id="smooth-content">
             <div class="lp-wrap">
 
-            <main id="main-content">
-                <section class="lp-hub-hero" aria-labelledby="hub-title">
-                    <div class="container">
+
+        <section class="pj-banner ip-banner" aria-labelledby="page-title">
+            <img class="pj-banner-img" src="assets/img/banner/pswebstudio-1.jpg" alt="" width="1600" height="520" fetchpriority="high" decoding="async">
+            <div class="container">
+                <div class="pj-banner-main">
+                    <div class="pj-banner-copy ip-banner-copy">
                         <ol class="lp-crumbs"><li><a href="./">Home</a></li><li class="cur" aria-current="page">Industries</li></ol>
-                        <span class="lp-eyebrow"><i class="fa-solid fa-industry"></i> Industry solutions</span>
-                        <h1 id="hub-title">Websites built around how your industry actually sells.</h1>
-                        <p>Generic templates make every business look the same. We start with the way your customers decide, then design the pages, enquiry flows and features that fit your sector. Explore tailored website solutions for 15 industries across India.</p>
-                        <ul class="lp-hub-stats">
-                            <li><i class="fa-solid fa-circle-check"></i> 15 industry playbooks</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Mobile-first, SEO-ready builds</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Serving businesses across India</li>
+                        <span class="pj-banner-lead"><i class="fa-solid fa-industry" aria-hidden="true"></i> Industry solutions</span>
+                        <h1 id="page-title">Websites built around how your industry actually sells.</h1>
+                        <p class="ip-banner-lead-text">Generic templates make every business look the same. We start with the way your customers decide, then design the pages, enquiry flows and features that fit your sector. Explore tailored website solutions for 15 industries across India.</p>
+                        <div class="ip-banner-cta">
+                            <a href="javascript:void(0);" onclick="openQuoteModal(&#39;Industry Website&#39;,&#39;Flexible&#39;,&#39;Commercial Website&#39;);return false;" class="pj-btn green"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Request a proposal</a>
+                            <a href="https://wa.me/918793400545?text=Hi%20PSWeb%20Studio%2C%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20industry." target="_blank" rel="noopener noreferrer" class="pj-btn ip-btn-banner"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="pj-banner-footer">
+                    <p class="pj-banner-trust"><strong>Built for India</strong><br>Clear scope. Direct support.</p>
+                    <div class="pj-banner-social">
+                        <a href="https://wa.me/918793400545?text=Hi%20PSWeb%20Studio%2C%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20industry." target="_blank" rel="noopener noreferrer">WhatsApp <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <span aria-hidden="true">/</span>
+                        <a href="mailto:pswebstudio.dev@gmail.com">Email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+            <main class="pj-page ip-main" id="main-content">
+                <div class="container">
+                    <div class="ip-glance-head">
+                        <span><i class="fa-solid fa-industry" aria-hidden="true"></i> At a glance</span>
+                        <span class="ip-glance-local"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i> Built for India</span>
+                    </div>
+                    <div class="pj-stats ip-glance-cards">
+                        <article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Coverage</span>
+                                <span class="pj-ico"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">15 industry playbooks</h2>
+                            <p class="pj-stat-desc">Each page covers sector-specific problems, three solution paths, features, benefits, process and FAQs.</p>
+                        </article>
+                        <article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Build</span>
+                                <span class="pj-ico"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">Mobile-first, SEO-ready builds</h2>
+                            <p class="pj-stat-desc">Fast, responsive pages structured for search and enquiries, delivered by one accountable developer.</p>
+                        </article>
+                        <article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Reach</span>
+                                <span class="pj-ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">Serving businesses across India</h2>
+                            <p class="pj-stat-desc">From coaching institutes and clinics to hotels, factories, stores and startups.</p>
+                        </article>
+                    </div>
+
+                    <nav class="pj-card ip-jump lp-jump" aria-label="On this page">
+                        <ul>
+                            <li><a href="#industries-list-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Find your industry</a></li><li><a href="#hub-services-title"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> How we deliver</a></li><li><a href="#hub-inside-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> What&#39;s inside</a></li><li><a href="#hub-cta-title"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Get a proposal</a></li>
                         </ul>
-                    </div>
-                </section>
+                    </nav>
 
-                <section class="lp-sec tint" aria-labelledby="industries-list-title">
-                    <div class="container">
-                        <div class="lp-sec-head">
-                            <span class="lp-kicker"><i class="fa-solid fa-layer-group"></i> Choose your sector</span>
-                            <h2 id="industries-list-title">Find your industry</h2>
-                            <p>Each page covers the real problems buyers in that sector face, the website features that solve them, a delivery process and answers to common questions. No two pages are the same.</p>
+                    <section class="ip-sec" aria-labelledby="industries-list-title">
+                        
+                    <div class="ip-sec-head">
+                        <span class="ip-kicker"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Choose your sector</span>
+                        <h2 id="industries-list-title">Find your industry</h2>
+                        <p>Each page covers the real problems buyers in that sector face, the website features that solve them, a delivery process and answers to common questions. No two pages are the same.</p>
+                    </div>
+                        <div class="ip-grid ip-hub-grid">
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                            <span class="ip-num">01</span>
                         </div>
-                        <div class="lp-hub-grid">
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-graduation-cap"></i></span>
-                        </div>
-                        <h2>Education &amp; Coaching Institutes</h2>
+                        <h3>Education &amp; Coaching Institutes</h3>
                         <p>Course-led websites for coaching institutes, schools and edtech brands that turn admission research into counselling enquiries.</p>
-                        <div class="lp-hub-card-tags"><span>Coaching institutes</span><span>Schools</span><span>Course pages</span></div>
-                        <a href="industries/education-coaching" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Coaching institutes</span><span>Schools</span><span>Course pages</span></div>
+                        <a href="industries/education-coaching" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-plane-departure"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i></span>
+                            <span class="ip-num">02</span>
                         </div>
-                        <h2>Travel &amp; Tourism</h2>
+                        <h3>Travel &amp; Tourism</h3>
                         <p>Tour package and destination websites for DMCs, tour operators and travel brands that turn research into direct trip enquiries.</p>
-                        <div class="lp-hub-card-tags"><span>Tour packages</span><span>DMCs</span><span>Destination pages</span></div>
-                        <a href="industries/travel-tourism" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Tour packages</span><span>DMCs</span><span>Destination pages</span></div>
+                        <a href="industries/travel-tourism" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-stethoscope"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+                            <span class="ip-num">03</span>
                         </div>
-                        <h2>Healthcare &amp; Clinics</h2>
+                        <h3>Healthcare &amp; Clinics</h3>
                         <p>Patient-friendly websites for clinics, hospitals and therapists with doctor profiles, treatment pages, appointment requests and local SEO.</p>
-                        <div class="lp-hub-card-tags"><span>Clinics</span><span>Appointment requests</span><span>Local SEO</span></div>
-                        <a href="industries/healthcare-clinics" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Clinics</span><span>Appointment requests</span><span>Local SEO</span></div>
+                        <a href="industries/healthcare-clinics" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-building"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+                            <span class="ip-num">04</span>
                         </div>
-                        <h2>Real Estate</h2>
+                        <h3>Real Estate</h3>
                         <p>Project and property websites for builders, brokers and developers with floor plans, site-visit enquiries and locality content.</p>
-                        <div class="lp-hub-card-tags"><span>Builders</span><span>Property listings</span><span>Site visits</span></div>
-                        <a href="industries/real-estate" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Builders</span><span>Property listings</span><span>Site visits</span></div>
+                        <a href="industries/real-estate" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-utensils"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
+                            <span class="ip-num">05</span>
                         </div>
-                        <h2>Restaurants &amp; Cafes</h2>
+                        <h3>Restaurants &amp; Cafes</h3>
                         <p>Appetite-building websites for restaurants, cafes and cloud kitchens with digital menus, reservation requests and local discovery.</p>
-                        <div class="lp-hub-card-tags"><span>Digital menus</span><span>Reservations</span><span>Local SEO</span></div>
-                        <a href="industries/restaurants-cafes" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Digital menus</span><span>Reservations</span><span>Local SEO</span></div>
+                        <a href="industries/restaurants-cafes" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-store"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                            <span class="ip-num">06</span>
                         </div>
-                        <h2>Retail &amp; E-commerce</h2>
+                        <h3>Retail &amp; E-commerce</h3>
                         <p>Online stores and retail websites with fast catalogues, Indian payment options, shipping workflows and product pages built to rank.</p>
-                        <div class="lp-hub-card-tags"><span>D2C brands</span><span>Online stores</span><span>Omnichannel retail</span></div>
-                        <a href="industries/retail-ecommerce" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>D2C brands</span><span>Online stores</span><span>Omnichannel retail</span></div>
+                        <a href="industries/retail-ecommerce" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-industry"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>
+                            <span class="ip-num">07</span>
                         </div>
-                        <h2>Manufacturing</h2>
+                        <h3>Manufacturing</h3>
                         <p>Technical product catalogue websites for manufacturers with specifications, RFQ forms, certifications and export-ready credibility.</p>
-                        <div class="lp-hub-card-tags"><span>Product catalogues</span><span>RFQ forms</span><span>B2B exports</span></div>
-                        <a href="industries/manufacturing" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Product catalogues</span><span>RFQ forms</span><span>B2B exports</span></div>
+                        <a href="industries/manufacturing" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-calculator"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+                            <span class="ip-num">08</span>
                         </div>
-                        <h2>Finance &amp; Accounting</h2>
+                        <h3>Finance &amp; Accounting</h3>
                         <p>Trust-building websites for CAs, accounting firms, tax consultants and financial advisors with service pages and client intake.</p>
-                        <div class="lp-hub-card-tags"><span>CA firms</span><span>Tax consultants</span><span>Financial advisors</span></div>
-                        <a href="industries/finance-accounting" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>CA firms</span><span>Tax consultants</span><span>Financial advisors</span></div>
+                        <a href="industries/finance-accounting" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-scale-balanced"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+                            <span class="ip-num">09</span>
                         </div>
-                        <h2>Legal Services</h2>
+                        <h3>Legal Services</h3>
                         <p>Credible, restrained websites for law firms and advocates with practice-area pages, counsel profiles and consultation requests.</p>
-                        <div class="lp-hub-card-tags"><span>Law firms</span><span>Advocates</span><span>Consultation requests</span></div>
-                        <a href="industries/legal-services" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Law firms</span><span>Advocates</span><span>Consultation requests</span></div>
+                        <a href="industries/legal-services" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-scissors"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-scissors" aria-hidden="true"></i></span>
+                            <span class="ip-num">10</span>
                         </div>
-                        <h2>Beauty &amp; Salons</h2>
+                        <h3>Beauty &amp; Salons</h3>
                         <p>Appointment-friendly salon and spa websites with service menus, stylist profiles, offers and local SEO to fill more chairs.</p>
-                        <div class="lp-hub-card-tags"><span>Salons</span><span>Spas</span><span>Appointments</span></div>
-                        <a href="industries/beauty-salons" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Salons</span><span>Spas</span><span>Appointments</span></div>
+                        <a href="industries/beauty-salons" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-dumbbell"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
+                            <span class="ip-num">11</span>
                         </div>
-                        <h2>Fitness &amp; Gyms</h2>
+                        <h3>Fitness &amp; Gyms</h3>
                         <p>Websites for gyms, fitness studios and personal trainers with class schedules, membership plans, trial bookings and local SEO.</p>
-                        <div class="lp-hub-card-tags"><span>Gyms</span><span>Fitness studios</span><span>Trial bookings</span></div>
-                        <a href="industries/fitness-gyms" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Gyms</span><span>Fitness studios</span><span>Trial bookings</span></div>
+                        <a href="industries/fitness-gyms" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-hotel"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-hotel" aria-hidden="true"></i></span>
+                            <span class="ip-num">12</span>
                         </div>
-                        <h2>Hotels &amp; Hospitality</h2>
+                        <h3>Hotels &amp; Hospitality</h3>
                         <p>Direct-booking websites for hotels, resorts and homestays with room pages, experiences, offers and local discovery.</p>
-                        <div class="lp-hub-card-tags"><span>Hotels</span><span>Resorts</span><span>Direct bookings</span></div>
-                        <a href="industries/hotels-hospitality" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Hotels</span><span>Resorts</span><span>Direct bookings</span></div>
+                        <a href="industries/hotels-hospitality" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-champagne-glasses"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></span>
+                            <span class="ip-num">13</span>
                         </div>
-                        <h2>Events &amp; Wedding Planning</h2>
+                        <h3>Events &amp; Wedding Planning</h3>
                         <p>Portfolio-led websites for wedding and event planners with galleries, packages, celebration enquiry forms and destination pages.</p>
-                        <div class="lp-hub-card-tags"><span>Wedding planners</span><span>Event companies</span><span>Portfolios</span></div>
-                        <a href="industries/events-wedding-planning" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Wedding planners</span><span>Event companies</span><span>Portfolios</span></div>
+                        <a href="industries/events-wedding-planning" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-truck-fast"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span>
+                            <span class="ip-num">14</span>
                         </div>
-                        <h2>Logistics &amp; Transportation</h2>
+                        <h3>Logistics &amp; Transportation</h3>
                         <p>B2B websites for transporters, courier companies and logistics firms with service pages, quote forms and tracking integration.</p>
-                        <div class="lp-hub-card-tags"><span>Transporters</span><span>Courier and 3PL</span><span>Quote forms</span></div>
-                        <a href="industries/logistics-transportation" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Transporters</span><span>Courier and 3PL</span><span>Quote forms</span></div>
+                        <a href="industries/logistics-transportation" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="fa-solid fa-rocket"></i></span>
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
+                            <span class="ip-num">15</span>
                         </div>
-                        <h2>Startups &amp; Technology</h2>
+                        <h3>Startups &amp; Technology</h3>
                         <p>Launch-ready websites and MVPs for startups: clear positioning, product landing pages, user dashboards and scalable Laravel builds.</p>
-                        <div class="lp-hub-card-tags"><span>Startups</span><span>MVP builds</span><span>Product launches</span></div>
-                        <a href="industries/startups-technology" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags"><span>Startups</span><span>MVP builds</span><span>Product launches</span></div>
+                        <a href="industries/startups-technology" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
                         </div>
-                    </div>
-                </section>
+                    </section>
 
-                <section class="lp-sec" aria-labelledby="hub-services-title">
-                    <div class="container">
-                        <div class="lp-sec-head">
-                            <span class="lp-kicker"><i class="fa-solid fa-screwdriver-wrench"></i> How we deliver it</span>
-                            <h2 id="hub-services-title">One team, every capability behind your industry page</h2>
-                            <p>An industry solution is assembled from our core services. You get one accountable developer instead of a chain of subcontractors.</p>
+                    <section class="ip-sec" aria-labelledby="hub-services-title">
+                        <div class="pj-card ct-section ip-panel">
+                            
+                    <div class="ip-sec-head">
+                        <span class="ip-kicker"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> How we deliver it</span>
+                        <h2 id="hub-services-title">One team, every capability behind your industry page</h2>
+                        <p>An industry solution is assembled from our core services. You get one accountable developer instead of a chain of subcontractors.</p>
+                    </div>
+                            <div class="ct-info-grid ip-hub-service-grid">
+                                <div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>Business Website Development</h3>
+                            <p>Credibility-building company websites with clear service pages, enquiry forms and an SEO-ready foundation.</p>
+                            <p class="ip-tile-link"><a class="ip-link" href="services/business-website-development">Explore service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
                         </div>
-                        <div class="lp-value-row">
-                            <div class="lp-value"><i class="fa-solid fa-globe"></i><h3>Business Website Development</h3><p>Credibility-building company websites with clear service pages, enquiry forms and an SEO-ready foundation.</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/business-website-development">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div><div class="lp-value"><i class="fa-solid fa-code"></i><h3>Custom Web Application Development</h3><p>Purpose-built portals, dashboards and internal tools that replace spreadsheets and disconnected software.</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/custom-web-application-development">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div><div class="lp-value"><i class="fa-solid fa-bullseye"></i><h3>Landing Page Development</h3><p>Fast, single-focus campaign pages built to convert paid and organic traffic into leads or sales.</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/landing-page-development">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div><div class="lp-value"><i class="fa-solid fa-pen-ruler"></i><h3>UI/UX Design</h3><p>Research-led interfaces, prototypes and design systems that make websites and apps easier to use.</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/ui-ux-design">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div>
+                    </div><div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>Custom Web Application Development</h3>
+                            <p>Purpose-built portals, dashboards and internal tools that replace spreadsheets and disconnected software.</p>
+                            <p class="ip-tile-link"><a class="ip-link" href="services/custom-web-application-development">Explore service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
                         </div>
-                        <div class="lp-link-row">
-                            <a href="service"><i class="fa-solid fa-layer-group"></i> View all 9 services</a>
-                            <a href="website-packages"><i class="fa-solid fa-box-open"></i> Compare website packages</a>
-                            <a href="showcase/"><i class="fa-solid fa-laptop-code"></i> See real projects</a>
-                            <a href="contact"><i class="fa-solid fa-envelope"></i> Contact the developer</a>
+                    </div><div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>Landing Page Development</h3>
+                            <p>Fast, single-focus campaign pages built to convert paid and organic traffic into leads or sales.</p>
+                            <p class="ip-tile-link"><a class="ip-link" href="services/landing-page-development">Explore service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+                        </div>
+                    </div><div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>UI/UX Design</h3>
+                            <p>Research-led interfaces, prototypes and design systems that make websites and apps easier to use.</p>
+                            <p class="ip-tile-link"><a class="ip-link" href="services/ui-ux-design">Explore service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
                         </div>
                     </div>
-                </section>
-
-                <section class="lp-sec tint" aria-labelledby="hub-inside-title">
-                    <div class="container">
-                        <div class="lp-sec-head">
-                            <span class="lp-kicker"><i class="fa-solid fa-book-open"></i> Inside every industry playbook</span>
-                            <h2 id="hub-inside-title">What you will find on each industry page</h2>
-                            <p>Every industry page follows the same practical structure, but the problems, solutions, features, process notes and FAQs are written for that sector alone.</p>
-                        </div>
-                        <div class="lp-value-row">
-                            <div class="lp-value"><i class="fa-solid fa-triangle-exclamation"></i><h3>Sector-specific problems</h3><p>Six real gaps that stop buyers in your industry from enquiring, such as outdated menus, unclear room categories or slow quote turnaround.</p></div>
-                            <div class="lp-value"><i class="fa-solid fa-lightbulb"></i><h3>Three solution paths</h3><p>A core website, a campaign landing page and a custom application option, each with deliverables, best-fit businesses and the service that powers it.</p></div>
-                            <div class="lp-value"><i class="fa-solid fa-sliders"></i><h3>Features, benefits and process</h3><p>The features that matter to your customers, the outcomes they support and a five-stage delivery process from discovery to launch.</p></div>
-                            <div class="lp-value"><i class="fa-solid fa-circle-question"></i><h3>FAQs and a clear next step</h3><p>Answers on scope, timelines, integrations and pricing plus quote and WhatsApp contact options that reach the developer directly.</p></div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="lp-cta-band" aria-labelledby="hub-cta-title">
-                    <div class="container">
-                        <div class="lp-cta">
-                            <span class="lp-eyebrow"><i class="fa-regular fa-paper-plane"></i> Don't see your industry?</span>
-                            <h2 id="hub-cta-title">If your customers search, compare and enquire online, we can help.</h2>
-                            <p>Tell us how your business wins customers today. We will map the pages and features that shorten that journey and send a written scope within one business day.</p>
-                            <div class="lp-cta-actions">
-                                <a href="javascript:void(0);" onclick="openQuoteModal('Industry Website','Flexible','Commercial Website');return false;" class="lp-btn primary"><i class="fa-regular fa-paper-plane"></i> Request a proposal</a>
-                                <a href="https://wa.me/918793400545?text=Hi%20PSWeb%20Studio%2C%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20industry." target="_blank" rel="noopener noreferrer" class="lp-btn wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp +91 87934 00545</a>
+                            </div>
+                            <div class="ip-link-row">
+                                <a href="service"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> View all 8 services</a>
+                                <a href="website-packages"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Compare website packages</a>
+                                <a href="showcase/"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> See real projects</a>
+                                <a href="contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact the developer</a>
                             </div>
                         </div>
+                    </section>
+
+                    <section class="ip-sec" aria-labelledby="hub-inside-title">
+                        <div class="pj-card ct-section ip-panel">
+                            
+                    <div class="ip-sec-head">
+                        <span class="ip-kicker"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Inside every industry playbook</span>
+                        <h2 id="hub-inside-title">What you will find on each industry page</h2>
+                        <p>Every industry page follows the same practical structure, but the problems, solutions, features, process notes and FAQs are written for that sector alone.</p>
                     </div>
-                </section>
+                            <div class="ct-info-grid ip-hub-inside-grid">
+                                <div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>Sector-specific problems</h3>
+                            <p>Six real gaps that stop buyers in your industry from enquiring, such as outdated menus, unclear room categories or slow quote turnaround.</p>
+                        </div>
+                    </div><div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>Three solution paths</h3>
+                            <p>A core website, a campaign landing page and a custom application option, each with deliverables, best-fit businesses and the service that powers it.</p>
+                        </div>
+                    </div><div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>Features, benefits and process</h3>
+                            <p>The features that matter to your customers, the outcomes they support and a five-stage delivery process from discovery to launch.</p>
+                        </div>
+                    </div><div class="ct-info-tile">
+                        <div class="ct-ico"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>FAQs and a clear next step</h3>
+                            <p>Answers on scope, timelines, integrations and pricing plus quote and WhatsApp contact options that reach the developer directly.</p>
+                        </div>
+                    </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+        <section class="ip-sec ip-cta-sec" aria-labelledby="hub-cta-title">
+            <div class="ct-direct-card ip-cta">
+                <div class="ip-cta-copy">
+                    <span class="ip-kicker"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Don&#39;t see your industry?</span>
+                    <h2 id="hub-cta-title">If your customers search, compare and enquire online, we can help.</h2>
+                    <p>Tell us how your business wins customers today. We will map the pages and features that shorten that journey and send a written scope within one business day.</p>
+                </div>
+                <div class="ip-cta-actions">
+                    <a href="javascript:void(0);" onclick="openQuoteModal(&#39;Industry Website&#39;,&#39;Flexible&#39;,&#39;Commercial Website&#39;);return false;" class="pj-btn green"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Request a proposal</a>
+                    <a href="https://wa.me/918793400545?text=Hi%20PSWeb%20Studio%2C%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20industry." target="_blank" rel="noopener noreferrer" class="pj-btn ip-btn-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp +91 87934 00545</a>
+                    <p class="ip-cta-note">Written scope and price within one business day. No obligation, no sales pressure.</p>
+                </div>
+            </div>
+        </section>
+                </div>
             </main>
 
     <a class="lp-wa-float" href="https://wa.me/918793400545?text=Hi%20PSWeb%20Studio%2C%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20industry." target="_blank" rel="noopener noreferrer" aria-label="Chat with PSWeb Studio on WhatsApp">
@@ -558,7 +678,7 @@
                 <nav class="pf-nav" aria-label="Footer navigation">
                     <div class="pf-col">
                         <h3><span aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span> Services</h3>
-                        <ul><li><a href="services/business-website-development">Business Website Development</a></li><li><a href="services/custom-web-application-development">Custom Web Applications</a></li><li><a href="services/ecommerce-website-development">E-commerce Development</a></li><li><a href="services/php-laravel-development">PHP & Laravel Development</a></li><li><a href="services/seo-services">SEO Services</a></li><li><a href="service">All Services</a></li></ul>
+                        <ul><li><a href="services/business-website-development">Business Website Development</a></li><li><a href="services/custom-web-application-development">Custom Web Applications</a></li><li><a href="services/ecommerce-website-development">E-commerce Development</a></li><li><a href="services/seo-services">SEO Services</a></li><li><a href="service">All Services</a></li></ul>
                     </div>
                     <div class="pf-col">
                         <h3><span aria-hidden="true"><i class="fa-solid fa-industry"></i></span> Industries</h3>

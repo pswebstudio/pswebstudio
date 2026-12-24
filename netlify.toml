@@ -120,17 +120,146 @@
   status = 301
   force = true
 
+# Legacy .html service and industry URLs -> clean URLs (301).
+# Explicit rules per page: Netlify does not resolve :placeholder with a .html suffix.
 [[redirects]]
-  from = "/services/:slug.html"
-  to = "/services/:slug"
+  from = "/services/api-integration.html"
+  to = "/services/api-integration"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/industries/:slug.html"
-  to = "/industries/:slug"
+  from = "/services/business-website-development.html"
+  to = "/services/business-website-development"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/services/custom-web-application-development.html"
+  to = "/services/custom-web-application-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/ecommerce-website-development.html"
+  to = "/services/ecommerce-website-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/landing-page-development.html"
+  to = "/services/landing-page-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/seo-services.html"
+  to = "/services/seo-services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/ui-ux-design.html"
+  to = "/services/ui-ux-design"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/website-maintenance.html"
+  to = "/services/website-maintenance"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/beauty-salons.html"
+  to = "/industries/beauty-salons"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/education-coaching.html"
+  to = "/industries/education-coaching"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/events-wedding-planning.html"
+  to = "/industries/events-wedding-planning"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/finance-accounting.html"
+  to = "/industries/finance-accounting"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/fitness-gyms.html"
+  to = "/industries/fitness-gyms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/healthcare-clinics.html"
+  to = "/industries/healthcare-clinics"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/hotels-hospitality.html"
+  to = "/industries/hotels-hospitality"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/legal-services.html"
+  to = "/industries/legal-services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/logistics-transportation.html"
+  to = "/industries/logistics-transportation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/manufacturing.html"
+  to = "/industries/manufacturing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/real-estate.html"
+  to = "/industries/real-estate"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/restaurants-cafes.html"
+  to = "/industries/restaurants-cafes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/retail-ecommerce.html"
+  to = "/industries/retail-ecommerce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/startups-technology.html"
+  to = "/industries/startups-technology"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/travel-tourism.html"
+  to = "/industries/travel-tourism"
+  status = 301
+  force = true
+
 
 # Legacy news / portfolio URL aliases
 [[redirects]]
@@ -202,15 +331,122 @@
   status = 200
   force = true
 
+# Clean service and industry URLs served from their physical .html files.
 [[redirects]]
-  from = "/services/:slug"
-  to = "/services/:slug.html"
+  from = "/services/api-integration"
+  to = "/services/api-integration.html"
   status = 200
 
 [[redirects]]
-  from = "/industries/:slug"
-  to = "/industries/:slug.html"
+  from = "/services/business-website-development"
+  to = "/services/business-website-development.html"
   status = 200
+
+[[redirects]]
+  from = "/services/custom-web-application-development"
+  to = "/services/custom-web-application-development.html"
+  status = 200
+
+[[redirects]]
+  from = "/services/ecommerce-website-development"
+  to = "/services/ecommerce-website-development.html"
+  status = 200
+
+[[redirects]]
+  from = "/services/landing-page-development"
+  to = "/services/landing-page-development.html"
+  status = 200
+
+[[redirects]]
+  from = "/services/seo-services"
+  to = "/services/seo-services.html"
+  status = 200
+
+[[redirects]]
+  from = "/services/ui-ux-design"
+  to = "/services/ui-ux-design.html"
+  status = 200
+
+[[redirects]]
+  from = "/services/website-maintenance"
+  to = "/services/website-maintenance.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/beauty-salons"
+  to = "/industries/beauty-salons.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/education-coaching"
+  to = "/industries/education-coaching.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/events-wedding-planning"
+  to = "/industries/events-wedding-planning.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/finance-accounting"
+  to = "/industries/finance-accounting.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/fitness-gyms"
+  to = "/industries/fitness-gyms.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/healthcare-clinics"
+  to = "/industries/healthcare-clinics.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/hotels-hospitality"
+  to = "/industries/hotels-hospitality.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/legal-services"
+  to = "/industries/legal-services.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/logistics-transportation"
+  to = "/industries/logistics-transportation.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/manufacturing"
+  to = "/industries/manufacturing.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/real-estate"
+  to = "/industries/real-estate.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/restaurants-cafes"
+  to = "/industries/restaurants-cafes.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/retail-ecommerce"
+  to = "/industries/retail-ecommerce.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/startups-technology"
+  to = "/industries/startups-technology.html"
+  status = 200
+
+[[redirects]]
+  from = "/industries/travel-tourism"
+  to = "/industries/travel-tourism.html"
+  status = 200
+
 
 [[redirects]]
   from = "/website-packages"

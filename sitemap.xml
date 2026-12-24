@@ -2,229 +2,223 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://pswebstudio.netlify.app/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/service</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/website-packages</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/pricing</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/web-development-pricing</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/website-design-cost</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/about</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/showcase/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/blog</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/contact</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/faq</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/privacy</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.2</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/terms</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.2</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/business-website-development</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/custom-web-application-development</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/landing-page-development</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/ui-ux-design</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/ecommerce-website-development</loc>
-        <lastmod>2026-12-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://pswebstudio.netlify.app/services/php-laravel-development</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/api-integration</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/seo-services</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/services/website-maintenance</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/education-coaching</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/travel-tourism</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/healthcare-clinics</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/real-estate</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/restaurants-cafes</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/retail-ecommerce</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/manufacturing</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/finance-accounting</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/legal-services</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/beauty-salons</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/fitness-gyms</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/hotels-hospitality</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/events-wedding-planning</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/logistics-transportation</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pswebstudio.netlify.app/industries/startups-technology</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

@@ -3,7 +3,7 @@
  * PSWeb Studio — static landing page builder.
  *
  * Generates:
- *   /services/<slug>               (9 service pages)
+ *   /services/<slug>               (8 service pages)
  *   /industries/<slug>             (15 industry landing pages)
  *   /industries                    (industry hub)
  *   /sitemap.xml
@@ -159,7 +159,6 @@ function footer(base = P) {
     ['Business Website Development', 'services/business-website-development'],
     ['Custom Web Applications', 'services/custom-web-application-development'],
     ['E-commerce Development', 'services/ecommerce-website-development'],
-    ['PHP & Laravel Development', 'services/php-laravel-development'],
     ['SEO Services', 'services/seo-services'],
     ['All Services', 'service'],
   ];
@@ -378,7 +377,7 @@ function scripts(base = P) {
 /* -------------------------------------------------------------------------- */
 /* Shared page shell + schema                                                 */
 /* -------------------------------------------------------------------------- */
-function pageShell({ title, description, canonical, schema, active, body, base = P }) {
+function pageShell({ title, description, canonical, schema, active, body, base = P, bodyClass = 'lp-page', css = 'landing-pages.css', preloadImage = '' }) {
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -409,7 +408,7 @@ function pageShell({ title, description, canonical, schema, active, body, base =
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+${preloadImage ? `    <link rel="preload" as="image" href="${preloadImage}" fetchpriority="high">\n` : ''}
     <link rel="stylesheet" href="${base}assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="${base}assets/css/animate.css">
@@ -419,13 +418,13 @@ function pageShell({ title, description, canonical, schema, active, body, base =
     <link rel="stylesheet" href="${base}assets/css/flacticon.css">
     <link rel="stylesheet" href="${base}assets/css/main.css">
     <link rel="stylesheet" href="${base}assets/css/style.css">
-    <link rel="stylesheet" href="${base}assets/css/landing-pages.css">
+    <link rel="stylesheet" href="${base}assets/css/${css}">
 
     <script type="application/ld+json">
 ${json(schema)}
     </script>
 </head>
-<body class="lp-page">
+<body class="${bodyClass}">
 ${header(active, base)}
     <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -859,6 +858,289 @@ ${floatingWa(waMessage)}`;
 }
 
 /* -------------------------------------------------------------------------- */
+/* Industry pages (contact-style UI)                                          */
+/* -------------------------------------------------------------------------- */
+function ipKicker(icon, text) {
+  return `<span class="ip-kicker"><i class="${icon}" aria-hidden="true"></i> ${esc(text)}</span>`;
+}
+
+function ipSectionHead({ kicker, icon, title, lead, center = false, id = '' }) {
+  return `
+                    <div class="ip-sec-head${center ? ' center' : ''}">
+                        ${ipKicker(icon, kicker)}
+                        <h2${id ? ` id="${id}"` : ''}>${esc(title)}</h2>
+                        ${lead ? `<p>${esc(lead)}</p>` : ''}
+                    </div>`;
+}
+
+function ipBanner({ base, trail, eyebrow, icon, titleHtml, lead, primaryLabel, waMessage, points = [], foot }) {
+  return `
+        <section class="pj-banner ip-banner" aria-labelledby="page-title">
+            <img class="pj-banner-img" src="${base}assets/img/banner/pswebstudio-1.jpg" alt="" width="1600" height="520" fetchpriority="high" decoding="async">
+            <div class="container">
+                <div class="pj-banner-main">
+                    <div class="pj-banner-copy ip-banner-copy">
+                        ${crumbs(trail)}
+                        <span class="pj-banner-lead"><i class="${icon}" aria-hidden="true"></i> ${esc(eyebrow)}</span>
+                        <h1 id="page-title">${titleHtml}</h1>
+                        <p class="ip-banner-lead-text">${esc(lead)}</p>
+                        <div class="ip-banner-cta">
+                            <a href="javascript:void(0);" onclick="${quoteAttr(primaryLabel.service, primaryLabel.type)}" class="pj-btn green"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> ${esc(primaryLabel.text)}</a>
+                            <a href="${waLink(waMessage)}" target="_blank" rel="noopener noreferrer" class="pj-btn ip-btn-banner"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+                        </div>
+                        ${points && points.length ? `<ul class="ip-banner-points">
+                            ${points.map((p) => `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${esc(p)}</li>`).join('')}
+                        </ul>` : ''}
+                    </div>
+                </div>
+                <div class="pj-banner-footer">
+                    <p class="pj-banner-trust"><strong>${esc(foot.small)}</strong><br>${esc(foot.strong)}</p>
+                    <div class="pj-banner-social">
+                        <a href="${waLink(waMessage)}" target="_blank" rel="noopener noreferrer">WhatsApp <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <span aria-hidden="true">/</span>
+                        <a href="mailto:${EMAIL}">Email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>`;
+}
+
+function ipGlanceCards(highlights) {
+  return `
+                    <div class="ip-glance-head">
+                        <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> At a glance</span>
+                        <span class="ip-glance-local"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i> Built for India</span>
+                    </div>
+                    <div class="pj-stats ip-glance-cards">
+                        ${highlights.map((h, i) => `<article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Snapshot 0${i + 1}</span>
+                                <span class="pj-ico"><i class="${h.icon}" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">${esc(h.title)}</h2>
+                            <p class="pj-stat-desc">${esc(h.text)}</p>
+                        </article>`).join('')}
+                    </div>`;
+}
+
+function ipJumpNav(links) {
+  return `
+                    <nav class="pj-card ip-jump lp-jump" aria-label="On this page">
+                        <ul>
+                            ${links.map((l) => `<li><a href="${l.href}"><i class="${l.icon}" aria-hidden="true"></i> ${esc(l.label)}</a></li>`).join('')}
+                        </ul>
+                    </nav>`;
+}
+
+function ipOverview(item) {
+  return `
+        <section class="ip-sec" id="overview">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="pj-card ct-section h-100">
+                        ${ipKicker('fa-solid fa-circle-info', 'Overview')}
+                        <h2 class="ct-card-title ip-card-title">${esc(item.introTitle)}</h2>
+                        <div class="ip-prose">
+                            ${item.introBody.map((p) => `<p>${esc(p)}</p>`).join('')}
+                        </div>
+                        <ul class="ip-checks">
+                            ${item.introChecks.map((c) => `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${esc(c)}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="pj-card ct-section h-100 d-flex flex-column">
+                        ${ipKicker('fa-solid fa-bolt', item.glance.kicker)}
+                        <h2 class="ct-card-title ip-card-title">${esc(item.glance.title)}</h2>
+                        <p class="ct-card-subtitle">${esc(item.glance.text)}</p>
+                        <div class="ip-glance-list">
+                            ${item.glance.items.map((g) => `<div class="ct-info-tile ip-glance-tile">
+                                <div class="ct-ico"><i class="${g.icon}" aria-hidden="true"></i></div>
+                                <div class="ct-tile-text">
+                                    <h3>${esc(g.title)}</h3>
+                                    <p>${esc(g.text)}</p>
+                                </div>
+                            </div>`).join('')}
+                        </div>
+                        <div class="ct-direct-card ip-glance-direct">
+                            <a href="${item.glance.link.href}" class="pj-btn green">${esc(item.glance.link.text)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>`;
+}
+
+function ipProblems(item) {
+  return `
+        <section class="ip-sec" id="problems">
+            ${ipSectionHead({ kicker: item.problemsKicker, icon: 'fa-solid fa-triangle-exclamation', title: item.problemsTitle, lead: item.problemsLead })}
+            <div class="ip-grid ip-problems-grid">
+                ${item.problems.map((p) => `<article class="pj-card ip-tile-card ip-problem">
+                    <span class="pj-ico"><i class="${p.icon}" aria-hidden="true"></i></span>
+                    <h3>${esc(p.title)}</h3>
+                    <p>${esc(p.text)}</p>
+                </article>`).join('')}
+            </div>
+        </section>`;
+}
+
+function ipSolutions(item) {
+  const cards = item.solutions.map((s, i) => {
+    const featured = i === 1;
+    const linkHref = s.service ? `${P}services/${s.service}` : `${P}contact`;
+    const linkLabel = s.service ? `Explore ${serviceBySlug.get(s.service).shortName.toLowerCase()}` : 'Discuss this solution';
+    return `
+                    <article class="pj-card ip-solution${featured ? ' featured' : ''}">
+                        <div class="ip-solution-top">
+                            <span class="ip-num">0${i + 1}</span>
+                            <span class="ip-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> ${esc(s.tag)}</span>
+                        </div>
+                        <h3>${esc(s.name)}</h3>
+                        <p class="ip-solution-text">${esc(s.text)}</p>
+                        <ul class="ip-checks">
+                            ${s.deliverables.map((d) => `<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>${esc(d)}</span></li>`).join('')}
+                        </ul>
+                        <p class="ip-bestfor"><b>Best for:</b> ${esc(s.bestFor)}</p>
+                        <a href="${linkHref}" class="ip-link">${esc(linkLabel)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>`;
+  }).join('');
+
+  return `
+        <section class="ip-sec" id="solutions">
+            ${ipSectionHead({ kicker: item.solutionsKicker, icon: 'fa-solid fa-lightbulb', title: item.solutionsTitle, lead: item.solutionsLead })}
+            <div class="ip-grid ip-solutions-grid">${cards}
+            </div>
+        </section>`;
+}
+
+function ipFeatures(item) {
+  return `
+        <section class="ip-sec" id="features">
+            <div class="pj-card ct-section ip-panel">
+                ${ipSectionHead({ kicker: item.featuresKicker, icon: 'fa-solid fa-sliders', title: item.featuresTitle, lead: item.featuresLead })}
+                <div class="ct-info-grid ip-features-grid">
+                    ${item.features.map((f) => `<div class="ct-info-tile">
+                        <div class="ct-ico"><i class="${f.icon}" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>${esc(f.title)}</h3>
+                            <p>${esc(f.text)}</p>
+                        </div>
+                    </div>`).join('')}
+                </div>
+            </div>
+        </section>`;
+}
+
+function ipBenefits(item) {
+  return `
+        <section class="ip-sec" id="benefits">
+            ${ipSectionHead({ kicker: item.benefitsKicker, icon: 'fa-solid fa-arrow-trend-up', title: item.benefitsTitle, lead: item.benefitsLead })}
+            <div class="ip-grid ip-benefits-grid">
+                ${item.benefits.map((b, i) => `<article class="pj-card ip-tile-card ip-benefit">
+                    <div class="ip-benefit-top">
+                        <span class="pj-ico"><i class="${b.icon}" aria-hidden="true"></i></span>
+                        <span class="ip-num">0${i + 1}</span>
+                    </div>
+                    <h3>${esc(b.title)}</h3>
+                    <p>${esc(b.text)}</p>
+                </article>`).join('')}
+            </div>
+        </section>`;
+}
+
+function ipProcess(item) {
+  return `
+        <section class="ip-sec" id="process">
+            <div class="pj-card ct-section ip-panel">
+                ${ipSectionHead({ kicker: item.processKicker, icon: 'fa-solid fa-list-check', title: item.processTitle, lead: item.processLead })}
+                <ol class="ip-steps">
+                    ${item.process.map((step, i) => `<li class="ip-step">
+                        <span class="ip-step-num">0${i + 1}</span>
+                        <div>
+                            <h3>${esc(step.title)}</h3>
+                            <p>${esc(step.text)}</p>
+                        </div>
+                    </li>`).join('')}
+                </ol>
+            </div>
+        </section>`;
+}
+
+function ipFaq(item) {
+  return `
+        <section class="ip-sec" id="faq">
+            ${ipSectionHead({ kicker: 'FAQs', icon: 'fa-solid fa-circle-question', title: item.faqTitle || 'Questions buyers ask before starting', lead: item.faqLead || 'Straight answers on scope, timelines, technology and what happens after launch.', center: true })}
+            <div class="pj-card ip-faq-card">
+                <div class="ip-faq-wrap" id="lpFaqList">
+                    ${item.faqs.map((f, i) => `<details class="lp-faq"${i === 0 ? ' open' : ''}>
+                        <summary>${esc(f.q)} <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                        <div class="lp-faq-body">${esc(f.a)}</div>
+                    </details>`).join('')}
+                </div>
+            </div>
+        </section>`;
+}
+
+function ipRelated({ services: svcSlugs, industries: indSlugs, heading, lead }) {
+  const svcCards = (svcSlugs || []).map((slug) => {
+    const s = serviceBySlug.get(slug);
+    return `<a class="pj-card ip-related-card" href="${P}services/${s.slug}">
+                        <span class="pj-ico"><i class="${s.icon}" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>${esc(s.name)}</h3>
+                            <p>${esc(s.card)}</p>
+                            <span class="ip-link">View service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>`;
+  }).join('');
+  const indCards = (indSlugs || []).map((slug) => {
+    const ind = industryBySlug.get(slug);
+    return `<a class="pj-card ip-related-card" href="${P}industries/${ind.slug}">
+                        <span class="pj-ico"><i class="${ind.icon}" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>${esc(ind.name)}</h3>
+                            <p>${esc(ind.card)}</p>
+                            <span class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>`;
+  }).join('');
+
+  return `
+        <section class="ip-sec" id="related">
+            ${ipSectionHead({ kicker: 'Keep exploring', icon: 'fa-solid fa-link', title: heading, lead })}
+            <div class="ip-grid ip-related-grid">
+                ${svcCards}${indCards}
+            </div>
+            <div class="ip-link-row">
+                <a href="${P}service"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> All services</a>
+                <a href="${P}industries"><i class="fa-solid fa-industry" aria-hidden="true"></i> All industries</a>
+                <a href="${P}website-packages"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Website packages</a>
+                <a href="${P}pricing"><i class="fa-solid fa-tags" aria-hidden="true"></i> Pricing guide</a>
+                <a href="${P}faq"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> General FAQs</a>
+            </div>
+        </section>`;
+}
+
+function ipCta({ eyebrow, title, text, service, type, waMessage, titleId = '' }) {
+  return `
+        <section class="ip-sec ip-cta-sec"${titleId ? ` aria-labelledby="${titleId}"` : ''}>
+            <div class="ct-direct-card ip-cta">
+                <div class="ip-cta-copy">
+                    <span class="ip-kicker"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> ${esc(eyebrow)}</span>
+                    <h2${titleId ? ` id="${titleId}"` : ''}>${esc(title)}</h2>
+                    <p>${esc(text)}</p>
+                </div>
+                <div class="ip-cta-actions">
+                    <a href="javascript:void(0);" onclick="${quoteAttr(service, type)}" class="pj-btn green"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Request a proposal</a>
+                    <a href="${waLink(waMessage)}" target="_blank" rel="noopener noreferrer" class="pj-btn ip-btn-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp ${PHONE_DISPLAY}</a>
+                    <p class="ip-cta-note">Written scope and price within one business day. No obligation, no sales pressure.</p>
+                </div>
+            </div>
+        </section>`;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Industry pages                                                             */
 /* -------------------------------------------------------------------------- */
 function renderIndustry(ind) {
@@ -913,34 +1195,49 @@ function renderIndustry(ind) {
     ],
   };
 
+  const banner = ipBanner({
+    base: P,
+    trail,
+    eyebrow: ind.heroEyebrow,
+    icon: ind.icon,
+    titleHtml: ind.heroTitleHtml,
+    lead: ind.heroLead,
+    primaryLabel: { text: ind.ctaButton || 'Get a tailored proposal', service: `Website for ${ind.name}`, type: ind.name },
+    waMessage,
+    points: ind.heroPoints,
+    foot: ind.snapFoot,
+  });
+
+  const jumpLinks = [
+    { href: '#overview', icon: 'fa-solid fa-circle-info', label: 'Overview' },
+    { href: '#problems', icon: 'fa-solid fa-triangle-exclamation', label: 'Challenges' },
+    { href: '#solutions', icon: 'fa-solid fa-lightbulb', label: 'Solutions' },
+    { href: '#features', icon: 'fa-solid fa-sliders', label: 'Features' },
+    { href: '#benefits', icon: 'fa-solid fa-arrow-trend-up', label: 'Benefits' },
+    { href: '#process', icon: 'fa-solid fa-list-check', label: 'Process' },
+    { href: '#faq', icon: 'fa-solid fa-circle-question', label: 'FAQs' },
+  ];
+
   const body = `
-            <main id="main-content">
-${hero({
-  trail,
-  eyebrow: ind.heroEyebrow,
-  icon: ind.icon,
-  titleHtml: ind.heroTitleHtml,
-  lead: ind.heroLead,
-  primaryLabel: { text: ind.ctaButton || 'Get a tailored proposal', service: `Website for ${ind.name}`, type: ind.name },
-  waMessage,
-  points: ind.heroPoints,
-  highlights: ind.heroHighlights,
-  snapFoot: ind.snapFoot,
-})}
-${overviewSection(ind, null)}
-${problemsSection(ind)}
-${solutionsSection(ind, 'industry')}
-${featuresSection(ind)}
-${benefitsSection(ind)}
-${processSection(ind)}
-${faqSection(ind)}
-${relatedSection({
+${banner}
+        <main class="pj-page ip-main" id="main-content">
+            <div class="container">
+${ipGlanceCards(ind.heroHighlights)}
+${ipJumpNav(jumpLinks)}
+${ipOverview(ind)}
+${ipProblems(ind)}
+${ipSolutions(ind)}
+${ipFeatures(ind)}
+${ipBenefits(ind)}
+${ipProcess(ind)}
+${ipFaq(ind)}
+${ipRelated({
   services: ind.featuredServices,
   industries: ind.relatedIndustries,
   heading: `Services and industries related to ${ind.shortName}`,
   lead: 'See the specific services that power these builds, or explore another sector we work with.',
 })}
-${ctaSection({
+${ipCta({
   eyebrow: `Let's talk about your ${ind.shortName} website`,
   title: ind.ctaTitle,
   text: ind.ctaText,
@@ -948,7 +1245,8 @@ ${ctaSection({
   type: ind.name,
   waMessage,
 })}
-            </main>
+            </div>
+        </main>
 ${floatingWa(waMessage)}`;
 
   return pageShell({
@@ -958,6 +1256,9 @@ ${floatingWa(waMessage)}`;
     schema,
     active: 'industries',
     body,
+    bodyClass: 'ip-body',
+    css: 'industry-pages.css',
+    preloadImage: `${P}assets/img/banner/pswebstudio-1.jpg`,
   });
 }
 
@@ -1004,95 +1305,139 @@ function renderIndustryHub() {
     ],
   };
 
-  const cards = industries.map((ind) => `
-                    <article class="lp-hub-card">
-                        <div class="lp-hub-card-top">
-                            <span class="lp-mini-ico"><i class="${ind.icon}"></i></span>
+  const hubMessage = "Hi PSWeb Studio, I'd like to discuss a website for my industry.";
+  const banner = ipBanner({
+    base: '',
+    trail,
+    eyebrow: 'Industry solutions',
+    icon: 'fa-solid fa-industry',
+    titleHtml: 'Websites built around how your industry actually sells.',
+    lead: 'Generic templates make every business look the same. We start with the way your customers decide, then design the pages, enquiry flows and features that fit your sector. Explore tailored website solutions for 15 industries across India.',
+    primaryLabel: { text: 'Request a proposal', service: 'Industry Website', type: 'Commercial Website' },
+    waMessage: hubMessage,
+    points: [],
+    foot: { small: 'Built for India', strong: 'Clear scope. Direct support.' },
+  });
+
+  const cards = industries.map((ind, i) => `
+                    <article class="pj-card ip-hub-card">
+                        <div class="ip-hub-card-top">
+                            <span class="pj-ico"><i class="${ind.icon}" aria-hidden="true"></i></span>
+                            <span class="ip-num">${String(i + 1).padStart(2, '0')}</span>
                         </div>
-                        <h2>${esc(ind.name)}</h2>
+                        <h3>${esc(ind.name)}</h3>
                         <p>${esc(ind.card)}</p>
-                        <div class="lp-hub-card-tags">${ind.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-                        <a href="industries/${ind.slug}" class="lp-solution-link">View industry page <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="ip-tags">${ind.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+                        <a href="industries/${ind.slug}" class="ip-link">View industry page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>`).join('');
 
+  const serviceTiles = services.slice(0, 4).map((s) => `<div class="ct-info-tile">
+                        <div class="ct-ico"><i class="${s.icon}" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>${esc(s.name)}</h3>
+                            <p>${esc(s.card)}</p>
+                            <p class="ip-tile-link"><a class="ip-link" href="services/${s.slug}">Explore service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+                        </div>
+                    </div>`).join('');
+
+  const insideTiles = [
+    { icon: 'fa-solid fa-triangle-exclamation', title: 'Sector-specific problems', text: 'Six real gaps that stop buyers in your industry from enquiring, such as outdated menus, unclear room categories or slow quote turnaround.' },
+    { icon: 'fa-solid fa-lightbulb', title: 'Three solution paths', text: 'A core website, a campaign landing page and a custom application option, each with deliverables, best-fit businesses and the service that powers it.' },
+    { icon: 'fa-solid fa-sliders', title: 'Features, benefits and process', text: 'The features that matter to your customers, the outcomes they support and a five-stage delivery process from discovery to launch.' },
+    { icon: 'fa-solid fa-circle-question', title: 'FAQs and a clear next step', text: 'Answers on scope, timelines, integrations and pricing plus quote and WhatsApp contact options that reach the developer directly.' },
+  ].map((t) => `<div class="ct-info-tile">
+                        <div class="ct-ico"><i class="${t.icon}" aria-hidden="true"></i></div>
+                        <div class="ct-tile-text">
+                            <h3>${esc(t.title)}</h3>
+                            <p>${esc(t.text)}</p>
+                        </div>
+                    </div>`).join('');
+
+  const hubJump = [
+    { href: '#industries-list-title', icon: 'fa-solid fa-layer-group', label: 'Find your industry' },
+    { href: '#hub-services-title', icon: 'fa-solid fa-screwdriver-wrench', label: 'How we deliver' },
+    { href: '#hub-inside-title', icon: 'fa-solid fa-book-open', label: "What's inside" },
+    { href: '#hub-cta-title', icon: 'fa-regular fa-paper-plane', label: 'Get a proposal' },
+  ];
+
   const body = `
-            <main id="main-content">
-                <section class="lp-hub-hero" aria-labelledby="hub-title">
-                    <div class="container">
-                        ${crumbs(trail)}
-                        <span class="lp-eyebrow"><i class="fa-solid fa-industry"></i> Industry solutions</span>
-                        <h1 id="hub-title">Websites built around how your industry actually sells.</h1>
-                        <p>Generic templates make every business look the same. We start with the way your customers decide, then design the pages, enquiry flows and features that fit your sector. Explore tailored website solutions for 15 industries across India.</p>
-                        <ul class="lp-hub-stats">
-                            <li><i class="fa-solid fa-circle-check"></i> 15 industry playbooks</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Mobile-first, SEO-ready builds</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Serving businesses across India</li>
-                        </ul>
+${banner}
+            <main class="pj-page ip-main" id="main-content">
+                <div class="container">
+                    <div class="ip-glance-head">
+                        <span><i class="fa-solid fa-industry" aria-hidden="true"></i> At a glance</span>
+                        <span class="ip-glance-local"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i> Built for India</span>
                     </div>
-                </section>
-
-                <section class="lp-sec tint" aria-labelledby="industries-list-title">
-                    <div class="container">
-                        <div class="lp-sec-head">
-                            <span class="lp-kicker"><i class="fa-solid fa-layer-group"></i> Choose your sector</span>
-                            <h2 id="industries-list-title">Find your industry</h2>
-                            <p>Each page covers the real problems buyers in that sector face, the website features that solve them, a delivery process and answers to common questions. No two pages are the same.</p>
-                        </div>
-                        <div class="lp-hub-grid">${cards}
-                        </div>
+                    <div class="pj-stats ip-glance-cards">
+                        <article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Coverage</span>
+                                <span class="pj-ico"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">15 industry playbooks</h2>
+                            <p class="pj-stat-desc">Each page covers sector-specific problems, three solution paths, features, benefits, process and FAQs.</p>
+                        </article>
+                        <article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Build</span>
+                                <span class="pj-ico"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">Mobile-first, SEO-ready builds</h2>
+                            <p class="pj-stat-desc">Fast, responsive pages structured for search and enquiries, delivered by one accountable developer.</p>
+                        </article>
+                        <article class="pj-card pj-stat ip-glance-card">
+                            <div class="pj-stat-head">
+                                <span class="pj-stat-label">Reach</span>
+                                <span class="pj-ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                            </div>
+                            <h2 class="ip-glance-title">Serving businesses across India</h2>
+                            <p class="pj-stat-desc">From coaching institutes and clinics to hotels, factories, stores and startups.</p>
+                        </article>
                     </div>
-                </section>
+${ipJumpNav(hubJump)}
 
-                <section class="lp-sec" aria-labelledby="hub-services-title">
-                    <div class="container">
-                        <div class="lp-sec-head">
-                            <span class="lp-kicker"><i class="fa-solid fa-screwdriver-wrench"></i> How we deliver it</span>
-                            <h2 id="hub-services-title">One team, every capability behind your industry page</h2>
-                            <p>An industry solution is assembled from our core services. You get one accountable developer instead of a chain of subcontractors.</p>
+                    <section class="ip-sec" aria-labelledby="industries-list-title">
+                        ${ipSectionHead({ kicker: 'Choose your sector', icon: 'fa-solid fa-layer-group', title: 'Find your industry', lead: 'Each page covers the real problems buyers in that sector face, the website features that solve them, a delivery process and answers to common questions. No two pages are the same.', id: 'industries-list-title' })}
+                        <div class="ip-grid ip-hub-grid">${cards}
                         </div>
-                        <div class="lp-value-row">
-                            ${services.slice(0, 4).map((s) => `<div class="lp-value"><i class="${s.icon}"></i><h3>${esc(s.name)}</h3><p>${esc(s.card)}</p><p style="margin-top:12px"><a class="lp-solution-link" href="services/${s.slug}">Explore service <i class="fa-solid fa-arrow-right"></i></a></p></div>`).join('')}
-                        </div>
-                        <div class="lp-link-row">
-                            <a href="service"><i class="fa-solid fa-layer-group"></i> View all 9 services</a>
-                            <a href="website-packages"><i class="fa-solid fa-box-open"></i> Compare website packages</a>
-                            <a href="showcase/"><i class="fa-solid fa-laptop-code"></i> See real projects</a>
-                            <a href="contact"><i class="fa-solid fa-envelope"></i> Contact the developer</a>
-                        </div>
-                    </div>
-                </section>
+                    </section>
 
-                <section class="lp-sec tint" aria-labelledby="hub-inside-title">
-                    <div class="container">
-                        <div class="lp-sec-head">
-                            <span class="lp-kicker"><i class="fa-solid fa-book-open"></i> Inside every industry playbook</span>
-                            <h2 id="hub-inside-title">What you will find on each industry page</h2>
-                            <p>Every industry page follows the same practical structure, but the problems, solutions, features, process notes and FAQs are written for that sector alone.</p>
-                        </div>
-                        <div class="lp-value-row">
-                            <div class="lp-value"><i class="fa-solid fa-triangle-exclamation"></i><h3>Sector-specific problems</h3><p>Six real gaps that stop buyers in your industry from enquiring, such as outdated menus, unclear room categories or slow quote turnaround.</p></div>
-                            <div class="lp-value"><i class="fa-solid fa-lightbulb"></i><h3>Three solution paths</h3><p>A core website, a campaign landing page and a custom application option, each with deliverables, best-fit businesses and the service that powers it.</p></div>
-                            <div class="lp-value"><i class="fa-solid fa-sliders"></i><h3>Features, benefits and process</h3><p>The features that matter to your customers, the outcomes they support and a five-stage delivery process from discovery to launch.</p></div>
-                            <div class="lp-value"><i class="fa-solid fa-circle-question"></i><h3>FAQs and a clear next step</h3><p>Answers on scope, timelines, integrations and pricing plus quote and WhatsApp contact options that reach the developer directly.</p></div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="lp-cta-band" aria-labelledby="hub-cta-title">
-                    <div class="container">
-                        <div class="lp-cta">
-                            <span class="lp-eyebrow"><i class="fa-regular fa-paper-plane"></i> Don't see your industry?</span>
-                            <h2 id="hub-cta-title">If your customers search, compare and enquire online, we can help.</h2>
-                            <p>Tell us how your business wins customers today. We will map the pages and features that shorten that journey and send a written scope within one business day.</p>
-                            <div class="lp-cta-actions">
-                                <a href="javascript:void(0);" onclick="openQuoteModal('Industry Website','Flexible','Commercial Website');return false;" class="lp-btn primary"><i class="fa-regular fa-paper-plane"></i> Request a proposal</a>
-                                <a href="${waLink("Hi PSWeb Studio, I'd like to discuss a website for my industry.")}" target="_blank" rel="noopener noreferrer" class="lp-btn wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp ${PHONE_DISPLAY}</a>
+                    <section class="ip-sec" aria-labelledby="hub-services-title">
+                        <div class="pj-card ct-section ip-panel">
+                            ${ipSectionHead({ kicker: 'How we deliver it', icon: 'fa-solid fa-screwdriver-wrench', title: 'One team, every capability behind your industry page', lead: 'An industry solution is assembled from our core services. You get one accountable developer instead of a chain of subcontractors.', id: 'hub-services-title' })}
+                            <div class="ct-info-grid ip-hub-service-grid">
+                                ${serviceTiles}
+                            </div>
+                            <div class="ip-link-row">
+                                <a href="service"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> View all ${services.length} services</a>
+                                <a href="website-packages"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Compare website packages</a>
+                                <a href="showcase/"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> See real projects</a>
+                                <a href="contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact the developer</a>
                             </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+
+                    <section class="ip-sec" aria-labelledby="hub-inside-title">
+                        <div class="pj-card ct-section ip-panel">
+                            ${ipSectionHead({ kicker: 'Inside every industry playbook', icon: 'fa-solid fa-book-open', title: 'What you will find on each industry page', lead: 'Every industry page follows the same practical structure, but the problems, solutions, features, process notes and FAQs are written for that sector alone.', id: 'hub-inside-title' })}
+                            <div class="ct-info-grid ip-hub-inside-grid">
+                                ${insideTiles}
+                            </div>
+                        </div>
+                    </section>
+
+${ipCta({
+  eyebrow: "Don't see your industry?",
+  title: 'If your customers search, compare and enquire online, we can help.',
+  text: 'Tell us how your business wins customers today. We will map the pages and features that shorten that journey and send a written scope within one business day.',
+  service: 'Industry Website',
+  type: 'Commercial Website',
+  waMessage: hubMessage,
+  titleId: 'hub-cta-title',
+})}
+                </div>
             </main>
-${floatingWa("Hi PSWeb Studio, I'd like to discuss a website for my industry.")}`;
+${floatingWa(hubMessage)}`;
 
   return pageShell({
     title: 'Website Development by Industry | PSWeb Studio',
@@ -1102,6 +1447,9 @@ ${floatingWa("Hi PSWeb Studio, I'd like to discuss a website for my industry.")}
     active: 'industries',
     body,
     base: '',
+    bodyClass: 'ip-body',
+    css: 'industry-pages.css',
+    preloadImage: 'assets/img/banner/pswebstudio-1.jpg',
   });
 }
 
